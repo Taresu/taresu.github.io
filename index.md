@@ -109,7 +109,7 @@ Contribute to VESPAS labs and challenges and coordinate the Alerts Channel. For 
 
 ## Contact
 
-Want to talk Full Stack, DevSecOps or Information Security? Get in touch.
+Want to talk Full Stack, DevSecOps, Cyber (or anything else)? Hit me up.
 
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu
