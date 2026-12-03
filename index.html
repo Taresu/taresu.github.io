@@ -39,7 +39,12 @@
         "name": "Thales Sgarbi Salata",
         "url": "https://thales-salata.dev/",
         "image": "https://thales-salata.dev/assets/brand/thales-salata-shield.png",
-        "jobTitle": "Desenvolvedor Full Stack",
+        "jobTitle": "Analista de Infraestrutura",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Magalu Cloud",
+          "url": "https://magalu.cloud/"
+        },
         "homeLocation": {
           "@type": "Place",
           "name": "Curitiba, Paraná, Brasil"
@@ -1080,12 +1085,6 @@
           <a href="#projetos" class="btn-ghost font-mono text-sm text-fog px-5 py-3 rounded-md">
             <span data-i18n="hero.projects">Ver projetos</span> <span class="text-purple" aria-hidden="true">→</span>
           </a>
-          <a id="cv-link" href="assets/curriculo-thales-salata.pdf" download
-             data-cv-pt="assets/curriculo-thales-salata.pdf"
-             data-cv-en="assets/resume-thales-salata-en.pdf"
-             class="btn-ghost font-mono text-sm text-fog px-5 py-3 rounded-md">
-            <span data-i18n="hero.cv">Baixar CV</span> <span aria-hidden="true">↓</span>
-          </a>
           <div class="flex items-center gap-2 ml-1">
             <a href="https://www.linkedin.com/in/thales-sgarbi-salata/" target="_blank" rel="noopener" aria-label="LinkedIn" class="btn-ghost p-3 rounded-md text-fog hover:text-paper">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
@@ -1132,7 +1131,7 @@
     <div class="grid lg:grid-cols-[1.15fr,0.85fr] gap-12 items-start">
       <div class="reveal space-y-5 text-fog font-light">
         <p data-i18n="about.p1">
-          Sou bacharel em Sistemas de Informação pela UTFPR, universidade pública federal, com o curso avaliado com nota máxima (5 estrelas) pelo Guia do Estudante. Atuei como desenvolvedor Full Stack no portal institucional da universidade (até set/2026) e sou cofundador da Possamai Software Studio, um estúdio independente onde criei o Preço Afiado. No VESPAS, sou membro voluntário: coordeno o Canal de Alertas de cibersegurança, mentoro integrantes com foco em Blue Team, ajudo a manter o site da iniciativa e colaboro no desenvolvimento de labs e desafios de CTF.
+          Sou Analista de Infraestrutura no time de Tooling e Acessos da Magalu Cloud e bacharel em Sistemas de Informação pela UTFPR, universidade pública federal, com o curso avaliado com nota máxima (5 estrelas) pelo Guia do Estudante. Antes, atuei como desenvolvedor Full Stack no portal institucional da universidade (até set/2026) e sou cofundador da Possamai Software Studio, um estúdio independente onde criei o Preço Afiado. No VESPAS, sou membro voluntário: coordeno o Canal de Alertas de cibersegurança, mentoro integrantes com foco em Blue Team, ajudo a manter o site da iniciativa e colaboro no desenvolvimento de labs e desafios de CTF.
         </p>
         <p data-i18n="about.p2">
           Faço as três coisas no mesmo trabalho: desenvolvimento, operações e segurança. React/TypeScript e Python no Portal da UTFPR; Python, Astro e Cloudflare no Preço Afiado; automação, CI/CD, cloud e investigação de vulnerabilidades em ambiente corporativo.
@@ -1150,7 +1149,7 @@
             <span class="block text-fog/80 mt-0.5" data-i18n="about.stat2">dispositivos VoIP migrados</span>
           </div>
           <div>
-            <span class="text-terminal text-xl font-semibold">5</span>
+            <span class="text-terminal text-xl font-semibold">6</span>
             <span class="block text-fog/80 mt-0.5" data-i18n="about.stat3">organizações</span>
           </div>
           <div>
@@ -1202,6 +1201,31 @@
       </div>
 
       <div class="max-w-3xl space-y-12 pl-5">
+        <!-- Magalu Cloud — emprego atual -->
+        <article class="tl-item tl-green reveal pl-8" data-employer-group="magalu" data-org-network="magalu" data-open="false">
+          <div class="org-network-control">
+            <a data-org-primary-logo href="https://magalu.cloud/" target="_blank" rel="noopener noreferrer" class="org-logo-link" aria-label="Abrir site da Magalu Cloud" data-i18n-aria-label="exp.orgPrimary.magalu">
+              <img src="assets/magalu-cloud.png" alt="Magalu Cloud" width="230" height="230" class="employer-logo" data-logo-bg="dark">
+            </a>
+          </div>
+          <header class="experience-employer">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-terminal mb-1" data-i18n="exp.employer">organização</p>
+            <h3 class="font-display font-semibold text-xl text-paper" data-employer-name><a data-org-primary-name href="https://magalu.cloud/" target="_blank" rel="noopener noreferrer" class="org-primary-name">Magalu Cloud</a></h3>
+          </header>
+          <div class="experience-role-stack">
+            <section class="experience-role" data-experience-role="magalu-infra">
+              <p class="font-mono text-xs text-terminal mb-1.5"><span data-experience-date="magalu" data-i18n="exp.mgcDate">nov 2026</span> — <span data-i18n="exp.present3">presente</span> <span class="text-fog/60 ml-2">· 9c4e1b7</span></p>
+              <h4 class="font-display font-semibold text-xl text-paper" data-role-title data-i18n="exp.mgcRole">Analista de Infraestrutura · Tooling e Acessos</h4>
+              <ul class="mt-3 space-y-2 text-fog font-light text-[15px] list-none">
+                <li class="flex gap-2"><span class="text-purple mt-0.5" aria-hidden="true">▹</span><span data-i18n="exp.mgc1">Atuo no time de Tooling e Acessos da Magalu Cloud, a nuvem pública brasileira do Grupo Magalu, em infraestrutura, automação e ferramentas internas. 100% remoto.</span></li>
+              </ul>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Magalu Cloud</span>
+              </div>
+            </section>
+          </div>
+        </article>
+
         <!-- Possamai Software Studio — sociedade -->
         <article class="tl-item tl-green reveal pl-8" data-employer-group="possamai" data-org-network="possamai" data-open="false">
           <div class="org-network-control">
@@ -1885,7 +1909,7 @@
         <a href="https://webanalyzer.dev/?url=https%3A%2F%2Fthales-salata.dev%2F&amp;utm_source=badge" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-line bg-panel/60 p-5 transition-colors hover:border-purple/60">
           <div class="flex items-center justify-between gap-4">
             <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-fog" data-i18n="verification.quality">qualidade web</span>
-            <img src="https://webanalyzer.dev/api/badge/cmt8a0f620007gztbaf8dpxwt" width="228" height="66" loading="lazy" decoding="async" alt="WebAnalyzer website score" class="h-auto w-[11.5rem] max-w-full" />
+            <img src="https://webanalyzer.dev/api/badge/cmx875imz000108kyisxhh0fp" width="228" height="66" loading="lazy" decoding="async" alt="WebAnalyzer website score" class="h-auto w-[11.5rem] max-w-full" />
           </div>
           <p class="mt-4 text-sm text-paper" data-i18n="verification.qualityDescription">WebAnalyzer · SEO, performance, acessibilidade, UI/UX, segurança e AI-readiness.</p>
           <span class="mt-4 inline-flex font-mono text-[10px] uppercase tracking-wider text-purple-light group-hover:text-purple" data-i18n="verification.viewScore">ver pontuação ↗</span>
@@ -1959,21 +1983,21 @@
         'hero.kicker': 'portfólio pessoal — Curitiba, PR · Brasil',
         'hero.role': 'Full Stack · DevSecOps · Segurança da Informação',
         'hero.pitch': 'Construo e mantenho aplicações web e mobile, integro serviços e automatizo infraestrutura. Segurança entra desde o começo, não como remendo no fim.',
-        'hero.cv': 'Baixar CV', 'hero.projects': 'Ver projetos', 'hero.journey': 'Viajar no tempo do phishing', 'hero.terminalLabel': 'Terminal animado com resumo do perfil',
+        'hero.projects': 'Ver projetos', 'hero.journey': 'Viajar no tempo do phishing', 'hero.terminalLabel': 'Terminal animado com resumo do perfil',
         'hero.mission1': 'Construir produtos resilientes.', 'hero.mission2': 'Automatizar entregas com segurança.', 'hero.mission3': 'Transformar inteligência ofensiva em defesa.',
         'ambient.playerLabel': 'Player de música ambiente', 'ambient.play': 'Reproduzir música ambiente', 'ambient.pause': 'Pausar música ambiente',
         'ambient.progress': 'Progresso da música ambiente', 'ambient.volume': 'Volume da música ambiente', 'ambient.mute': 'Silenciar música ambiente', 'ambient.unmute': 'Ativar som da música ambiente',
         'ambient.ready': 'Música ambiente pronta', 'ambient.loading': 'Carregando música ambiente', 'ambient.playing': 'Música ambiente em reprodução', 'ambient.paused': 'Música ambiente pausada', 'ambient.error': 'Não foi possível reproduzir a música ambiente',
         'ambient.scene.top': 'signal://início', 'ambient.scene.sobre': 'signal://sobre', 'ambient.scene.experiencia': 'signal://experiência', 'ambient.scene.projetos': 'signal://projetos', 'ambient.scene.skills': 'signal://formação', 'ambient.scene.contato': 'signal://contato',
         'about.title': 'Sobre',
-        'about.p1': 'Sou bacharel em Sistemas de Informação pela UTFPR, universidade pública federal, com o curso avaliado com nota máxima (5 estrelas) pelo Guia do Estudante. Atuei como desenvolvedor Full Stack no portal institucional da universidade (até set/2026) e sou cofundador da Possamai Software Studio, um estúdio independente onde criei o Preço Afiado. No VESPAS, sou membro voluntário: coordeno o Canal de Alertas de cibersegurança, mentoro integrantes com foco em Blue Team, ajudo a manter o site da iniciativa e colaboro no desenvolvimento de labs e desafios de CTF.',
+        'about.p1': 'Sou Analista de Infraestrutura no time de Tooling e Acessos da Magalu Cloud e bacharel em Sistemas de Informação pela UTFPR, universidade pública federal, com o curso avaliado com nota máxima (5 estrelas) pelo Guia do Estudante. Antes, atuei como desenvolvedor Full Stack no portal institucional da universidade (até set/2026) e sou cofundador da Possamai Software Studio, um estúdio independente onde criei o Preço Afiado. No VESPAS, sou membro voluntário: coordeno o Canal de Alertas de cibersegurança, mentoro integrantes com foco em Blue Team, ajudo a manter o site da iniciativa e colaboro no desenvolvimento de labs e desafios de CTF.',
         'about.p2': 'Faço as três coisas no mesmo trabalho: desenvolvimento, operações e segurança. React/TypeScript e Python no Portal da UTFPR; Python, Astro e Cloudflare no Preço Afiado; automação, CI/CD, cloud e investigação de vulnerabilidades em ambiente corporativo.',
         'about.p3': 'Uso IA generativa e agêntica no desenvolvimento e implementei um orquestrador multiagente com Anthropic API e MCP. Mas não largo na mão da IA: reviso de perto tudo o que ela escreve.',
         'about.stat1': 'cursos Cisco Networking Academy', 'about.stat2': 'dispositivos VoIP migrados', 'about.stat3': 'organizações', 'about.stat4': 'anos em TI',
         'about.asciiTitle': 'autorretrato ASCII autoral',
         'about.asciiCaption': 'Autorretrato construído em caracteres — uma assinatura visual entre identidade, código e segurança.',
         'about.asciiAlt': 'Autorretrato ASCII autoral de Thales Sgarbi Salata formado por caracteres claros sobre fundo escuro.',
-        'exp.title': 'Experiência', 'exp.employer': 'organização', 'exp.present': 'jul 2026', 'exp.present3': 'presente', 'exp.present4': 'set 2026',
+        'exp.title': 'Experiência', 'exp.employer': 'organização', 'exp.present': 'jul 2026', 'exp.present3': 'presente', 'exp.mgcDate': 'nov 2026', 'exp.mgcRole': 'Analista de Infraestrutura · Tooling e Acessos', 'exp.mgc1': 'Atuo no time de Tooling e Acessos da Magalu Cloud, a nuvem pública brasileira do Grupo Magalu, em infraestrutura, automação e ferramentas internas. 100% remoto.', 'exp.orgPrimary.magalu': 'Abrir site da Magalu Cloud', 'exp.present4': 'set 2026',
         'exp.utfsRole': 'Desenvolvedor Full Stack',
         'exp.utfsDate': 'mar 2026', 'exp.utfDate': 'set 2025 — jul 2026', 'exp.cmcDate': 'mar 2025', 'exp.vwDate': 'mai 2024 — fev 2025', 'exp.vwtiDate': 'mai 2023 — abr 2024',
         'exp.orgPrimary.possamai': 'Abrir site da Possamai Software Studio', 'exp.orgPrimary.utfpr': 'Abrir site da UTFPR', 'exp.orgPrimary.vespas': 'Abrir Linktree do VESPAS', 'exp.orgPrimary.cmc': 'Abrir site da Câmara Municipal de Curitiba', 'exp.orgPrimary.volkswagen': 'Abrir site da Volkswagen do Brasil',
@@ -2044,21 +2068,21 @@
         'hero.kicker': 'personal portfolio — Curitiba, Brazil',
         'hero.role': 'Full Stack · DevSecOps · Information Security',
         'hero.pitch': 'I build and maintain web and mobile apps, wire services together and automate infrastructure. Security goes in from the start, not bolted on at the end.',
-        'hero.cv': 'Download résumé', 'hero.projects': 'View projects', 'hero.journey': 'Time-travel through phishing', 'hero.terminalLabel': 'Animated terminal with profile summary',
+        'hero.projects': 'View projects', 'hero.journey': 'Time-travel through phishing', 'hero.terminalLabel': 'Animated terminal with profile summary',
         'hero.mission1': 'Build resilient products.', 'hero.mission2': 'Automate delivery securely.', 'hero.mission3': 'Turn offensive intelligence into defense.',
         'ambient.playerLabel': 'Ambient music player', 'ambient.play': 'Play ambient music', 'ambient.pause': 'Pause ambient music',
         'ambient.progress': 'Ambient music progress', 'ambient.volume': 'Ambient music volume', 'ambient.mute': 'Mute ambient music', 'ambient.unmute': 'Unmute ambient music',
         'ambient.ready': 'Ambient music ready', 'ambient.loading': 'Loading ambient music', 'ambient.playing': 'Ambient music playing', 'ambient.paused': 'Ambient music paused', 'ambient.error': 'Ambient music could not be played',
         'ambient.scene.top': 'signal://home', 'ambient.scene.sobre': 'signal://about', 'ambient.scene.experiencia': 'signal://experience', 'ambient.scene.projetos': 'signal://projects', 'ambient.scene.skills': 'signal://skills', 'ambient.scene.contato': 'signal://contact',
         'about.title': 'About',
-        'about.p1': "I hold a bachelor's degree in Information Systems from UTFPR, a public federal university, with the program rated top marks (5 stars) by the Guia do Estudante. I worked as a Full Stack developer on the university's institutional portal (until Sep 2026) and I co-founded Possamai Software Studio, an independent studio where I built Preço Afiado. At VESPAS I am a volunteer member: I coordinate the cybersecurity Alerts Channel, mentor members with a focus on Blue Team, help maintain the initiative's website, and contribute to its CTF labs and challenges.",
+        'about.p1': "I am an Infrastructure Analyst on the Tooling and Access team at Magalu Cloud and hold a bachelor's degree in Information Systems from UTFPR, a public federal university, with the program rated top marks (5 stars) by the Guia do Estudante. Before that, I worked as a Full Stack developer on the university's institutional portal (until Sep 2026) and I co-founded Possamai Software Studio, an independent studio where I built Preço Afiado. At VESPAS I am a volunteer member: I coordinate the cybersecurity Alerts Channel, mentor members with a focus on Blue Team, help maintain the initiative's website, and contribute to its CTF labs and challenges.",
         'about.p2': 'I do all three in the same job: development, operations and security. React/TypeScript and Python on the UTFPR Portal; Python, Astro and Cloudflare on Preço Afiado; automation, CI/CD, cloud and vulnerability investigation in corporate environments.',
         'about.p3': "I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. But I don't just trust it: I read every line it writes.",
         'about.stat1': 'Cisco Networking Academy courses', 'about.stat2': 'VoIP devices migrated', 'about.stat3': 'organizations', 'about.stat4': 'years in IT',
         'about.asciiTitle': 'authorial ASCII self-portrait',
         'about.asciiCaption': 'A self-portrait built from characters — a visual signature connecting identity, code and security.',
         'about.asciiAlt': 'Authorial ASCII self-portrait of Thales Sgarbi Salata formed by light characters on a dark background.',
-        'exp.title': 'Experience', 'exp.employer': 'organization', 'exp.present': 'Jul 2026', 'exp.present3': 'present', 'exp.present4': 'Sep 2026',
+        'exp.title': 'Experience', 'exp.employer': 'organization', 'exp.present': 'Jul 2026', 'exp.present3': 'present', 'exp.mgcDate': 'Nov 2026', 'exp.mgcRole': 'Infrastructure Analyst · Tooling and Access', 'exp.mgc1': 'I work on the Tooling and Access team at Magalu Cloud, the Brazilian public cloud from Grupo Magalu, on infrastructure, automation and internal tooling. Fully remote.', 'exp.orgPrimary.magalu': 'Open the Magalu Cloud website', 'exp.present4': 'Sep 2026',
         'exp.utfsRole': 'Full Stack Developer',
         'exp.utfsDate': 'Mar 2026', 'exp.utfDate': 'Sep 2025 — Jul 2026', 'exp.cmcDate': 'Mar 2025', 'exp.vwDate': 'May 2024 — Feb 2025', 'exp.vwtiDate': 'May 2023 — Apr 2024',
         'exp.orgPrimary.possamai': 'Open the Possamai Software Studio website', 'exp.orgPrimary.utfpr': 'Open the UTFPR website', 'exp.orgPrimary.vespas': 'Open the VESPAS Linktree', 'exp.orgPrimary.cmc': 'Open the Curitiba City Council website', 'exp.orgPrimary.volkswagen': 'Open the Volkswagen Brazil website',
@@ -2143,8 +2167,6 @@
         const key = el.getAttribute('data-i18n-alt');
         if (I18N[lang][key] !== undefined) el.setAttribute('alt', I18N[lang][key]);
       });
-      const cvLink = document.getElementById('cv-link');
-      if (cvLink) cvLink.href = cvLink.dataset[lang === 'pt' ? 'cvPt' : 'cvEn'];
       document.getElementById('lang-pt').classList.toggle('active', lang === 'pt');
       document.getElementById('lang-en').classList.toggle('active', lang === 'en');
       document.getElementById('lang-pt').setAttribute('aria-pressed', lang === 'pt');
@@ -2856,6 +2878,7 @@
       'IAM / LDAP': 'https://en.wikipedia.org/wiki/Identity_management',
       'Terraform': 'https://developer.hashicorp.com/terraform/docs',
       'AWS': 'https://docs.aws.amazon.com/',
+      'Magalu Cloud': 'https://docs.magalu.cloud/',
       'S3 / CloudFront': 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GettingStarted.SimpleDistribution.html',
       'Docker': 'https://docs.docker.com/',
       'Git': 'https://git-scm.com/doc',
@@ -3508,6 +3531,7 @@
             inputSchema: { type: 'object', properties: {} },
             execute: async () => ({
               roles: [
+                { title: 'Infrastructure Analyst — Tooling and Access', org: 'Magalu Cloud', period: 'Nov 2026 – present', url: 'https://magalu.cloud/', focus: 'Infrastructure, automation and internal tooling on the Tooling and Access team; fully remote' },
                 { title: 'Co-founder (independent studio, run in parallel)', org: 'Possamai Software Studio', period: 'Mar 2026 – present', url: 'https://possamai-studio.com/', focus: 'Software studio building custom websites and in-house products such as Preço Afiado' },
                 { title: 'Full Stack Developer', org: 'UTFPR', period: 'Mar 2026 – Sep 2026', stack: ['React', 'Volto', 'Plone 6', 'Python', 'GitLab CI/CD'] },
                 { title: 'DevOps Intern', org: 'Câmara Municipal de Curitiba', period: 'Mar 2025 – Jul 2026', stack: ['Ansible', 'Vagrant', 'Molecule', 'Python', 'Selenium', 'Linux', 'SSO', 'LDAP'] },
@@ -3540,9 +3564,6 @@
               email: CONTACT_EMAIL,
               github: 'https://github.com/Taresu',
               linkedin: 'https://www.linkedin.com/in/thales-sgarbi-salata/',
-              cv_pt: `${BASE}/assets/curriculo-thales-salata.pdf`,
-              resume_en: `${BASE}/assets/resume-thales-salata-en.pdf`,
-              openTo: ['Full Stack', 'DevSecOps', 'Information Security'],
             }),
           },
         ],

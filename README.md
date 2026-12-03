@@ -53,8 +53,6 @@ Cybersecurity alerts, CTF labs, and security research through UTFPR’s VESPAS e
 
 ## Public resources
 
-- [Portuguese CV](https://thales-salata.dev/assets/curriculo-thales-salata.pdf)
-- [English résumé](https://thales-salata.dev/assets/resume-thales-salata-en.pdf)
 - [TCC / final paper](https://thales-salata.dev/assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf)
 - [Machine-readable portfolio](https://thales-salata.dev/index.md)
 

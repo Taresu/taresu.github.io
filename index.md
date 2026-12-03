@@ -7,24 +7,25 @@ I build and maintain web and mobile applications, integrate services and automat
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu
 - LinkedIn: https://www.linkedin.com/in/thales-sgarbi-salata/
-- CV (PT): https://thales-salata.dev/assets/curriculo-thales-salata.pdf
-- Résumé (EN): https://thales-salata.dev/assets/resume-thales-salata-en.pdf
 
 ---
 
 ## About
 
-I'm an Information Systems graduate from UTFPR, a public federal university whose program is rated top marks (5 stars) by the Guia do Estudante. I worked as a Full Stack developer on the university's institutional portal (until Sep 2026) and I co-founded Possamai Software Studio, an independent studio where I built Preço Afiado. At VESPAS I volunteer: I coordinate the cybersecurity Alerts Channel, mentor members with a focus on Blue Team, co-maintain the initiative's website, and contribute to its CTF labs and challenges.
+I'm an Infrastructure Analyst on the Tooling and Access team at Magalu Cloud and an Information Systems graduate from UTFPR, a public federal university whose program is rated top marks (5 stars) by the Guia do Estudante. I worked as a Full Stack developer on the university's institutional portal (until Sep 2026) and I co-founded Possamai Software Studio, an independent studio where I built Preço Afiado. At VESPAS I volunteer: I coordinate the cybersecurity Alerts Channel, mentor members with a focus on Blue Team, co-maintain the initiative's website, and contribute to its CTF labs and challenges.
 
 My experience connects development, operations and security: React/TypeScript and Python on the UTFPR Portal; Python, Astro and Cloudflare on Preço Afiado; automation, CI/CD, cloud and vulnerability investigation in corporate environments.
 
 I also use generative and agentic AI in software development and implemented a multi-agent orchestrator with the Anthropic API and MCP, while maintaining critical review of AI-assisted code.
 
-**Stats:** 3+ years in IT · 370 VoIP devices migrated · 5 organizations · 4 Cisco Networking Academy courses
+**Stats:** 3+ years in IT · 370 VoIP devices migrated · 6 organizations · 4 Cisco Networking Academy courses
 
 ---
 
 ## Experience
+
+### Infrastructure Analyst — Tooling and Access — Magalu Cloud (Nov 2026 – present)
+Infrastructure, automation and internal tooling on the Tooling and Access team of Magalu Cloud, the Brazilian public cloud from Grupo Magalu. Fully remote.
 
 ### Full Stack Developer — UTFPR (Mar 2026 – Sep 2026)
 Develop and maintain UTFPR's Portal with Plone 6 and Volto — integrating the React/Volto frontend with the Plone backend, aligned with the Gov.br Design System v4.0, including refactoring and modernizing legacy code. Investigate issues across application, services and environments; handle security fixes, technical documentation and CI/CD pipeline maintenance on GitLab. Collaborate with UI/UX, infrastructure and server teams to define, implement and release new solutions.

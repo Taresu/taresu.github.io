@@ -5,7 +5,7 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
   "frame-src 'none'",
   "form-action 'self'",
-  "script-src 'self' 'sha256-6UW7zb0O+BBgfbKCIZpy0pYX+2AOlQvN4c+y3603P1w=' 'sha256-i1fepjD+8wjzShChLhL2biTis7Nh1g+ii/JR37slmnM=' 'sha256-NkzeHGJ4cQ7HRt2Sb6sU8B4zXkiBnUO7lTyWdgnueng='",
+  "script-src 'self' 'sha256-TOkJnsiEpX/ZvJuTKIp48p96oIXwoCtnDlApHZkyx6o=' 'sha256-i1fepjD+8wjzShChLhL2biTis7Nh1g+ii/JR37slmnM=' 'sha256-IJD5PkUrDQGkdM/3SukMOqbVlKj20k5unnQljUk8n6I='",
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
