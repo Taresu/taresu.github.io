@@ -66,3 +66,7 @@ Rebuild with `/graphify .` after significant file additions.
 ## Commit & Pull Request Guidelines
 
 History follows Conventional Commit-style subjects, for example `feat(agent-readiness): add discovery files` or `fix(webmcp): align agent-facing facts`. Use an imperative, concise subject with a relevant scope. Pull requests should explain the user-visible change, list verification performed, link related issues or plans, and include before/after screenshots for visual changes. Do not commit generated `public/`, temporary screenshots, unrelated binaries, secrets, or local-only personal files.
+
+## Inline scripts and the CSP
+
+**CSP inline-script hashes:** every inline `<script>` in `index.html` is allow-listed by SHA-256 in `_headers` and `worker.js`. After editing any inline script, recompute the hashes, update both files, and check the deployed site in a headless browser: `serve.mjs` does not apply the CSP, so local `verify.mjs` passes while production breaks (this happened on 03/12/2026).

@@ -1346,10 +1346,10 @@ const assertions = [
     'the Portuguese VESPAS copy states volunteer role, Alerts Channel coordination and Blue Team mentoring',
   ],
   [
-    results.profile.chipLinks.total === 113 && results.profile.chipLinks.linked === 113 &&
+    results.profile.chipLinks.total === 114 && results.profile.chipLinks.linked === 114 &&
       results.profile.chipLinks.allSafeExternal && results.profile.chipLinks.nestedInteractive.length === 0 &&
       results.profile.chipLinks.emptyLabels === 0,
-    'all 113 experience, project and skill chips are safe external documentation links without nested interactions',
+    'all 114 experience, project and skill chips are safe external documentation links without nested interactions',
   ],
   [
     results.profile.tcc.title?.includes('Educação em Cibersegurança') &&
@@ -1395,13 +1395,13 @@ const assertions = [
     'the CMC internship sits inside its own employer group like the other organizations',
   ],
   [
-    results.profile.firstExperience === 'possamai' &&
+    results.profile.firstExperience === 'magalu' &&
       results.profile.experienceGroups.possamai.present &&
       results.profile.experienceGroups.possamai.employer === 'Possamai Software Studio' &&
       JSON.stringify(results.profile.experienceGroups.possamai.roles) === JSON.stringify(['Cofundador · estúdio independente']) &&
       !/sócio/i.test(results.profile.experienceGroups.possamai.text || '') &&
       results.profile.possamaiLink === 'https://possamai-studio.com/?utm_source=portfolio',
-    'the Possamai Software Studio partnership opens the experience timeline and links to the studio',
+    'the current Magalu Cloud role opens the timeline and the Possamai Software Studio partnership links to the studio',
   ],
   [
     results.profile.precoAfiado.secondProject === 'precoafiado' &&
@@ -1412,8 +1412,8 @@ const assertions = [
   ],
   [
     results.profile.yearsStat.value === '3+' && results.profile.yearsStat.label === 'anos em TI' &&
-      results.profile.organizationsStat.value === '5' && results.profile.organizationsStat.label === 'organizações' &&
-      results.profile.organizationsStat.groups === 5,
+      results.profile.organizationsStat.value === '6' && results.profile.organizationsStat.label === 'organizações' &&
+      results.profile.organizationsStat.groups === 6,
     'the About stats lead with verifiable experience instead of the pilot score',
   ],
   [
@@ -1448,7 +1448,7 @@ const assertions = [
     'the hero invites visitors into the interactive phishing journey',
   ],
   [
-    JSON.stringify(results.profile.heroActions) === JSON.stringify(['journey', 'projects', 'cv']) &&
+    JSON.stringify(results.profile.heroActions) === JSON.stringify(['journey', 'projects']) &&
       results.profile.heroJourneyOutlined && results.profile.heroPrimary === null,
     'the outlined journey button leads the hero actions and the CV download moves to the end',
   ],
@@ -1653,6 +1653,7 @@ const assertions = [
   ],
   [
     JSON.stringify(results.en.experienceDates) === JSON.stringify({
+      magalu: 'Nov 2026',
       possamai: 'Mar 2026',
       utfs: 'Mar 2026',
       utf: 'Sep 2025 — Jul 2026',
@@ -1740,7 +1741,7 @@ const assertions = [
     'the consolidated credential-verification note is translated in English',
   ],
   [
-    results.englishReloadChipLinks.total === 113 && results.englishReloadChipLinks.linked === 113,
+    results.englishReloadChipLinks.total === 114 && results.englishReloadChipLinks.linked === 114,
     'all documentation chips remain linked when English is the saved language at page load',
   ],
   [results.tccPdf.status === 200 && results.tccPdf.type === 'application/pdf', 'TCC PDF is readable from the portfolio'],
@@ -1804,7 +1805,7 @@ const assertions = [
     results.reducedMotionAmbientPlayer.transforms.every(v => v === '' || v === 'none'),
     'equalizer bars stay static under prefers-reduced-motion',
   ],
-  [results.profile.employerLogos.length === 5, 'each employer group has one logo'],
+  [results.profile.employerLogos.length === 6, 'each employer group has one logo'],
   [results.profile.employerLogos.every(l => l.alt && l.alt.length > 0), 'all employer logos have alt text'],
   [
     results.profile.employerLogos.every(l => l.bg === (l.alt === 'Possamai Software Studio' ? 'light' : 'dark')),
