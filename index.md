@@ -108,7 +108,7 @@ Contribute to VESPAS labs and challenges and coordinate the Alerts Channel. For 
 
 ## Contact
 
-Open to Full Stack, DevSecOps and Information Security opportunities. If your team needs to connect product, operations and security, let's talk.
+Want to talk Full Stack, DevSecOps or Information Security? Get in touch.
 
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu

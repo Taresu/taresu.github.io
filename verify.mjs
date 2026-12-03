@@ -1616,10 +1616,8 @@ const assertions = [
     'all four contact buttons share the same top edge and height',
   ],
   [
-    results.profile.linkedinAvailability.text === 'Open to Work ativo · visível apenas para recrutadores' &&
-      results.profile.linkedinAvailability.position === 'absolute' &&
-      results.profile.linkedinAvailability.descriptionGap >= 40,
-    'LinkedIn shows the recruiter-only Open to Work status without affecting button alignment',
+    results.profile.linkedinAvailability.text === undefined,
+    'the contact section no longer advertises an Open to Work status',
   ],
   [
     results.profile.discordCopy.present && results.profile.discordCopy.isButton &&
@@ -1710,8 +1708,8 @@ const assertions = [
   ],
   [results.en.vwItRole === 'IT Intern', 'the earlier Volkswagen role is translated in English'],
   [
-    results.en.linkedinAvailability === 'Open to Work active · visible to recruiters only',
-    'the recruiter-only LinkedIn availability status is translated in English',
+    results.en.linkedinAvailability === undefined,
+    'the English contact section no longer advertises an Open to Work status',
   ],
   [
     [
@@ -1780,9 +1778,8 @@ const assertions = [
   ],
   [results.mobileProjectPathWraps.length === 0, 'project path labels remain readable on one line at mobile width'],
   [
-    results.mobileLinkedinAvailability.present && results.mobileLinkedinAvailability.fullyVisible &&
-      results.mobileLinkedinAvailability.centered,
-    'the LinkedIn availability status stays fully visible and centered on mobile',
+    !results.mobileLinkedinAvailability.present,
+    'no Open to Work status is shown on mobile',
   ],
   [
     results.mobileAmbientPlayer.present && results.mobileAmbientPlayer.withinViewport &&
