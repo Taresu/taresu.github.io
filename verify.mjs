@@ -1334,10 +1334,10 @@ const assertions = [
   ],
   [
     results.profile.vespasResponsibility.about?.includes('canal de alertas de segurança') &&
-      results.profile.vespasResponsibility.about?.includes('mentoro integrantes em Blue Team') &&
+      results.profile.vespasResponsibility.about?.includes('ajudo quem está começando em Blue Team') &&
       results.profile.vespasResponsibility.role === 'Voluntário — Alertas, CTF & Site' &&
       results.profile.vespasResponsibility.alerts?.startsWith('Coordeno o Canal de Alertas') &&
-      results.profile.vespasResponsibility.labs?.startsWith('Mentoro') &&
+      results.profile.vespasResponsibility.labs?.startsWith('Ajudo os integrantes') &&
       results.profile.vespasResponsibility.site?.startsWith('Também sou um dos mantenedores') &&
       results.profile.vespasResponsibility.siteHref === 'https://utfpr.curitiba.br/vespas/' &&
       !results.profile.vespasChallenge.summary?.includes('Coordeno os labs'),
