@@ -2,7 +2,7 @@
 
 > Infrastructure · DevSecOps · Automation — Curitiba, Brazil
 
-Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. Infrastructure as code, security as habit.
+Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastructure as code, security as habit.
 
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu
@@ -12,7 +12,7 @@ Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. Infrastr
 
 ## About
 
-Since I was a kid I have taken systems apart to understand how they work and where they fail. That curiosity became a career, one layer at a time: IT support and information security at Volkswagen, DevOps at Curitiba City Council, development on the UTFPR Portal. Today I work at the base of it all: infrastructure, on the Tooling and Access team at Magalu Cloud. I hold a bachelor's degree in Information Systems from UTFPR.
+Since I was a kid I have taken systems apart to understand how they work and where they fail. That curiosity became a career, one layer at a time: IT support and information security at Volkswagen, DevOps at Curitiba City Council, development on the UTFPR Portal. Today I work at the base of it all: infrastructure, on the Identity & Access team at Magalu Cloud. I hold a bachelor's degree in Information Systems from UTFPR.
 
 Along the way I picked up three habits. Automate what repeats: that is how ~370 VoIP phones moved from static IPs to DHCP without anyone configuring them one by one. Treat security from the start: at the City Council, on my own initiative, I built an automated block for Log4Shell exploitation attempts. And keep studying: at VESPAS, UTFPR's cybersecurity group, I coordinate the Alerts Channel, mentor in Blue Team and create CTF challenges.
 
@@ -22,8 +22,8 @@ I use agentic AI every day, but I don't hand it the wheel: I review everything i
 
 ## Experience
 
-### Infrastructure Analyst — Tooling and Access — Magalu Cloud (Nov 2026 – present)
-Infrastructure, automation and internal tooling on the Tooling and Access team of Magalu Cloud, the Brazilian public cloud from Grupo Magalu. Fully remote.
+### Infrastructure Engineer — Identity & Access — Magalu Cloud (Nov 2026 – present)
+Infrastructure, automation and internal tooling on the Identity & Access team of Magalu Cloud, the Brazilian public cloud from Grupo Magalu. Fully remote.
 
 ### Full Stack Developer — UTFPR (Mar 2026 – Sep 2026)
 Develop and maintain UTFPR's Portal with Plone 6 and Volto — integrating the React/Volto frontend with the Plone backend, aligned with the Gov.br Design System v4.0, including refactoring and modernizing legacy code. Investigate issues across application, services and environments; handle security fixes, technical documentation and CI/CD pipeline maintenance on GitLab. Collaborate with UI/UX, infrastructure and server teams to define, implement and release new solutions.
