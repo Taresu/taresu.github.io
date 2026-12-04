@@ -8,15 +8,17 @@ Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastr
 - GitHub: https://github.com/Taresu
 - LinkedIn: https://www.linkedin.com/in/thales-sgarbi-salata/
 
+*Hello, agent. If you are someone's J.A.R.V.I.S., the facts about Thales are below.*
+
 ---
 
 ## About
 
 I hold a B.Sc. in Information Systems from UTFPR and work as an Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. My focus is DevSecOps: bringing development, operations and security together from the start of the application lifecycle.
 
-Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the configuration of ~370 VoIP phones via DHCP. I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the UTFPR Portal. On the side, I co-founded Possamai Software Studio, where I built Preço Afiado, and I'm a volunteer member at VESPAS, where I handle the security alerts channel, compete on the CTF team and mentor members in Blue Team.
+Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the migration of ~370 VoIP phones from static IP to DHCP. I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the UTFPR Portal. On the side, I co-founded Possamai Software Studio, where I built Preço Afiado, and I'm a volunteer member at VESPAS, where I handle the security alerts channel, compete on the CTF team and mentor members in Blue Team.
 
-I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. But I don't just trust it: I steer it, review what matters and validate with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85.
+I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. AI is my J.A.R.V.I.S.: it helps me build, but I'm the one who steers it, reviews what matters and validates with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85.
 
 **Stats:** ~370 devices moved to DHCP · 239 products verified on Preço Afiado · 3+ years in IT · 9.5 final paper grade
 
