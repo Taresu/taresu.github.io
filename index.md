@@ -1,8 +1,8 @@
 # Thales Sgarbi Salata — Personal Portfolio
 
-> Full Stack · DevSecOps · Information Security — Curitiba, Brazil
+> Infrastructure · DevSecOps · Automation — Curitiba, Brazil
 
-I build and maintain web and mobile applications, integrate services and automate infrastructure with security embedded in the development lifecycle.
+Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. I automate what repeats and treat security from the start, not as a patch at the end.
 
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu
@@ -61,10 +61,10 @@ Mixed-methods applied research that developed and evaluated a cybersecurity educ
 
 Dependency-free Go CLI that verifies files downloaded outside the package manager against trusted sources. Every result reports its trust tier: OpenPGP signature, pinned hash, or unverified.
 
-### [Preço Afiado](https://precoafiado.com.br/) — Supplement price comparison (Possamai Software Studio)
+### [Preço Afiado](https://precoafiado.com.br/) — Supplement guides and comparison (Possamai Software Studio)
 *Stack: Python, SQLite, Astro, Cloudflare Workers, Pagefind*
 
-A live product that collects whey protein and creatine offers from Amazon and Mercado Livre and ranks them by real cost: price per 25 g of protein or per 3 g dose. It keeps price history, static search and deploys automatically after every collection run. My role: concept, data collection, backend, frontend and deploy.
+A live site that analyzes whey protein and creatine sold in Brazil from the official label of each flavor and package, certifications and published lab reports: 239 verified products, side-by-side comparison on objective criteria, guides grounded in studies and Anvisa rules, and real-cost calculators per 25 g of protein or 3 g dose. No brand pays to appear. My role: concept, data curation, backend, frontend and deploy.
 
 ### VoIP migration at scale
 *Stack: Python, Selenium, requests*

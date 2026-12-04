@@ -1,9 +1,9 @@
 # Thales Sgarbi Salata
 
-**Full Stack · DevSecOps · Information Security**<br>
+**Infrastructure · DevSecOps · Automation**<br>
 Curitiba, Brazil
 
-I build and maintain web and mobile products, automate infrastructure, and bring security into the development lifecycle.
+Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. I automate what repeats and treat security from the start, not as a patch at the end.
 
 [Portfolio](https://thales-salata.dev/) · [GitHub](https://github.com/Taresu) · [LinkedIn](https://www.linkedin.com/in/thales-sgarbi-salata/) · [Email](mailto:thales.salata@gmail.com)
 
@@ -27,7 +27,7 @@ React and Volto interfaces integrated with Plone 6, aligned with the Gov.br Desi
 
 ### Preço Afiado
 
-A live supplement price comparison built at Possamai Software Studio: automated Amazon and Mercado Livre collection in Python, ranking by real cost per 25 g of protein or per 3 g dose, and an Astro site on Cloudflare Workers that redeploys after every run.
+Supplement guides and comparison built at Possamai Software Studio: whey protein and creatine analyzed from official labels, certifications and published lab reports, with real-cost calculators per 25 g of protein or 3 g dose, on an Astro site with Cloudflare Workers.
 
 [Visit Preço Afiado](https://precoafiado.com.br/)
 
