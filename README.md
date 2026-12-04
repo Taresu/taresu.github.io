@@ -1,6 +1,6 @@
 # Thales Sgarbi Salata
 
-**Infrastructure · DevSecOps · Automation**<br>
+**Infrastructure · DevSecOps · Cybersecurity · AI Agents**<br>
 Curitiba, Brazil
 
 Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastructure as code, security as habit.
