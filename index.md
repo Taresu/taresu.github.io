@@ -14,11 +14,11 @@ Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastr
 
 ## About
 
-I hold a B.Sc. in Information Systems from UTFPR and work as an Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. My focus is DevSecOps: bringing development, operations and security together from the start of the application lifecycle.
+I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity & Access team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle.
 
-Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the migration of ~370 VoIP phones from static IP to DHCP. I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the UTFPR Portal. On the side, I co-founded Possamai Software Studio, where I built Preço Afiado, and I'm a volunteer member at VESPAS, where I handle the security alerts channel, compete on the CTF team and mentor members in Blue Team.
+Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip). I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal). On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado](https://thales-salata.dev/#project-precoafiado), and I'm a volunteer member at [V.E.S.P.A.S](https://utfpr.curitiba.br/vespas/) (Vanguarda de Estudos em Segurança, Privacidade e Ameaças em Sistemas), UTFPR's cybersecurity group, where I handle the security alerts channel, compete on the CTF team and mentor members in **Blue Team**.
 
-I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. AI is my J.A.R.V.I.S.: it helps me build, but I'm the one who steers it, reviews what matters and validates with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85.
+I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. AI agents make up my J.A.R.V.I.S.: they help me build, but I'm the one who steers them, reviews what matters and validates with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85.
 
 **Stats:** ~370 devices moved to DHCP · 239 products analyzed on Preço Afiado · 3+ years in IT · 9.5 final paper grade
 
