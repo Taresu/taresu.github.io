@@ -1333,8 +1333,8 @@ const assertions = [
     'the VESPAS description stays close to the Portal card density',
   ],
   [
-    results.profile.vespasResponsibility.about?.includes('coordeno o Canal de Alertas') &&
-      results.profile.vespasResponsibility.about?.includes('mentoro em Blue Team') &&
+    results.profile.vespasResponsibility.about?.includes('canal de alertas de segurança') &&
+      results.profile.vespasResponsibility.about?.includes('mentoro integrantes em Blue Team') &&
       results.profile.vespasResponsibility.role === 'Voluntário — Alertas, CTF & Site' &&
       results.profile.vespasResponsibility.alerts?.startsWith('Coordeno o Canal de Alertas') &&
       results.profile.vespasResponsibility.labs?.startsWith('Mentoro') &&
@@ -1674,8 +1674,8 @@ const assertions = [
     'the AInjection challenge context is translated in the English VESPAS card',
   ],
   [
-    results.en.vespasResponsibility.about?.includes('I coordinate the Alerts Channel') &&
-      results.en.vespasResponsibility.about?.includes('mentor in Blue Team') &&
+    results.en.vespasResponsibility.about?.includes('security alerts channel') &&
+      results.en.vespasResponsibility.about?.includes('mentor members in Blue Team') &&
       results.en.vespasResponsibility.role === 'Volunteer — Alerts, CTF & Website' &&
       results.en.vespasResponsibility.alerts?.startsWith('I coordinate the cybersecurity Alerts Channel') &&
       results.en.vespasResponsibility.labs?.startsWith('I mentor') &&

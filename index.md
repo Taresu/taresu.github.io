@@ -12,11 +12,11 @@ Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastr
 
 ## About
 
-Since I was a kid I have taken systems apart to understand how they work and where they fail. That curiosity became a career, one layer at a time: IT support and information security at Volkswagen, DevOps at Curitiba City Council, development on the UTFPR Portal. Today I work at the base of it all: infrastructure, on the Identity & Access team at Magalu Cloud. I hold a bachelor's degree in Information Systems from UTFPR.
+I hold a B.Sc. in Information Systems from UTFPR and work as an Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. My focus is DevSecOps: bringing development, operations and security together from the start of the application lifecycle.
 
-Along the way I picked up three habits. Automate what repeats: that is how ~370 VoIP phones moved from static IPs to DHCP without anyone configuring them one by one. Treat security from the start: at the City Council, on my own initiative, I built an automated block for Log4Shell exploitation attempts. And keep studying: at VESPAS, UTFPR's cybersecurity group, I coordinate the Alerts Channel, mentor in Blue Team and create CTF challenges.
+Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the configuration of ~370 VoIP phones via DHCP. I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the UTFPR Portal. On the side, I co-founded Possamai Software Studio, where I built Preço Afiado, and I'm a volunteer member at VESPAS, where I handle the security alerts channel, compete on the CTF team and mentor members in Blue Team.
 
-I use agentic AI every day, but I don't hand it the wheel: I review everything it writes.
+I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. But I don't just trust it: I steer it, review what matters and validate with tests.
 
 **Stats:** ~370 devices moved to DHCP · 239 products verified on Preço Afiado · 3+ years in IT · 9.5 final paper grade
 
