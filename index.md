@@ -2,7 +2,7 @@
 
 > Infra · DevSecOps · Cybersecurity · AI Agents — Curitiba, Brazil
 
-Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastructure as code, security as habit.
+Infrastructure Engineer at Magalu Cloud, on the Identity and Access Management (IAM) team. Infrastructure as code, security as habit.
 
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu
@@ -14,20 +14,20 @@ Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastr
 
 ## About
 
-I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity & Access team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle, with defense in depth, layered like a cyber onion.
+I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity and Access Management (IAM) team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle, with defense in depth, layered like a cyber onion (each layer costs a night of sleep, but it's worth it).
 
-Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip). I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal).
+Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip) (nobody had to set up phones one by one; you're welcome). I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal).
 
 On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado](https://thales-salata.dev/#project-precoafiado). I'm also a volunteer member at [V.E.S.P.A.S](https://utfpr.curitiba.br/vespas/) (Vanguarda de Estudos em Segurança, Privacidade e Ameaças em Sistemas), UTFPR's cybersecurity group, where I handle the security alerts channel, compete on the CTF team and mentor members in **Blue Team**.
 
-I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. AI agents make up my J.A.R.V.I.S.: they help me build, but I'm the one who steers them, reviews what matters and validates with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85.
+I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. AI agents make up my J.A.R.V.I.S.: they help me build, but I'm the one who steers them, reviews what matters and validates with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85 (spoiler: I'm not at the Mark 85 yet).
 
 **Stats:** ~370 devices moved to DHCP · 239 products analyzed on Preço Afiado · 3+ years in IT · 9.5 final paper grade
 
 ## Experience
 
-### Infrastructure Engineer — Identity & Access — Magalu Cloud (Nov 2026 – present)
-Infrastructure, automation and internal tooling on the Identity & Access team of Magalu Cloud, the Brazilian public cloud from Grupo Magalu. Fully remote. The team runs the internal identity, access and connectivity services that the other engineering teams rely on.
+### Infrastructure Engineer — Identity and Access Management (IAM) — Magalu Cloud (Nov 2026 – present)
+Infrastructure, automation and internal tooling on the Identity and Access Management (IAM) team of Magalu Cloud, the Brazilian public cloud from Grupo Magalu. Fully remote. The team runs the internal identity, access and connectivity services that the other engineering teams rely on.
 *Stack: Linux, Ansible, IAM, IaC, HashiCorp Vault, DevOps*
 
 ### Full Stack Developer — UTFPR (Mar 2026 – Sep 2026)
@@ -111,7 +111,7 @@ Contribute to VESPAS labs and challenges and coordinate the Alerts Channel. For 
 
 ## Contact
 
-Want to talk Full Stack, DevSecOps, Cyber (or anything else)? Hit me up.
+Want to talk Full Stack, DevSecOps, Cyber (or anything else)? Hit me up. (I reply faster than a Friday deploy goes wrong.)
 
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu

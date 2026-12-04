@@ -3,15 +3,15 @@
 **Infra · DevSecOps · Cybersecurity · AI Agents**<br>
 Curitiba, Brazil
 
-Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastructure as code, security as habit.
+Infrastructure Engineer at Magalu Cloud, on the Identity and Access Management (IAM) team. Infrastructure as code, security as habit.
 
 [Portfolio](https://thales-salata.dev/) · [GitHub](https://github.com/Taresu) · [LinkedIn](https://www.linkedin.com/in/thales-sgarbi-salata/) · [Email](mailto:thales.salata@gmail.com)
 
 ## Profile
 
-I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity & Access team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle, with defense in depth, layered like a cyber onion.
+I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity and Access Management (IAM) team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle, with defense in depth, layered like a cyber onion (each layer costs a night of sleep, but it's worth it).
 
-Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip). I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal).
+Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip) (nobody had to set up phones one by one; you're welcome). I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal).
 
 On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado](https://thales-salata.dev/#project-precoafiado). I'm also a volunteer member at [V.E.S.P.A.S](https://utfpr.curitiba.br/vespas/) (Vanguarda de Estudos em Segurança, Privacidade e Ameaças em Sistemas), UTFPR's cybersecurity group, where I handle the security alerts channel, compete on the CTF team and mentor members in **Blue Team**.
 
