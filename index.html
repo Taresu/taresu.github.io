@@ -733,7 +733,16 @@
     #experiencia .tl-item > div { grid-column: 1 / -1; }
     #experiencia .tl-item > .org-network-control { grid-column: 2; }
   }
-  .contact-control { height: 50px; }
+  .contact-control { height: 50px; justify-content: center; }
+  @media (min-width: 640px) {
+    .contact-actions > a.contact-control,
+    .linkedin-contact > .contact-control { min-width: 10.5rem; }
+  }
+  @media (max-width: 639px) {
+    #contato .contact-actions { flex-direction: column; align-items: center; }
+    #contato .contact-actions > div { width: 100%; }
+    #contato .contact-actions .contact-control { width: min(100%, 20rem); }
+  }
   /* ── Ambient terminal radio ── */
   body { padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
   .ambient-player {
@@ -1857,7 +1866,7 @@
       <a data-contact="github" href="https://github.com/Taresu" target="_blank" rel="noopener" class="contact-control btn-ghost inline-flex items-center gap-2 font-mono text-sm text-fog px-6 py-3.5 rounded-md"><svg class="line-icon line-icon--contact" data-icon="git-branch" data-icon-context="contact" aria-hidden="true" focusable="false"><use href="#icon-git-branch"></use></svg>GitHub ↗</a>
       <div class="flex flex-col items-center gap-2">
         <button type="button" data-contact="discord" data-discord-copy data-copy-value="tsalada" data-copy-action-pt="copiar" data-copy-action-en="copy" data-copy-success-pt="Copiado" data-copy-success-en="Copied" data-copy-aria-pt="Copiar nome de usuário do Discord: tsalada" data-copy-aria-en="Copy Discord username: tsalada" aria-label="Copiar nome de usuário do Discord: tsalada" class="contact-control btn-ghost inline-flex items-center gap-2 font-mono text-sm text-fog px-6 py-3.5 rounded-md cursor-pointer"><svg class="line-icon line-icon--contact" data-icon="message-circle" data-icon-context="contact" aria-hidden="true" focusable="false"><use href="#icon-message-circle"></use></svg><span>Discord: tsalada</span><span data-copy-feedback aria-live="polite" class="ml-1 text-[9px] uppercase tracking-wider text-purple-light">copiar</span></button>
-        <p class="max-w-[18rem] text-center font-mono text-[10px] leading-relaxed text-fog/70">
+        <p class="w-0 min-w-full max-w-[18rem] text-center font-mono text-[10px] leading-relaxed text-fog/70">
           <span data-discord-guide data-i18n="contact.discordGuide">Copie o usuário e abra Amigos → Adicionar amigo.</span>
           <a data-discord-open href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer" class="ml-1 text-purple-light hover:text-purple transition-colors"><span data-i18n="contact.discordOpen">Abrir Discord</span> ↗</a>
         </p>
@@ -1942,7 +1951,7 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-fog/70">
       <div class="footer-brand-lockup">
         <img data-brand-shield="footer" src="assets/brand/thales-salata-shield.png" width="56" height="56" alt="" aria-hidden="true" loading="lazy" decoding="async" class="brand-shield footer-brand-shield">
-        <p>© <span id="year">2026</span> Thales Sgarbi Salata — <span data-i18n="footer.tag">junto o que costuma ficar em times separados.</span></p>
+        <p>© <span id="year">2026</span> Thales Sgarbi Salata — <span data-i18n="footer.tag">infraestrutura como código, segurança como hábito.</span></p>
       </div>
       <p class="text-terminal/80">[ operator_status: <span class="text-terminal">ONLINE</span> ]</p>
     </div>
@@ -2058,7 +2067,7 @@
         'contact.kicker': 'o que vem agora?', 'contact.title': 'Vamos conversar',
         'contact.sub': 'Quer trocar uma ideia sobre Full Stack, DevSecOps, Cyber (ou qualquer outra coisa)? Chama aí.',
         'contact.cta': 'E-mail', 'contact.discordGuide': 'Copie o usuário e abra Amigos → Adicionar amigo.', 'contact.discordOpen': 'Abrir Discord',
-        'footer.tag': 'junto o que costuma ficar em times separados.',
+        'footer.tag': 'infraestrutura como código, segurança como hábito.',
         'verification.kicker': 'evidência independente', 'verification.title': 'Verificação pública', 'verification.sub': 'Veja como o site se sai em verificações públicas e consulte os detalhes de cada análise.', 'verification.viewReport': 'ver evidência completa ↗', 'verification.submitDomain': 'adicionar domínio ao índice ↗', 'verification.agent': 'agent readiness', 'verification.agentPending': 'ainda não medido', 'verification.agentDescription': 'CrawlIndex · medição pública com evidências e atualização periódica.', 'verification.performance': 'performance', 'verification.performanceDescription': 'Google PageSpeed Insights · laboratório Lighthouse e dados reais do Chrome quando disponíveis.', 'verification.performanceAction': 'ver relatório PageSpeed ↗', 'verification.quality': 'qualidade web', 'verification.qualityDescription': 'WebAnalyzer · SEO, performance, acessibilidade, UI/UX, segurança e AI-readiness.', 'verification.accessibility': 'acessibilidade', 'verification.accessibilityDescription': 'WebAIM WAVE · ferramenta automatizada de avaliação de acessibilidade que aponta possíveis barreiras para revisão manual.', 'verification.runScan': 'ver relatório WAVE ↗', 'verification.w3c': 'validação HTML', 'verification.w3cDescription': 'W3C HTML Checker · validação do markup publicado, sem badge de aprovação automática.', 'verification.w3cStatus': '0 erros · 0 warnings na última verificação', 'verification.w3cAction': 'validar HTML ↗', 'verification.viewScore': 'ver pontuação ↗', 'verification.apiEvidence': 'documentação da API ↗',
       },
       en: {
@@ -2143,7 +2152,7 @@
         'contact.kicker': "what's next?", 'contact.title': "Let's talk",
         'contact.sub': 'Want to talk Full Stack, DevSecOps, Cyber (or anything else)? Hit me up.',
         'contact.cta': 'E-mail', 'contact.discordGuide': 'Copy the username, then open Friends → Add Friend.', 'contact.discordOpen': 'Open Discord',
-        'footer.tag': 'I join up what usually lives in separate teams.',
+        'footer.tag': 'infrastructure as code, security as habit.',
         'verification.kicker': 'independent evidence', 'verification.title': 'Public verification', 'verification.sub': 'See how the site performs in public checks and explore the details behind each result.', 'verification.viewReport': 'view full evidence ↗', 'verification.submitDomain': 'add domain to the index ↗', 'verification.agent': 'agent readiness', 'verification.agentPending': 'not measured yet', 'verification.agentDescription': 'CrawlIndex · public measurement with evidence and periodic updates.', 'verification.performance': 'performance', 'verification.performanceDescription': 'Google PageSpeed Insights · Lighthouse lab data and real Chrome data when available.', 'verification.performanceAction': 'view PageSpeed report ↗', 'verification.quality': 'web quality', 'verification.qualityDescription': 'WebAnalyzer · SEO, performance, accessibility, UI/UX, security and AI readiness.', 'verification.accessibility': 'accessibility', 'verification.accessibilityDescription': 'WebAIM WAVE · automated accessibility evaluation tool that flags possible barriers for manual review.', 'verification.runScan': 'view WAVE report ↗', 'verification.w3c': 'HTML validation', 'verification.w3cDescription': 'W3C HTML Checker · validates the published markup without implying automatic approval.', 'verification.w3cStatus': '0 errors · 0 warnings in the latest check', 'verification.w3cAction': 'validate HTML ↗', 'verification.viewScore': 'view score ↗', 'verification.apiEvidence': 'API documentation ↗',
       }
     };
