@@ -20,7 +20,7 @@ Previously, I was a DevOps Intern at Curitiba City Council, where I worked with 
 
 I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. AI is my J.A.R.V.I.S.: it helps me build, but I'm the one who steers it, reviews what matters and validates with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85.
 
-**Stats:** ~370 devices moved to DHCP · 239 products verified on Preço Afiado · 3+ years in IT · 9.5 final paper grade
+**Stats:** ~370 devices moved to DHCP · 239 products analyzed on Preço Afiado · 3+ years in IT · 9.5 final paper grade
 
 ## Experience
 
@@ -64,7 +64,7 @@ Dependency-free Go CLI that verifies files downloaded outside the package manage
 ### [Preço Afiado](https://precoafiado.com.br/) — Supplement guides and comparison (Possamai Software Studio)
 *Stack: Python, SQLite, Astro, Cloudflare Workers, Pagefind*
 
-A live site that analyzes whey protein and creatine sold in Brazil from the official label of each flavor and package, certifications and published lab reports: 239 verified products, side-by-side comparison on objective criteria, guides grounded in studies and Anvisa rules, and real-cost calculators per 25 g of protein or 3 g dose. No brand pays to appear. My role: concept, data curation, backend, frontend and deploy.
+A live site that analyzes whey protein and creatine sold in Brazil from the official label of each flavor and package, certifications and published lab reports: 239 analyzed products, side-by-side comparison on objective criteria, guides grounded in studies and Anvisa rules, and real-cost calculators per 25 g of protein or 3 g dose. No brand pays to appear. My role: concept, data curation, backend, frontend and deploy.
 
 ### VoIP migration at scale
 *Stack: Python, Selenium, requests*
