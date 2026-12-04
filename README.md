@@ -11,7 +11,7 @@ Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastr
 
 I hold a B.Sc. in Information Systems from UTFPR and work as an Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. My focus is DevSecOps: bringing development, operations and security together from the start of the application lifecycle.
 
-Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the configuration of ~370 VoIP phones via DHCP. I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the UTFPR Portal. On the side, I co-founded Possamai Software Studio, where I built Preço Afiado, and I'm a volunteer member at VESPAS, where I handle the security alerts channel, compete on the CTF team and mentor members in Blue Team.
+Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the migration of ~370 VoIP phones from static IP to DHCP. I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the UTFPR Portal. On the side, I co-founded Possamai Software Studio, where I built Preço Afiado, and I'm a volunteer member at VESPAS, where I handle the security alerts channel, compete on the CTF team and mentor members in Blue Team.
 
 ## Selected work
 
