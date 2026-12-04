@@ -1344,10 +1344,10 @@ const assertions = [
     'the Portuguese VESPAS copy states volunteer role, Alerts Channel coordination and Blue Team mentoring',
   ],
   [
-    results.profile.chipLinks.total === 112 && results.profile.chipLinks.linked === 112 &&
+    results.profile.chipLinks.total === 117 && results.profile.chipLinks.linked === 117 &&
       results.profile.chipLinks.allSafeExternal && results.profile.chipLinks.nestedInteractive.length === 0 &&
       results.profile.chipLinks.emptyLabels === 0,
-    'all 112 experience, project and skill chips are safe external documentation links without nested interactions',
+    'all 117 experience, project and skill chips are safe external documentation links without nested interactions',
   ],
   [
     results.profile.tcc.title?.includes('Educação em Cibersegurança') &&
@@ -1728,7 +1728,7 @@ const assertions = [
     'the consolidated credential-verification note is translated in English',
   ],
   [
-    results.englishReloadChipLinks.total === 112 && results.englishReloadChipLinks.linked === 112,
+    results.englishReloadChipLinks.total === 117 && results.englishReloadChipLinks.linked === 117,
     'all documentation chips remain linked when English is the saved language at page load',
   ],
   [results.tccPdf.status === 200 && results.tccPdf.type === 'application/pdf', 'TCC PDF is readable from the portfolio'],
