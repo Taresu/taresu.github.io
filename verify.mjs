@@ -1226,7 +1226,7 @@ const assertions = [
     ),
     'English SEO metadata reinforces the page common keywords',
   ],
-  [results.profile.role.includes('Infraestrutura') && results.profile.role.includes('DevSecOps'), 'hero leads with infrastructure and DevSecOps'],
+  [results.profile.role.startsWith('Infra ·') && results.profile.role.includes('DevSecOps'), 'hero leads with infra and DevSecOps'],
   [
     results.profile.brandShields.map(image => image.context).join(',') === 'hero,about,footer' &&
       results.profile.brandShields.every(image =>

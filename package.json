@@ -1,7 +1,7 @@
 {
   "name": "personal-portfolio",
   "version": "1.0.0",
-  "description": "Portfólio pessoal de Thales Sgarbi Salata — Infraestrutura / DevSecOps / Cibersegurança / Agentes de IA",
+  "description": "Portfólio pessoal de Thales Sgarbi Salata — Infra / DevSecOps / Cibersegurança / Agentes de IA",
   "scripts": {
     "start": "node serve.mjs",
     "screenshot": "node screenshot.mjs",
