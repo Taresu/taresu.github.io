@@ -14,7 +14,7 @@ Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastr
 
 ## About
 
-I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity & Access team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle.
+I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity & Access team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle, with defense in depth, layered like a cyber onion.
 
 Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip). I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal).
 
