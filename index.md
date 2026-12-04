@@ -25,7 +25,8 @@ I use generative and agentic AI in my work and built a multi-agent orchestrator 
 ## Experience
 
 ### Infrastructure Engineer — Identity & Access — Magalu Cloud (Nov 2026 – present)
-Infrastructure, automation and internal tooling on the Identity & Access team of Magalu Cloud, the Brazilian public cloud from Grupo Magalu. Fully remote.
+Infrastructure, automation and internal tooling on the Identity & Access team of Magalu Cloud, the Brazilian public cloud from Grupo Magalu. Fully remote. The team runs the internal identity, access and connectivity services that the other engineering teams rely on.
+*Stack: Linux, Ansible, IAM, IaC, HashiCorp Vault, DevOps*
 
 ### Full Stack Developer — UTFPR (Mar 2026 – Sep 2026)
 Develop and maintain UTFPR's Portal with Plone 6 and Volto — integrating the React/Volto frontend with the Plone backend, aligned with the Gov.br Design System v4.0, including refactoring and modernizing legacy code. Investigate issues across application, services and environments; handle security fixes, technical documentation and CI/CD pipeline maintenance on GitLab. Collaborate with UI/UX, infrastructure and server teams to define, implement and release new solutions.
