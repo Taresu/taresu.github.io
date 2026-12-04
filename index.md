@@ -14,11 +14,11 @@ Infrastructure Engineer at Magalu Cloud, on the Identity and Access Management (
 
 ## About
 
-I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity and Access Management (IAM) team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle, with defense in depth, layered like a cyber onion (each layer costs a night of sleep, but it's worth it).
+B.Sc. in Information Systems from [UTFPR](https://www.utfpr.edu.br/) and **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity and Access Management (IAM) team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle, with defense in depth, layered like a cyber onion (each layer costs a night of sleep, but it's worth it).
 
-Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip) (nobody had to set up phones one by one by hand; you're welcome). I was also an Information Security Intern at Volkswagen do Brasil (no pentesting autonomous cars, though: principle of least privilege) and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal) (where I ended up acting as the portal's de facto maintainer).
+Previously, I was a [DevOps Intern at Curitiba City Council](https://thales-salata.dev/#exp-cmc), where I worked with Ansible and automated the migration of ~370 VoIP phones from static IP to DHCP (nobody had to set up phones one by one by hand; you're welcome). I was also an [Information Security Intern at Volkswagen do Brasil](https://thales-salata.dev/#exp-vw) (no pentesting autonomous cars, though: principle of least privilege) and a [Full Stack Developer on the UTFPR Portal](https://thales-salata.dev/#exp-utfpr) (where I ended up acting as the portal's de facto maintainer).
 
-On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado](https://thales-salata.dev/#project-precoafiado). I'm also a volunteer member at [V.E.S.P.A.S](https://utfpr.curitiba.br/vespas/) (Vanguarda de Estudos em Segurança, Privacidade e Ameaças em Sistemas), UTFPR's cybersecurity group, where I handle the security alerts channel, compete on the CTF team and mentor members in **Blue Team**.
+On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado](https://thales-salata.dev/#project-precoafiado). I'm also a volunteer member at [V.E.S.P.A.S](https://utfpr.curitiba.br/vespas/) (Vanguarda de Estudos em Segurança, Privacidade e Ameaças em Sistemas), UTFPR's cybersecurity group, where I handle the security alerts channel, help maintain the group's website and Notion, and mentor members in **Blue Team**.
 
 I use generative and agentic AI in my work and built a multi-agent orchestrator with the Anthropic API and MCP. AI agents make up my J.A.R.V.I.S.: they help me build, but I'm the one who steers them, reviews what matters and validates with tests. And I improve with every iteration, like Tony Stark, from the Mark I to the Mark 85 (spoiler: I'm not at the Mark 85 yet).
 
@@ -39,8 +39,8 @@ Built reusable components in React and Volto, implemented responsive and accessi
 ### DevOps Intern — Curitiba City Council (Mar 2025 – Jul 2026)
 Architected and built Unix-based open-source solutions with Ansible, Vagrant and Molecule in a Linux environment using SSO and LDAP for service authentication. Fixed known vulnerabilities guided by the OWASP Top 10, following Conventional Commits (commitizen + commitlint). Milestone: automated migration of ~370 VoIP phones from static IP to DHCP using Python, Selenium and requests.
 
-### Volunteer — Alerts, CTF & Website — VESPAS / UTFPR (2025 – present)
-As a volunteer member, I coordinate the cybersecurity Alerts Channel, covering critical vulnerabilities (CVSS 10.0) and information-security awareness, and I mentor members with a focus on Blue Team. I contribute to the competitive CTF team and to developing labs and challenges for VESPAS competitions, and co-maintain the initiative's website. Current focus: OWASP Top 10:2025 and LLM Risks.
+### Volunteer — Alerts, Website & Notion — VESPAS / UTFPR (2025 – present)
+As a volunteer member, I coordinate the cybersecurity Alerts Channel, covering critical vulnerabilities (CVSS 10.0) and information-security awareness, and I mentor members with a focus on Blue Team. I was previously part of the competitive CTF team and helped develop labs and challenges for VESPAS competitions, and I co-maintain the initiative's website and Notion workspace. Current focus: OWASP Top 10:2025 and LLM Risks.
 
 ### Information Security Intern — Volkswagen do Brasil (May 2024 – Feb 2025)
 Supported IAM processes with Active Directory, alongside vulnerability analysis, risk management and ISO 27001 audit follow-up. Operated Axur (monitoring) and Prisma Cloud (AWS Security) in an SOC context, plus information-security awareness initiatives.
@@ -82,7 +82,7 @@ New Volto / Plone 6 components for the university's institutional portal, aligne
 ### [VESPAS](https://github.com/vespas-utfpr) — CTF Labs & Alerts
 *Stack: CTF, Prompt Injection, OWASP Top 10, OWASP GenAI Top 10, MITRE ATT&CK, TypeScript*
 
-Contribute to VESPAS labs and challenges and coordinate the Alerts Channel. For the 2026 CTF, developed [AInjection](https://github.com/vespas-utfpr/ainjection), a base project covering Prompt Injection, trust boundaries and the OWASP GenAI Top 10 in LLM applications.
+Contributed to VESPAS labs and challenges; coordinate the Alerts Channel. For the 2026 CTF, developed [AInjection](https://github.com/vespas-utfpr/ainjection), a base project covering Prompt Injection, trust boundaries and the OWASP GenAI Top 10 in LLM applications.
 
 ---
 

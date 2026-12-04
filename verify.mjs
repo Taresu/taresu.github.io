@@ -1334,8 +1334,8 @@ const assertions = [
   ],
   [
     results.profile.vespasResponsibility.about?.includes('canal de alertas de segurança') &&
-      results.profile.vespasResponsibility.about?.includes('ajudo quem está começando em Blue Team') &&
-      results.profile.vespasResponsibility.role === 'Voluntário — Alertas, CTF & Site' &&
+      results.profile.vespasResponsibility.about?.includes('dou uma força a quem está começando em Blue Team') &&
+      results.profile.vespasResponsibility.role === 'Voluntário — Alertas, Site & Notion' &&
       results.profile.vespasResponsibility.alerts?.startsWith('Coordeno o Canal de Alertas') &&
       results.profile.vespasResponsibility.labs?.startsWith('Ajudo os integrantes') &&
       results.profile.vespasResponsibility.site?.startsWith('Também sou um dos mantenedores') &&
@@ -1417,7 +1417,7 @@ const assertions = [
     results.profile.experienceGroups.vespas.present &&
       results.profile.experienceGroups.vespas.employer === 'VESPAS (UTFPR)' &&
       results.profile.experienceGroups.vespas.logoCount === 1 &&
-      JSON.stringify(results.profile.experienceGroups.vespas.roles) === JSON.stringify(['Voluntário — Alertas, CTF & Site']),
+      JSON.stringify(results.profile.experienceGroups.vespas.roles) === JSON.stringify(['Voluntário — Alertas, Site & Notion']),
     'the VESPAS volunteer role sits inside its own organization group like the other entries',
   ],
   [
@@ -1676,7 +1676,7 @@ const assertions = [
   [
     results.en.vespasResponsibility.about?.includes('security alerts channel') &&
       results.en.vespasResponsibility.about?.includes('mentor members in Blue Team') &&
-      results.en.vespasResponsibility.role === 'Volunteer — Alerts, CTF & Website' &&
+      results.en.vespasResponsibility.role === 'Volunteer — Alerts, Website & Notion' &&
       results.en.vespasResponsibility.alerts?.startsWith('I coordinate the cybersecurity Alerts Channel') &&
       results.en.vespasResponsibility.labs?.startsWith('I mentor') &&
       results.en.vespasResponsibility.site?.startsWith('I am also one of the maintainers') &&
