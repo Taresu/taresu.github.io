@@ -3,13 +3,13 @@
 **Infrastructure · DevSecOps · Automation**<br>
 Curitiba, Brazil
 
-Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. I automate what repeats and treat security from the start, not as a patch at the end.
+Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. Infrastructure as code, security as habit.
 
 [Portfolio](https://thales-salata.dev/) · [GitHub](https://github.com/Taresu) · [LinkedIn](https://www.linkedin.com/in/thales-sgarbi-salata/) · [Email](mailto:thales.salata@gmail.com)
 
 ## Profile
 
-I am an Information Systems graduate from UTFPR working across application development, platform integration, cloud operations, and cybersecurity. My work spans the UTFPR institutional portal (Full Stack, through Sep 2026), Possamai Software Studio (co-founder) and its Preço Afiado product, VESPAS security research where I coordinate the Alerts Channel and mentor members in Blue Team, and AI-assisted engineering with careful human review.
+Information Systems graduate from UTFPR, now on the Tooling and Access team at Magalu Cloud. My path went one layer at a time: IT support and information security at Volkswagen, DevOps at Curitiba City Council, development on the UTFPR Portal, and infrastructure today. On the side I co-founded Possamai Software Studio, where I built Preço Afiado, and I volunteer at VESPAS, UTFPR's cybersecurity group, coordinating the Alerts Channel and mentoring in Blue Team.
 
 ## Selected work
 

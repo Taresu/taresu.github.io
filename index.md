@@ -2,7 +2,7 @@
 
 > Infrastructure · DevSecOps · Automation — Curitiba, Brazil
 
-Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. I automate what repeats and treat security from the start, not as a patch at the end.
+Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. Infrastructure as code, security as habit.
 
 - Email: thales.salata@gmail.com
 - GitHub: https://github.com/Taresu
@@ -12,15 +12,13 @@ Infrastructure Analyst at Magalu Cloud, on the Tooling and Access team. I automa
 
 ## About
 
-I'm an Infrastructure Analyst on the Tooling and Access team at Magalu Cloud and an Information Systems graduate from UTFPR, a public federal university whose program is rated top marks (5 stars) by the Guia do Estudante. I worked as a Full Stack developer on the university's institutional portal (until Sep 2026) and I co-founded Possamai Software Studio, an independent studio where I built Preço Afiado. At VESPAS I volunteer: I coordinate the cybersecurity Alerts Channel, mentor members with a focus on Blue Team, co-maintain the initiative's website, and contribute to its CTF labs and challenges.
+Since I was a kid I have taken systems apart to understand how they work and where they fail. That curiosity became a career, one layer at a time: IT support and information security at Volkswagen, DevOps at Curitiba City Council, development on the UTFPR Portal. Today I work at the base of it all: infrastructure, on the Tooling and Access team at Magalu Cloud. I hold a bachelor's degree in Information Systems from UTFPR.
 
-My experience connects development, operations and security: React/TypeScript and Python on the UTFPR Portal; Python, Astro and Cloudflare on Preço Afiado; automation, CI/CD, cloud and vulnerability investigation in corporate environments.
+Along the way I picked up three habits. Automate what repeats: that is how ~370 VoIP phones moved from static IPs to DHCP without anyone configuring them one by one. Treat security from the start: at the City Council, on my own initiative, I built an automated block for Log4Shell exploitation attempts. And keep studying: at VESPAS, UTFPR's cybersecurity group, I coordinate the Alerts Channel, mentor in Blue Team and create CTF challenges.
 
-I also use generative and agentic AI in software development and implemented a multi-agent orchestrator with the Anthropic API and MCP, while maintaining critical review of AI-assisted code.
+I use agentic AI every day, but I don't hand it the wheel: I review everything it writes.
 
-**Stats:** 3+ years in IT · 370 VoIP devices migrated · 6 organizations · 4 Cisco Networking Academy courses
-
----
+**Stats:** ~370 devices moved to DHCP · 239 products verified on Preço Afiado · 3+ years in IT · 9.5 final paper grade
 
 ## Experience
 
@@ -47,7 +45,7 @@ Supported IT operations at the FIS Competence Center, handling operational routi
 
 ---
 
-## Featured Projects
+## Projects
 
 ### [Education in Cybersecurity](https://thales-salata.dev/assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf) (TCC / Final Course Project — UTFPR, 2026)
 *Tags: Generative AI, Mixed methods, MITRE ATT&CK, Phishing, MOOC*
@@ -77,7 +75,7 @@ Python bot that reconfigured ~370 VoIP phones at the Curitiba City Council, migr
 New Volto / Plone 6 components for the university's institutional portal, aligned with the Gov.br Design System 4.0 — deprecated-code migration, continuous documentation and GitLab CI/CD.
 
 ### [VESPAS](https://github.com/vespas-utfpr) — CTF Labs & Alerts
-*Stack: CTF, Pentest, Prompt Injection, OWASP Top 10, OWASP GenAI Top 10, MITRE ATT&CK, TypeScript*
+*Stack: CTF, Prompt Injection, OWASP Top 10, OWASP GenAI Top 10, MITRE ATT&CK, TypeScript*
 
 Contribute to VESPAS labs and challenges and coordinate the Alerts Channel. For the 2026 CTF, developed [AInjection](https://github.com/vespas-utfpr/ainjection), a base project covering Prompt Injection, trust boundaries and the OWASP GenAI Top 10 in LLM applications.
 
@@ -103,7 +101,6 @@ Contribute to VESPAS labs and challenges and coordinate the Alerts Channel. For 
 
 **Development & Security:** Digital Back-End Track — Santander Tech+ (Ada, 2025); Cybersecurity Fundamentals (UTFPR, 30h, 2021)
 
-**Professional Development:** Emotional Intelligence 2.0 (15h, 2022); Productivity and Time Management (15h, 2022)
 
 ---
 

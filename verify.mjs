@@ -138,7 +138,7 @@ results.profile = await page.evaluate(() => ({
     summary: document.querySelector('[data-project="vespas"] [data-i18n="proj.vespas.d"]')?.textContent.trim(),
   },
   vespasResponsibility: {
-    about: document.querySelector('[data-i18n="about.p1"]')?.textContent.trim(),
+    about: document.querySelector('[data-i18n="about.p2"]')?.textContent.trim(),
     role: document.querySelector('[data-i18n="exp.vespasRole"]')?.textContent.trim(),
     alerts: document.querySelector('[data-i18n="exp.ves1"]')?.textContent.trim(),
     labs: document.querySelector('[data-i18n="exp.ves2"]')?.textContent.trim(),
@@ -230,13 +230,11 @@ results.profile = await page.evaluate(() => ({
     role: document.querySelector('[data-project="precoafiado"] [data-i18n="proj.preco.role"]')?.textContent.trim(),
   },
   organizationsStat: {
-    value: document.querySelector('[data-i18n="about.stat3"]')?.previousElementSibling?.textContent.trim(),
-    label: document.querySelector('[data-i18n="about.stat3"]')?.textContent.trim(),
     groups: document.querySelectorAll('#experiencia [data-employer-group]').length,
   },
   yearsStat: {
-    value: document.querySelector('[data-i18n="about.stat4"]')?.previousElementSibling?.textContent.trim(),
-    label: document.querySelector('[data-i18n="about.stat4"]')?.textContent.trim(),
+    value: document.querySelector('[data-i18n="about.stat3"]')?.previousElementSibling?.textContent.trim(),
+    label: document.querySelector('[data-i18n="about.stat3"]')?.textContent.trim(),
   },
   skills: document.querySelector('#skills')?.textContent,
   lineIcons: [...document.querySelectorAll('svg.line-icon')].map(icon => ({
@@ -621,7 +619,7 @@ await gotoSection(page, '[data-project="portal"]');
 await shot(page, 'desktop-02-projeto-portal-pt');
 await gotoSection(page, '[data-credential-group="technical"]');
 await shot(page, 'desktop-02-credentials-technical-pt');
-await gotoSection(page, '[data-credential-group="professional"]');
+await gotoSection(page, '[data-credential-group="technical"]');
 await shot(page, 'desktop-02-credentials-professional-pt');
 
 // ── Toggle EN ──
@@ -664,7 +662,7 @@ results.en = await page.evaluate(() => ({
   voip: document.querySelector('[data-project="voip"]')?.textContent,
   vespas: document.querySelector('[data-project="vespas"]')?.textContent,
   vespasResponsibility: {
-    about: document.querySelector('[data-i18n="about.p1"]')?.textContent.trim(),
+    about: document.querySelector('[data-i18n="about.p2"]')?.textContent.trim(),
     role: document.querySelector('[data-i18n="exp.vespasRole"]')?.textContent.trim(),
     alerts: document.querySelector('[data-i18n="exp.ves1"]')?.textContent.trim(),
     labs: document.querySelector('[data-i18n="exp.ves2"]')?.textContent.trim(),
@@ -1058,7 +1056,7 @@ await gotoSection(mob, '[data-credential]');
 await shot(mob, 'mobile-03-credentials-pt');
 await gotoSection(mob, '[data-credential-group="technical"]');
 await shot(mob, 'mobile-03-credentials-technical-pt');
-await gotoSection(mob, '[data-credential-group="professional"]');
+await gotoSection(mob, '[data-credential-group="technical"]');
 await shot(mob, 'mobile-03-credentials-professional-pt');
 results.mobileBrandShields = await mob.evaluate(() =>
   [...document.querySelectorAll('[data-brand-shield]')].map(image => {
@@ -1223,10 +1221,10 @@ const assertions = [
   ],
   [
     ['cybersecurity', 'full stack', 'automation', 'projects'].every(keyword =>
-      [results.en.seo.title, results.en.seo.description, results.en.seo.projectsHeading]
+      [results.en.seo.title, results.en.seo.description]
         .every(value => value?.toLowerCase().includes(keyword))
     ),
-    'English SEO metadata and the projects heading reinforce the page common keywords',
+    'English SEO metadata reinforces the page common keywords',
   ],
   [results.profile.role.includes('Infraestrutura') && results.profile.role.includes('DevSecOps'), 'hero leads with infrastructure and DevSecOps'],
   [
@@ -1297,8 +1295,8 @@ const assertions = [
     'the private CMC project links its GitHub tag to the public CMCuritiba organization',
   ],
   [
-    ['GitLab', 'ClickUp'].every(label => results.profile.projectTags.portal.some(tag => tag.label === label)),
-    'the Portal UTFPR project includes its GitLab and ClickUp workflow tags',
+    ['GitLab'].every(label => results.profile.projectTags.portal.some(tag => tag.label === label)),
+    'the Portal UTFPR project includes its GitLab workflow tag',
   ],
   [
     results.profile.portalLinks.primary === 'https://www.utfpr.edu.br/' &&
@@ -1336,7 +1334,7 @@ const assertions = [
   ],
   [
     results.profile.vespasResponsibility.about?.includes('coordeno o Canal de Alertas') &&
-      results.profile.vespasResponsibility.about?.includes('mentoro integrantes com foco em Blue Team') &&
+      results.profile.vespasResponsibility.about?.includes('mentoro em Blue Team') &&
       results.profile.vespasResponsibility.role === 'Voluntário — Alertas, CTF & Site' &&
       results.profile.vespasResponsibility.alerts?.startsWith('Coordeno o Canal de Alertas') &&
       results.profile.vespasResponsibility.labs?.startsWith('Mentoro') &&
@@ -1346,10 +1344,10 @@ const assertions = [
     'the Portuguese VESPAS copy states volunteer role, Alerts Channel coordination and Blue Team mentoring',
   ],
   [
-    results.profile.chipLinks.total === 114 && results.profile.chipLinks.linked === 114 &&
+    results.profile.chipLinks.total === 112 && results.profile.chipLinks.linked === 112 &&
       results.profile.chipLinks.allSafeExternal && results.profile.chipLinks.nestedInteractive.length === 0 &&
       results.profile.chipLinks.emptyLabels === 0,
-    'all 114 experience, project and skill chips are safe external documentation links without nested interactions',
+    'all 112 experience, project and skill chips are safe external documentation links without nested interactions',
   ],
   [
     results.profile.tcc.title?.includes('Educação em Cibersegurança') &&
@@ -1412,7 +1410,6 @@ const assertions = [
   ],
   [
     results.profile.yearsStat.value === '3+' && results.profile.yearsStat.label === 'anos em TI' &&
-      results.profile.organizationsStat.value === '6' && results.profile.organizationsStat.label === 'organizações' &&
       results.profile.organizationsStat.groups === 6,
     'the About stats lead with verifiable experience instead of the pilot score',
   ],
@@ -1554,19 +1551,15 @@ const assertions = [
   ],
   [
     results.profile.credentialGroups.cisco && results.profile.credentialGroups.technical &&
-      results.profile.credentialGroups.professional && results.profile.credentialGroups.softSkillsHeadingAbsent,
-    'credentials are organized into Cisco, technical and professional groups without a soft-skills label',
+      !results.profile.credentialGroups.professional && results.profile.credentialGroups.softSkillsHeadingAbsent,
+    'credentials keep only the Cisco and technical groups',
   ],
   [
     results.profile.credentialGroups.repeatedVerificationLabels === 0 &&
       results.profile.credentialGroups.verificationNote === 'links externos de verificação',
     'credential verification is communicated once at section level instead of repeated on every card',
   ],
-  [
-    results.profile.skills.includes('desenvolvimento profissional & pessoal'),
-    'personal-development credentials use the professional and personal development label in Portuguese',
-  ],
-  [results.profile.additionalCredentials.length === 4, 'the four additional verifiable credentials are presented'],
+  [results.profile.additionalCredentials.length === 2, 'the two additional verifiable credentials are presented'],
   [
     results.profile.additionalCredentials.every(credential =>
       credential.cardIsLink && credential.target === '_blank' && credential.rel.includes('noopener') &&
@@ -1578,8 +1571,6 @@ const assertions = [
     [
       ['technical', 'Trilha Digital Back-End — Santander Tech+', 'https://ada.tech/certificado?code=de946b1e-6997-80f6-49ba-26078f14bbb3'],
       ['technical', 'Fundamentos em Cibersegurança', 'https://apl.utfpr.edu.br/extensao/validar/D194E4D801ECCEB67D8F29742731D299'],
-      ['professional', 'Inteligência Emocional 2.0', 'https://conquerplus.com.br/certificates/362c41cd-3800-4a28-9bb1-c816f0c484f8'],
-      ['professional', 'Produtividade e Gestão do Tempo', 'https://www.conquerplus.com.br/certificates/efc5142f-0c55-4e3d-a8be-623bf706f61c'],
     ].every(([group, title, href]) => results.profile.additionalCredentials.some(credential =>
       credential.group === group && credential.title === title && credential.href === href
     )),
@@ -1589,8 +1580,6 @@ const assertions = [
     [
       ['Trilha Digital Back-End — Santander Tech+', 'code-xml'],
       ['Fundamentos em Cibersegurança', 'shield-check'],
-      ['Inteligência Emocional 2.0', 'brain'],
-      ['Produtividade e Gestão do Tempo', 'timer'],
     ].every(([title, iconName]) => results.profile.additionalCredentials.some(credential =>
       credential.title === title && credential.icon === iconName
     )),
@@ -1643,7 +1632,7 @@ const assertions = [
     'the English research card uses “final paper” instead of the Portuguese TCC acronym',
   ],
   [
-    ['Technical credentials', 'Cisco Networking Academy', 'Development and security', 'Professional & personal development', 'View credential']
+    ['Technical credentials', 'Cisco Networking Academy', 'Development and security', 'View credential']
       .every(text => results.en.credentials?.includes(text)),
     'credential hierarchy and actions are translated in the English portfolio',
   ],
@@ -1685,8 +1674,8 @@ const assertions = [
     'the AInjection challenge context is translated in the English VESPAS card',
   ],
   [
-    results.en.vespasResponsibility.about?.includes('I coordinate the cybersecurity Alerts Channel') &&
-      results.en.vespasResponsibility.about?.includes('mentor members with a focus on Blue Team') &&
+    results.en.vespasResponsibility.about?.includes('I coordinate the Alerts Channel') &&
+      results.en.vespasResponsibility.about?.includes('mentor in Blue Team') &&
       results.en.vespasResponsibility.role === 'Volunteer — Alerts, CTF & Website' &&
       results.en.vespasResponsibility.alerts?.startsWith('I coordinate the cybersecurity Alerts Channel') &&
       results.en.vespasResponsibility.labs?.startsWith('I mentor') &&
@@ -1731,8 +1720,6 @@ const assertions = [
     JSON.stringify(results.en.additionalCredentialTitles) === JSON.stringify([
       'Digital Back-End Track — Santander Tech+',
       'Cybersecurity Fundamentals',
-      'Emotional Intelligence 2.0',
-      'Productivity and Time Management',
     ]),
     'additional credential titles are translated for the English presentation',
   ],
@@ -1741,7 +1728,7 @@ const assertions = [
     'the consolidated credential-verification note is translated in English',
   ],
   [
-    results.englishReloadChipLinks.total === 114 && results.englishReloadChipLinks.linked === 114,
+    results.englishReloadChipLinks.total === 112 && results.englishReloadChipLinks.linked === 112,
     'all documentation chips remain linked when English is the saved language at page load',
   ],
   [results.tccPdf.status === 200 && results.tccPdf.type === 'application/pdf', 'TCC PDF is readable from the portfolio'],
@@ -1790,8 +1777,8 @@ const assertions = [
   ],
   [results.mobileAiSkillGroup.graphHidden, 'the dense relationship graph remains hidden on mobile'],
   [
-    results.profile.lineIcons.length === 19 && results.profile.spriteSymbols.length === 16,
-    'the page renders 19 semantic instances from 16 unique local symbols',
+    results.profile.lineIcons.length === 17 && results.profile.spriteSymbols.length === 14,
+    'the page renders 17 semantic instances from 14 unique local symbols',
   ],
   [
     results.profile.lineIcons.every(icon => icon.href?.startsWith('#icon-')),
