@@ -9,6 +9,7 @@ node_modules/
 output/
 temporary screenshots/
 docs/superpowers/
+docs/private/
 CLAUDE.md
 
 # Packages and credentials must never enter the public repository.
