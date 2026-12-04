@@ -9,9 +9,9 @@ Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. Infrastr
 
 ## Profile
 
-I hold a B.Sc. in Information Systems from UTFPR and work as an Infrastructure Engineer at Magalu Cloud, on the Identity & Access team. My focus is DevSecOps: bringing development, operations and security together from the start of the application lifecycle.
+I hold a B.Sc. in Information Systems from UTFPR and work as an **Infrastructure Engineer** at [Magalu Cloud](https://magalu.cloud/), on the Identity & Access team. My focus is **DevSecOps**: bringing development, operations and security together from the start of the application lifecycle.
 
-Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the migration of ~370 VoIP phones from static IP to DHCP. I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the UTFPR Portal. On the side, I co-founded Possamai Software Studio, where I built Preço Afiado, and I'm a volunteer member at VESPAS, where I handle the security alerts channel, compete on the CTF team and mentor members in Blue Team.
+Previously, I was a DevOps Intern at Curitiba City Council, where I worked with Ansible and automated the [migration of ~370 VoIP phones from static IP to DHCP](https://thales-salata.dev/#project-voip). I was also an Information Security Intern at Volkswagen do Brasil and a Full Stack Developer on the [UTFPR Portal](https://thales-salata.dev/#project-portal). On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado](https://thales-salata.dev/#project-precoafiado), and I'm a volunteer member at [V.E.S.P.A.S](https://utfpr.curitiba.br/vespas/) (Vanguarda de Estudos em Segurança, Privacidade e Ameaças em Sistemas), UTFPR's cybersecurity group, where I handle the security alerts channel, compete on the CTF team and mentor members in **Blue Team**.
 
 ## Selected work
 

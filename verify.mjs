@@ -138,7 +138,7 @@ results.profile = await page.evaluate(() => ({
     summary: document.querySelector('[data-project="vespas"] [data-i18n="proj.vespas.d"]')?.textContent.trim(),
   },
   vespasResponsibility: {
-    about: document.querySelector('[data-i18n="about.p2"]')?.textContent.trim(),
+    about: document.querySelector('[data-i18n-rich="about.p2"]')?.textContent.trim(),
     role: document.querySelector('[data-i18n="exp.vespasRole"]')?.textContent.trim(),
     alerts: document.querySelector('[data-i18n="exp.ves1"]')?.textContent.trim(),
     labs: document.querySelector('[data-i18n="exp.ves2"]')?.textContent.trim(),
@@ -662,7 +662,7 @@ results.en = await page.evaluate(() => ({
   voip: document.querySelector('[data-project="voip"]')?.textContent,
   vespas: document.querySelector('[data-project="vespas"]')?.textContent,
   vespasResponsibility: {
-    about: document.querySelector('[data-i18n="about.p2"]')?.textContent.trim(),
+    about: document.querySelector('[data-i18n-rich="about.p2"]')?.textContent.trim(),
     role: document.querySelector('[data-i18n="exp.vespasRole"]')?.textContent.trim(),
     alerts: document.querySelector('[data-i18n="exp.ves1"]')?.textContent.trim(),
     labs: document.querySelector('[data-i18n="exp.ves2"]')?.textContent.trim(),
