@@ -12,6 +12,17 @@ docs/superpowers/
 docs/private/
 CLAUDE.md
 
+# Local agent and tooling state.
+.claude/
+.codex/
+.agents/
+.cursor/
+.codegraph/
+.vibe-wise/
+.playwright-mcp/
+.ai-memory.toml
+graphify-out/
+
 # Packages and credentials must never enter the public repository.
 *.deb
 *.rpm

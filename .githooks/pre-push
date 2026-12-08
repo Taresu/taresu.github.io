@@ -20,7 +20,7 @@ while read -r _local_ref local_sha _remote_ref remote_sha; do
   fi
 
   # shellcheck disable=SC2086
-  private_paths=$(git log --format= --name-only --diff-filter=ACMR $range | grep -E '(^|/)CLAUDE\.md$|^docs/(private|superpowers)/' | sort -u || true)
+  private_paths=$(git log --format= --name-only --diff-filter=ACMR $range | grep -E '(^|/)CLAUDE\.md$|^docs/(private|superpowers)/|^\.(claude|codex|agents|cursor|codegraph|vibe-wise|superpowers|playwright-cli|playwright-mcp)/|^graphify-out/|^\.ai-memory\.toml$' | sort -u || true)
   if [ -n "$private_paths" ]; then
     echo 'pre-push: commits being pushed add local-only paths:' >&2
     echo "$private_paths" >&2

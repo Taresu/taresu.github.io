@@ -4,7 +4,7 @@ set -eu
 git diff --cached --check
 
 # Local-only material must never be committed, even when force-added.
-private_paths=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)CLAUDE\.md$|^docs/(private|superpowers)/' || true)
+private_paths=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)CLAUDE\.md$|^docs/(private|superpowers)/|^\.(claude|codex|agents|cursor|codegraph|vibe-wise|superpowers|playwright-cli|playwright-mcp)/|^graphify-out/|^\.ai-memory\.toml$' || true)
 if [ -n "$private_paths" ]; then
   echo 'pre-commit: these paths are local-only and must not be committed:' >&2
   echo "$private_paths" >&2

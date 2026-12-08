@@ -133,6 +133,12 @@ test('local cleanup targets are ignored by Git', () => {
     'temporary screenshots/mobile.png',
     'docs/superpowers/plans/local.md',
     'CLAUDE.md',
+    '.claude/settings.local.json',
+    '.codex/config.toml',
+    '.agents/skills/note.md',
+    'graphify-out/graph.json',
+    '.playwright-mcp/page.yml',
+    '.ai-memory.toml',
     'protonvpn-stable-release_1.0.8_all.deb',
   ]) {
     const result = run('git', ['check-ignore', '--quiet', '--no-index', '--', target]);

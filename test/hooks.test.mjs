@@ -50,7 +50,14 @@ test('pre-commit rejects local-only paths even when force-added', () => {
   withTemporaryRepository(repository => {
     const hook = path.join(projectRoot, '.githooks', 'pre-commit');
 
-    for (const target of ['CLAUDE.md', 'docs/private/notes.md', 'docs/superpowers/plans/plan.md']) {
+    for (const target of [
+      'CLAUDE.md',
+      'docs/private/notes.md',
+      'docs/superpowers/plans/plan.md',
+      '.claude/settings.local.json',
+      'graphify-out/graph.json',
+      '.ai-memory.toml',
+    ]) {
       mkdirSync(path.dirname(path.join(repository, target)), { recursive: true });
       writeFileSync(path.join(repository, target), 'local only\n');
       assert.equal(run('git', ['add', '--force', target], { cwd: repository }).status, 0);
