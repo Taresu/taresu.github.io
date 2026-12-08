@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+set -eu
+
+# Optional local guard: the commit message must not match the locally blocked
+# patterns (extended regular expressions kept outside version control).
+patterns_file=$(git rev-parse --git-path info/blocked-patterns)
+[ -f "$patterns_file" ] || exit 0
+
+active=$(mktemp)
+trap 'rm -f "$active"' EXIT
+grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$patterns_file" > "$active" || true
+[ -s "$active" ] || exit 0
+
+matches=$(grep -v '^#' "$1" | grep -n -i -E -f "$active" || true)
+if [ -n "$matches" ]; then
+  echo 'commit-msg: the message matches a locally blocked pattern:' >&2
+  echo "$matches" >&2
+  exit 1
+fi

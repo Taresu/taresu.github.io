@@ -1,5 +1,42 @@
 #!/usr/bin/env sh
 set -eu
 
+# Re-check every commit about to leave the machine, so a commit made with the
+# other hooks skipped is still stopped here.
+patterns_file=$(git rev-parse --git-path info/blocked-patterns)
+active=$(mktemp)
+trap 'rm -f "$active"' EXIT
+if [ -f "$patterns_file" ]; then
+  grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$patterns_file" > "$active" || true
+fi
+
+zero=0000000000000000000000000000000000000000
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then
+    range="$local_sha --not --remotes"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+
+  # shellcheck disable=SC2086
+  private_paths=$(git log --format= --name-only --diff-filter=ACMR $range | grep -E '(^|/)CLAUDE\.md$|^docs/(private|superpowers)/' | sort -u || true)
+  if [ -n "$private_paths" ]; then
+    echo 'pre-push: commits being pushed add local-only paths:' >&2
+    echo "$private_paths" >&2
+    exit 1
+  fi
+
+  if [ -s "$active" ]; then
+    # shellcheck disable=SC2086
+    matches=$( { git log --format='%H %s%n%b' --name-only $range; git log --format= -p --no-color -U0 $range | grep '^+' | grep -v '^+++ '; } | grep -n -i -E -f "$active" || true)
+    if [ -n "$matches" ]; then
+      echo 'pre-push: commits being pushed match a locally blocked pattern:' >&2
+      echo "$matches" >&2
+      exit 1
+    fi
+  fi
+done
+
 npm run verify:static
 npm run test:hygiene

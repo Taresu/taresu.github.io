@@ -2,3 +2,28 @@
 set -eu
 
 git diff --cached --check
+
+# Local-only material must never be committed, even when force-added.
+private_paths=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)CLAUDE\.md$|^docs/(private|superpowers)/' || true)
+if [ -n "$private_paths" ]; then
+  echo 'pre-commit: these paths are local-only and must not be committed:' >&2
+  echo "$private_paths" >&2
+  exit 1
+fi
+
+# Optional local guard: extended regular expressions, one per line, kept
+# outside version control. Added lines and staged paths must not match them.
+patterns_file=$(git rev-parse --git-path info/blocked-patterns)
+if [ -f "$patterns_file" ]; then
+  active=$(mktemp)
+  trap 'rm -f "$active"' EXIT
+  grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$patterns_file" > "$active" || true
+  if [ -s "$active" ]; then
+    matches=$( { git diff --cached --name-only; git diff --cached --no-color -U0 | grep '^+' | grep -v '^+++ '; } | grep -n -i -E -f "$active" || true)
+    if [ -n "$matches" ]; then
+      echo 'pre-commit: staged content matches a locally blocked pattern:' >&2
+      echo "$matches" >&2
+      exit 1
+    fi
+  fi
+fi

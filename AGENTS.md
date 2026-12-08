@@ -67,6 +67,10 @@ Rebuild with `/graphify .` after significant file additions.
 
 History follows Conventional Commit-style subjects, for example `feat(agent-readiness): add discovery files` or `fix(webmcp): align agent-facing facts`. Use an imperative, concise subject with a relevant scope. Pull requests should explain the user-visible change, list verification performed, link related issues or plans, and include before/after screenshots for visual changes. Do not commit generated `public/`, temporary screenshots, unrelated binaries, secrets, or local-only personal files.
 
+## Public Repository Guard
+
+This repository is public: treat every file, commit message and branch as published. The hooks in `.githooks/` (`pre-commit`, `commit-msg`, `pre-push`) refuse local-only paths and content matching an optional local pattern list kept outside version control. Agents must never bypass them (`--no-verify`, changing `core.hooksPath`, editing or removing the hooks or the list, or pushing through another route). When a hook blocks a change, stop and report the match to the repository owner instead of rewording around it. Statements about the owner must come from facts the owner has confirmed; do not infer them from existing page text.
+
 ## Inline scripts and the CSP
 
 Every inline `<script>` in `index.html` is allow-listed by SHA-256 in `_headers` and `worker.js`. After editing an inline script, recompute the hashes and update both files. `serve.mjs` does not send the CSP, so a local run does not exercise it.
