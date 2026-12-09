@@ -111,6 +111,8 @@ results.profile = await page.evaluate(() => ({
   veripkg: {
     title: document.querySelector('[data-project="veripkg"] h3')?.textContent.trim(),
     summary: document.querySelector('[data-project="veripkg"] [data-i18n="proj.veripkg.d"]')?.textContent.trim(),
+    siteLink: document.querySelector('[data-project="veripkg"] [data-veripkg-link]')?.href,
+    siteLabel: document.querySelector('[data-project="veripkg"] [data-veripkg-link]')?.textContent.trim(),
     tags: [...document.querySelectorAll('[data-project="veripkg"] .chip')].map(tag => tag.textContent.trim()),
   },
   voip: {
@@ -1284,6 +1286,8 @@ const assertions = [
     results.profile.veripkg.title === 'VeriPkg — verificação honesta de downloads' &&
       results.profile.veripkg.summary?.includes('Go') &&
       results.profile.veripkg.summary?.includes('nível de confiança') &&
+      results.profile.veripkg.siteLink === `${BASE}/veripkg/` &&
+      results.profile.veripkg.siteLabel?.startsWith('Abrir página e simulador') &&
       ['Go', 'Supply Chain Security', 'OpenPGP', 'SHA-256'].every(tag => results.profile.veripkg.tags.includes(tag)),
     'VeriPkg is presented as a Go supply-chain verification CLI with its trust model and core technologies',
   ],

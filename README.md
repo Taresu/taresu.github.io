@@ -39,7 +39,7 @@ Supplement guides and comparison built at Possamai Software Studio: whey protein
 
 A dependency-free Go CLI for honest verification of downloaded packages using OpenPGP signatures, pinned hashes, and explicit trust levels.
 
-[View repository](https://github.com/Taresu/veripkg)
+[Visit landing page](https://thales-salata.dev/veripkg/) · [View repository](https://github.com/Taresu/veripkg)
 
 ### VESPAS
 

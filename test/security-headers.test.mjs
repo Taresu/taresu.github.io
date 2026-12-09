@@ -247,3 +247,61 @@ test('subpath proxy keeps the app inside its path', async () => {
   assert.equal(response.headers.get('x-frame-options'), 'DENY');
   assert.ok(response.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"));
 });
+
+test('Worker forwards /veripkg to its own service, keeps its CSP, and strips all cookies', async () => {
+  const seen = [];
+  const env = {
+    ...createAssetEnvironment(),
+    VERIPKG: {
+      async fetch(request) {
+        seen.push({
+          pathname: new URL(request.url).pathname,
+          cookie: request.headers.get('cookie'),
+          authorization: request.headers.get('authorization'),
+        });
+        const headers = new Headers({
+          'Content-Security-Policy': "default-src 'none'; script-src 'self'",
+          'X-Frame-Options': 'SAMEORIGIN',
+          'Service-Worker-Allowed': '/',
+        });
+        headers.append('Set-Cookie', 'unwanted=1; Path=/veripkg/; Secure');
+        return new Response('veripkg-ok', { headers });
+      },
+    },
+  };
+
+  for (const pathname of ['/veripkg', '/veripkg/', '/veripkg/styles.css']) {
+    const response = await worker.fetch(
+      new Request(`https://thales-salata.dev${pathname}`, {
+        headers: { Cookie: 'lang=en; ainj_session=abc', Authorization: 'Bearer secret' },
+      }),
+      env,
+    );
+    assert.equal(await response.text(), 'veripkg-ok');
+    assert.equal(response.headers.get('content-security-policy'), "default-src 'none'; script-src 'self'");
+    assert.deepEqual(response.headers.getSetCookie(), []);
+    assert.equal(response.headers.get('service-worker-allowed'), null);
+    for (const [name, value] of REQUIRED_HEADERS) assert.equal(response.headers.get(name), value);
+  }
+  assert.deepEqual(seen, [
+    { pathname: '/veripkg', cookie: null, authorization: null },
+    { pathname: '/veripkg/', cookie: null, authorization: null },
+    { pathname: '/veripkg/styles.css', cookie: null, authorization: null },
+  ]);
+});
+
+test('Worker does not forward /veripkg look-alike paths and fails closed without VERIPKG binding', async () => {
+  const lookAlike = await worker.fetch(new Request('https://thales-salata.dev/veripkg-evil'), createAssetEnvironment());
+  assert.equal(await lookAlike.text(), '<!doctype html>');
+  assertSecurityPolicy(lookAlike);
+
+  const missing = await worker.fetch(new Request('https://thales-salata.dev/veripkg/'), createAssetEnvironment());
+  assert.equal(missing.status, 503);
+  assertSecurityPolicy(missing);
+});
+
+test('wrangler routes /veripkg through the Worker and binds VERIPKG service', () => {
+  const config = readFileSync(path.join(projectRoot, 'wrangler.toml'), 'utf8');
+  assert.match(config, /run_worker_first = \[[^\]]*"\/veripkg", "\/veripkg\/\*"/);
+  assert.match(config, /\[\[services\]\]\s*\nbinding = "VERIPKG"\s*\nservice = "veripkg"/);
+});

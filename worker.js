@@ -5,7 +5,7 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
   "frame-src 'none'",
   "form-action 'self'",
-  "script-src 'self' 'sha256-GjD5V9zgud+5EoujHvt1JSj3WH6NA8G0UAowLSur4KA=' 'sha256-i1fepjD+8wjzShChLhL2biTis7Nh1g+ii/JR37slmnM=' 'sha256-CFHGmqEezi9HdNW1kc5llhi5d5GXDWR7o2RVZZExMbU='",
+  "script-src 'self' 'sha256-Cy+9Nnotq93OCkUddbTgyhzuX0bYfA3H6FbLoOkgVfg=' 'sha256-i1fepjD+8wjzShChLhL2biTis7Nh1g+ii/JR37slmnM=' 'sha256-CFHGmqEezi9HdNW1kc5llhi5d5GXDWR7o2RVZZExMbU='",
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
@@ -51,6 +51,7 @@ function appendVary(headers, value) {
 // The app may set its own CSP; the site CSP applies when it sets none.
 const SUBPATH_SERVICES = Object.freeze({
   '/ainjection': { binding: 'AINJECTION', cookiePrefix: 'ainj_' },
+  '/veripkg': { binding: 'VERIPKG', cookiePrefix: null },
 });
 
 function matchSubpathService(pathname) {
@@ -63,6 +64,10 @@ function matchSubpathService(pathname) {
 function forwardRequest(request, cookiePrefix) {
   const forwarded = new Request(request);
   forwarded.headers.delete('Authorization');
+  if (!cookiePrefix) {
+    forwarded.headers.delete('Cookie');
+    return forwarded;
+  }
   const cookies = (request.headers.get('Cookie') || '')
     .split(';')
     .map(part => part.trim())
@@ -76,6 +81,7 @@ function forwardRequest(request, cookiePrefix) {
 // every Path/Domain attribute it sent is dropped and a single Path for the
 // subpath is appended, so no attribute ordering can widen its scope.
 function scopeCookieToSubpath(setCookie, prefix, cookiePrefix) {
+  if (!cookiePrefix) return null;
   const [pair, ...attributes] = setCookie.split(';').map(part => part.trim());
   const name = pair.split('=')[0];
   if (!name || !name.startsWith(cookiePrefix)) return null;
