@@ -1286,7 +1286,7 @@ const assertions = [
     results.profile.veripkg.title === 'VeriPkg — verificação honesta de downloads' &&
       results.profile.veripkg.summary?.includes('Go') &&
       results.profile.veripkg.summary?.includes('nível de confiança') &&
-      results.profile.veripkg.siteLink === `${BASE}/veripkg/` &&
+      results.profile.veripkg.siteLink === 'https://veripkg.thales-salata.dev/' &&
       results.profile.veripkg.siteLabel?.startsWith('Abrir página e simulador') &&
       ['Go', 'Supply Chain Security', 'OpenPGP', 'SHA-256'].every(tag => results.profile.veripkg.tags.includes(tag)),
     'VeriPkg is presented as a Go supply-chain verification CLI with its trust model and core technologies',

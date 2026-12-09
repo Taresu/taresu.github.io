@@ -51,8 +51,18 @@ function appendVary(headers, value) {
 // The app may set its own CSP; the site CSP applies when it sets none.
 const SUBPATH_SERVICES = Object.freeze({
   '/ainjection': { binding: 'AINJECTION', cookiePrefix: 'ainj_' },
-  '/veripkg': { binding: 'VERIPKG', cookiePrefix: null },
 });
+
+const SUBPATH_REDIRECTS = Object.freeze({
+  '/veripkg': 'https://veripkg.thales-salata.dev/',
+});
+
+function matchSubpathRedirect(pathname) {
+  for (const [prefix, target] of Object.entries(SUBPATH_REDIRECTS)) {
+    if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return target;
+  }
+  return null;
+}
 
 function matchSubpathService(pathname) {
   for (const [prefix, service] of Object.entries(SUBPATH_SERVICES)) {
@@ -108,6 +118,16 @@ function secureSubpathResponse(response, { prefix, cookiePrefix }) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const redirectTarget = matchSubpathRedirect(url.pathname);
+    if (redirectTarget) {
+      return secureResponse(
+        new Response(null, {
+          status: 301,
+          headers: { Location: redirectTarget },
+        }),
+      );
+    }
 
     const subpath = matchSubpathService(url.pathname);
     if (subpath) {

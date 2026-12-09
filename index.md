@@ -64,7 +64,7 @@ Mixed-methods applied research that developed and evaluated a cybersecurity educ
 
 Dependency-free Go CLI that verifies files downloaded outside the package manager against trusted sources. Every result reports its trust tier: OpenPGP signature, pinned hash, or unverified.
 
-**Landing page & simulator:** https://thales-salata.dev/veripkg/ — trust tiers, interactive output simulator, install snippets and references.
+**Landing page & simulator:** https://veripkg.thales-salata.dev/ — trust tiers, interactive output simulator, install snippets and references.
 
 ### [Preço Afiado](https://precoafiado.com.br/) — Supplement guides and comparison (Possamai Software Studio)
 *Stack: Python, SQLite, Astro, Cloudflare Workers, Pagefind*
