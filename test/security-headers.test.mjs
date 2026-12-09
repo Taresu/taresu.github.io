@@ -221,8 +221,9 @@ test('subpath proxy keeps the app inside its path', async () => {
           'Service-Worker-Allowed': '/',
         });
         headers.append('Set-Cookie', 'ainj_session=ok; Path=/ainjection/; HttpOnly; Secure; SameSite=Strict');
-        headers.append('Set-Cookie', 'evil=1; Path=/; Secure');
-        headers.append('Set-Cookie', 'nopath=1; Secure');
+        headers.append('Set-Cookie', 'evil=1; Path=/ainjection/; Secure');
+        headers.append('Set-Cookie', 'ainj_wide=1; Path=/ainjection/; Path=/; Domain=thales-salata.dev; Secure');
+        headers.append('Set-Cookie', 'ainj_nopath=1; Secure');
         return new Response('app', { headers });
       },
     },
@@ -238,7 +239,9 @@ test('subpath proxy keeps the app inside its path', async () => {
   assert.equal(seen.headers.get('cookie'), 'ainj_session=abc');
   assert.equal(seen.headers.get('authorization'), null);
   assert.deepEqual(response.headers.getSetCookie(), [
-    'ainj_session=ok; Path=/ainjection/; HttpOnly; Secure; SameSite=Strict',
+    'ainj_session=ok; HttpOnly; Secure; SameSite=Strict; Path=/ainjection/',
+    'ainj_wide=1; Secure; Path=/ainjection/',
+    'ainj_nopath=1; Secure; Path=/ainjection/',
   ]);
   assert.equal(response.headers.get('service-worker-allowed'), null);
   assert.equal(response.headers.get('x-frame-options'), 'DENY');

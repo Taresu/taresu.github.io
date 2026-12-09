@@ -72,17 +72,24 @@ function forwardRequest(request, cookiePrefix) {
   return forwarded;
 }
 
-function cookieStaysInPath(setCookie, prefix) {
-  const path = setCookie.match(/;\s*path=([^;]*)/i)?.[1]?.trim();
-  return Boolean(path) && path.startsWith(`${prefix}/`);
+// Rebuilds a cookie set by a subpath app: only names with the app's prefix pass,
+// every Path/Domain attribute it sent is dropped and a single Path for the
+// subpath is appended, so no attribute ordering can widen its scope.
+function scopeCookieToSubpath(setCookie, prefix, cookiePrefix) {
+  const [pair, ...attributes] = setCookie.split(';').map(part => part.trim());
+  const name = pair.split('=')[0];
+  if (!name || !name.startsWith(cookiePrefix)) return null;
+  const kept = attributes.filter(attribute => !/^(path|domain)\s*(=|$)/i.test(attribute));
+  return [pair, ...kept, `Path=${prefix}/`].join('; ');
 }
 
-function secureSubpathResponse(response, prefix) {
+function secureSubpathResponse(response, { prefix, cookiePrefix }) {
   const proxied = new Response(response.body, response);
   const setCookies = proxied.headers.getSetCookie();
   proxied.headers.delete('Set-Cookie');
   for (const cookie of setCookies) {
-    if (cookieStaysInPath(cookie, prefix)) proxied.headers.append('Set-Cookie', cookie);
+    const scoped = scopeCookieToSubpath(cookie, prefix, cookiePrefix);
+    if (scoped) proxied.headers.append('Set-Cookie', scoped);
   }
   proxied.headers.delete('Service-Worker-Allowed');
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
@@ -101,7 +108,7 @@ export default {
       const service = env[subpath.binding];
       if (!service) return secureResponse(new Response('Service unavailable', { status: 503 }));
       const response = await service.fetch(forwardRequest(request, subpath.cookiePrefix));
-      return secureSubpathResponse(response, subpath.prefix);
+      return secureSubpathResponse(response, subpath);
     }
     const accept = request.headers.get('Accept') || '';
 
