@@ -21,7 +21,7 @@ On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado
 
 From research to the public: my final paper (9.5) produced a phishing MOOC told as history, now featured on Portal Sophia, a poster accepted for VESPAS' Con 26, and a phishing challenge I built for the VESPAS booth at Tecnológica 2026.
 
-[Take the time-travel journey](https://thales-salata.dev/phishing/)
+[Take the time-travel journey](https://thales-salata.dev/phishing/) · [Play the shark challenge](https://thales-salata.dev/phishing/desafio/)
 
 ### UTFPR Portal
 
@@ -43,9 +43,9 @@ A dependency-free Go CLI for honest verification of downloaded packages using Op
 
 ### VESPAS
 
-Cybersecurity alerts, CTF labs, and security research through UTFPR’s VESPAS extension program. I coordinate the Alerts Channel and mentor members in Blue Team.
+Cybersecurity alerts, CTF labs, and security research through UTFPR’s VESPAS extension program. I coordinate the Alerts Channel and mentor members in Blue Team. For the 2026 CTF I built AInjection, a prompt injection challenge for LLM applications.
 
-[View organization](https://github.com/vespas-utfpr)
+[Play AInjection](https://thales-salata.dev/ainjection/) · [View organization](https://github.com/vespas-utfpr)
 
 ## Capabilities
 

@@ -133,8 +133,10 @@ results.profile = await page.evaluate(() => ({
       ?.textContent.trim().split(/\s+/).length,
   ])),
   vespasChallenge: {
-    href: document.querySelector('[data-project="vespas"] [data-challenge-link]')?.href,
-    label: document.querySelector('[data-project="vespas"] [data-i18n="proj.vespas.challenge"]')?.textContent.trim(),
+    isLink: Boolean(document.querySelector('[data-project="vespas"] [data-challenge-link]')),
+    label: document.querySelector('[data-project="vespas"] [data-challenge-badge]')?.textContent.trim(),
+    playLink: document.querySelector('[data-project="vespas"] [data-ainjection-link]')?.href,
+    playLabel: document.querySelector('[data-project="vespas"] [data-ainjection-link]')?.textContent.trim(),
     summary: document.querySelector('[data-project="vespas"] [data-i18n="proj.vespas.d"]')?.textContent.trim(),
   },
   vespasResponsibility: {
@@ -181,6 +183,8 @@ results.profile = await page.evaluate(() => ({
     text: document.querySelector('[data-project="tcc"]')?.textContent,
     journeyLink: document.querySelector('[data-project="tcc"] [data-journey-link]')?.href,
     journeyLabel: document.querySelector('[data-project="tcc"] [data-journey-link]')?.textContent.trim(),
+    sharkLink: document.querySelector('[data-project="tcc"] [data-shark-challenge-link]')?.href,
+    sharkLabel: document.querySelector('[data-project="tcc"] [data-shark-challenge-link]')?.textContent.trim(),
     aside: document.querySelector('[data-project="tcc"] aside')?.textContent,
     summary: document.querySelector('[data-project="tcc"] [data-i18n="proj.tcc.d"]')?.textContent.trim(),
     link: document.querySelector('[data-project="tcc"] [data-tcc-link]')?.href,
@@ -354,7 +358,7 @@ results.profile = await page.evaluate(() => ({
       kind: link.dataset.orgLink,
     })),
   })),
-  projectAnchorIds: ['portal', 'voip'].map(project =>
+  projectAnchorIds: ['portal', 'vespas', 'voip'].map(project =>
     document.querySelector(`[data-project="${project}"]`)?.id,
   ),
   contactIcons: [...document.querySelectorAll('[data-contact]')].map(control => ({
@@ -1317,8 +1321,10 @@ const assertions = [
     'the VESPAS project includes linked OWASP Top 10, MITRE ATT&CK and GitHub tags',
   ],
   [
-    results.profile.vespasChallenge.href === 'https://github.com/vespas-utfpr/ainjection' &&
-      results.profile.vespasChallenge.label === 'AInjection 2026' &&
+    !results.profile.vespasChallenge.isLink &&
+      results.profile.vespasChallenge.label === 'AInjection 2026 · jogável online' &&
+      results.profile.vespasChallenge.playLink === `${BASE}/ainjection/` &&
+      results.profile.vespasChallenge.playLabel?.startsWith('Jogar o AInjection') &&
       ['AInjection', 'OWASP GenAI Top 10', 'Prompt Injection', 'trust boundaries', 'aplicações com LLM']
         .every(term => results.profile.vespasChallenge.summary?.includes(term)) &&
       [
@@ -1326,7 +1332,7 @@ const assertions = [
         ['Trust Boundaries', 'https://en.wikipedia.org/wiki/Trust_boundary'],
         ['TypeScript', 'https://www.typescriptlang.org/docs/'],
       ].every(([label, href]) => results.profile.projectTags.vespas.some(tag => tag.label === label && tag.href === href)),
-    'the VESPAS card links and describes the public AInjection 2026 challenge with its core security concepts',
+    'the VESPAS card links to the playable AInjection 2026 challenge and describes its core security concepts',
   ],
   [
     results.profile.projectDescriptionWords.vespas <= results.profile.projectDescriptionWords.portal + 10,
@@ -1432,6 +1438,11 @@ const assertions = [
     'the research card leads into the phishing journey with a prominent action',
   ],
   [
+    results.profile.tcc.sharkLink === `${BASE}/phishing/desafio/` &&
+      results.profile.tcc.sharkLabel?.startsWith('Jogar o desafio do tubarão'),
+    'the research card links straight to the shark phishing challenge',
+  ],
+  [
     results.profile.tcc.aside?.includes('9,5') && results.profile.tcc.aside.includes('nota final da banca') &&
       !results.profile.tcc.aside.includes('85 p.'),
     'the research card highlights the 9.5 committee grade instead of the page count',
@@ -1469,7 +1480,7 @@ const assertions = [
     [
       ['utfpr', 'Projeto Portal', `${BASE}/#project-portal`, 'project'],
       ['utfpr', 'Equipe ASport', 'https://www.utfpr.edu.br/comunicacao/asport', 'resource'],
-      ['vespas', 'AInjection 2026', 'https://github.com/vespas-utfpr/ainjection', 'project'],
+      ['vespas', 'AInjection 2026', `${BASE}/#project-vespas`, 'project'],
       ['vespas', 'Site VESPAS', 'https://utfpr.curitiba.br/vespas/', 'resource'],
       ['vespas', 'GitHub VESPAS', 'https://github.com/vespas-utfpr', 'resource'],
       ['cmc', 'Projeto VoIP', `${BASE}/#project-voip`, 'project'],
@@ -1478,7 +1489,7 @@ const assertions = [
       results.profile.organizationNetworks.find(network => network.organization === organization)
         ?.links.some(link => link.label === label && link.href === href && link.kind === kind &&
           (href.startsWith(BASE) ? !link.target : link.target === '_blank' && link.rel.includes('noopener')))
-    ) && JSON.stringify(results.profile.projectAnchorIds) === JSON.stringify(['project-portal', 'project-voip']),
+    ) && JSON.stringify(results.profile.projectAnchorIds) === JSON.stringify(['project-portal', 'project-vespas', 'project-voip']),
     'organization branches lead to the approved useful resource or related project destination',
   ],
   [
@@ -1669,7 +1680,7 @@ const assertions = [
     'the private VoIP project context, implementation and impact are translated in English',
   ],
   [
-    ['AInjection 2026', 'LLM applications', 'OWASP GenAI Top 10', 'Prompt Injection', 'trust boundaries']
+    ['AInjection 2026 · playable online', 'Play AInjection', 'LLM applications', 'OWASP GenAI Top 10', 'Prompt Injection', 'trust boundaries']
       .every(term => results.en.vespas?.includes(term)),
     'the AInjection challenge context is translated in the English VESPAS card',
   ],

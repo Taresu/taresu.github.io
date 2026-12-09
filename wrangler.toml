@@ -13,5 +13,11 @@ directory = "."
 binding = "ASSETS"
 # Run worker.js before serving assets only for the home, so its Accept:
 # text/markdown content negotiation (serving index.md to agents) actually
-# fires. Every other path is served directly by the asset server.
-run_worker_first = ["/", "/index.html"]
+# fires, and for subpaths served by other Workers. Every other path is served
+# directly by the asset server.
+run_worker_first = ["/", "/index.html", "/ainjection", "/ainjection/*"]
+
+# /ainjection/ is served by its own Worker (deploy it before this one).
+[[services]]
+binding = "AINJECTION"
+service = "ainjection"

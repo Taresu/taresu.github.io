@@ -169,3 +169,42 @@ test('direct static assets use the same security policy as Worker responses', as
     assert.equal(staticHeaders.get(name), workerResponse.headers.get(name));
   }
 });
+
+test('Worker forwards /ainjection to its own service and keeps that app CSP', async () => {
+  const forwarded = [];
+  const env = {
+    ...createAssetEnvironment(),
+    AINJECTION: {
+      async fetch(request) {
+        forwarded.push(new URL(request.url).pathname);
+        return new Response('app', {
+          headers: { 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'sha256-app'" },
+        });
+      },
+    },
+  };
+
+  for (const pathname of ['/ainjection', '/ainjection/', '/ainjection/api/ctf-challenge']) {
+    const response = await worker.fetch(new Request(`https://thales-salata.dev${pathname}`), env);
+    assert.equal(await response.text(), 'app');
+    assert.equal(response.headers.get('content-security-policy'), "default-src 'self'; script-src 'self' 'sha256-app'");
+    for (const [name, value] of REQUIRED_HEADERS) assert.equal(response.headers.get(name), value);
+  }
+  assert.deepEqual(forwarded, ['/ainjection', '/ainjection/', '/ainjection/api/ctf-challenge']);
+});
+
+test('Worker does not forward look-alike paths and fails closed without the binding', async () => {
+  const lookAlike = await worker.fetch(new Request('https://thales-salata.dev/ainjection-evil'), createAssetEnvironment());
+  assert.equal(await lookAlike.text(), '<!doctype html>');
+  assertSecurityPolicy(lookAlike);
+
+  const missing = await worker.fetch(new Request('https://thales-salata.dev/ainjection/'), createAssetEnvironment());
+  assert.equal(missing.status, 503);
+  assertSecurityPolicy(missing);
+});
+
+test('wrangler routes /ainjection through the Worker and binds its service', () => {
+  const config = readFileSync(path.join(projectRoot, 'wrangler.toml'), 'utf8');
+  assert.match(config, /run_worker_first = \[[^\]]*"\/ainjection", "\/ainjection\/\*"/);
+  assert.match(config, /\[\[services\]\]\s*\nbinding = "AINJECTION"\s*\nservice = "ainjection"/);
+});

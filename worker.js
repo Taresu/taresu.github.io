@@ -5,7 +5,7 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
   "frame-src 'none'",
   "form-action 'self'",
-  "script-src 'self' 'sha256-y7fYoCF8mN665vyQaJ1oD9kRA+mQOe3v536qJS0Y2DI=' 'sha256-i1fepjD+8wjzShChLhL2biTis7Nh1g+ii/JR37slmnM=' 'sha256-CFHGmqEezi9HdNW1kc5llhi5d5GXDWR7o2RVZZExMbU='",
+  "script-src 'self' 'sha256-GjD5V9zgud+5EoujHvt1JSj3WH6NA8G0UAowLSur4KA=' 'sha256-i1fepjD+8wjzShChLhL2biTis7Nh1g+ii/JR37slmnM=' 'sha256-CFHGmqEezi9HdNW1kc5llhi5d5GXDWR7o2RVZZExMbU='",
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
@@ -44,9 +44,37 @@ function appendVary(headers, value) {
   return values.join(', ');
 }
 
+// Apps served under a subpath, each by its own Worker (service binding).
+// The app sets its own CSP; only missing baseline headers are added here.
+const SUBPATH_SERVICES = Object.freeze({
+  '/ainjection': 'AINJECTION',
+});
+
+function matchSubpathService(pathname) {
+  for (const [prefix, binding] of Object.entries(SUBPATH_SERVICES)) {
+    if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return binding;
+  }
+  return null;
+}
+
+function withBaselineHeaders(response) {
+  const proxied = new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    if (!proxied.headers.has(name)) proxied.headers.set(name, value);
+  }
+  return proxied;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    const binding = matchSubpathService(url.pathname);
+    if (binding) {
+      const service = env[binding];
+      if (!service) return secureResponse(new Response('Service unavailable', { status: 503 }));
+      return withBaselineHeaders(await service.fetch(request));
+    }
     const accept = request.headers.get('Accept') || '';
 
     if (

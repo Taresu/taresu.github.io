@@ -82,7 +82,9 @@ New Volto / Plone 6 components for the university's institutional portal, aligne
 ### [VESPAS](https://github.com/vespas-utfpr) — CTF Labs & Alerts
 *Stack: CTF, Prompt Injection, OWASP Top 10, OWASP GenAI Top 10, MITRE ATT&CK, TypeScript*
 
-Contributed to VESPAS labs and challenges; coordinate the Alerts Channel. For the 2026 CTF, developed [AInjection](https://github.com/vespas-utfpr/ainjection), a base project covering Prompt Injection, trust boundaries and the OWASP GenAI Top 10 in LLM applications.
+Contributed to VESPAS labs and challenges; coordinate the Alerts Channel. For the 2026 CTF, developed **AInjection**, a base project covering Prompt Injection, trust boundaries and the OWASP GenAI Top 10 in LLM applications.
+
+**Play it:** https://thales-salata.dev/ainjection/ — practice version of the three levels (in Portuguese).
 
 ---
 
