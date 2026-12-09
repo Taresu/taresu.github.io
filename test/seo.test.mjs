@@ -294,7 +294,7 @@ function robotsGroups(text) {
   return groups;
 }
 
-test('robots.txt welcomes search and AI answers but refuses AI training', () => {
+test('robots.txt welcomes search, AI answers and AI training', () => {
   const groups = robotsGroups(readFileSync(path.join(projectRoot, 'robots.txt'), 'utf8'));
   const rulesFor = agent => groups.find(group => group.agents.includes(agent.toLowerCase()))?.rules ?? null;
 
@@ -302,16 +302,16 @@ test('robots.txt welcomes search and AI answers but refuses AI training', () => 
   assert.ok(everyone, 'a default group must exist');
   assert.ok(everyone.includes('allow: /'));
   assert.ok(
-    everyone.includes('content-signal: search=yes, ai-input=yes, ai-train=no'),
+    everyone.includes('content-signal: search=yes, ai-input=yes, ai-train=yes'),
     'the content signal must sit in the default group, where crawlers read it',
   );
 
-  for (const trainer of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'meta-externalagent']) {
-    assert.deepEqual(rulesFor(trainer), ['disallow: /'], `${trainer} collects training data and must be disallowed`);
-  }
-
-  for (const answerer of ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot']) {
-    const rules = rulesFor(answerer);
-    assert.ok(rules === null || !rules.includes('disallow: /'), `${answerer} serves search or answers and must stay allowed`);
+  const crawlers = [
+    'Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
+    'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot',
+  ];
+  for (const crawler of crawlers) {
+    const rules = rulesFor(crawler);
+    assert.ok(rules === null || !rules.includes('disallow: /'), `${crawler} must stay allowed`);
   }
 });
