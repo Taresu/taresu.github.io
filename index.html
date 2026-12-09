@@ -32,7 +32,10 @@
       "url": "https://thales-salata.dev/",
       "name": "Thales Sgarbi Salata — Full Stack · DevSecOps · Segurança",
       "description": "Portfólio profissional de Thales Sgarbi Salata, desenvolvedor Full Stack com experiência em DevSecOps e Segurança da Informação.",
-      "inLanguage": ["pt-BR", "en-US"],
+      "inLanguage": [
+        "pt-BR",
+        "en-US"
+      ],
       "mainEntity": {
         "@type": "Person",
         "@id": "https://thales-salata.dev/#person",
@@ -66,6 +69,67 @@
           "Plone",
           "Python",
           "Automação de infraestrutura"
+        ],
+        "subjectOf": [
+          {
+            "@type": "LearningResource",
+            "name": "Phishing ao longo do tempo",
+            "url": "https://thales-salata.dev/phishing/",
+            "description": "Intervenção educativa em cibersegurança no Portal Sophia-CT.",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Desafio do tubarão",
+            "url": "https://thales-salata.dev/phishing/desafio/",
+            "codeRepository": "https://github.com/Taresu/taresu.github.io/tree/main/phishing/desafio",
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "Jogo com cinco pares de links para reconhecer a imitação.",
+            "programmingLanguage": "JavaScript"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "AInjection",
+            "url": "https://thales-salata.dev/ainjection/",
+            "description": "Desafio de CTF sobre prompt injection em aplicações com LLM."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Guide2Achieve",
+            "url": "https://github.com/Taresu/Guide2Achieve",
+            "codeRepository": "https://github.com/Taresu/Guide2Achieve",
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "Cada conquista da Steam vira um troféu, por cima do jogo.",
+            "programmingLanguage": "Python"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "VeriPkg",
+            "url": "https://veripkg.thales-salata.dev/",
+            "codeRepository": "https://github.com/Taresu/veripkg",
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "Verifica arquivos baixados fora do gerenciador de pacotes.",
+            "programmingLanguage": "Go"
+          },
+          {
+            "@type": "WebSite",
+            "name": "Preço Afiado",
+            "url": "https://precoafiado.com.br/",
+            "description": "Guias e análises independentes, com fontes, sobre whey protein e creatina."
+          },
+          {
+            "@type": "WebSite",
+            "name": "Portal UTFPR",
+            "url": "https://www.utfpr.edu.br/",
+            "description": "Reestruturação do portal institucional da universidade."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Migração VoIP",
+            "url": "https://thales-salata.dev/#project-voip",
+            "description": "Automação da migração dos telefones VoIP da Câmara."
+          }
         ]
       }
     }
@@ -672,7 +736,7 @@
     box-shadow: 0 0 8px rgba(124,58,237,.42);
   }
   .experience-role:first-child::before { border-color: #00FF87; box-shadow: 0 0 8px rgba(0,255,135,.34); }
-  #project-portal, #project-voip { scroll-margin-top: 88px; }
+  #projetos [id^="project-"] { scroll-margin-top: 88px; }
 
   @media (min-width: 1100px) {
     .org-branches {
@@ -918,6 +982,39 @@
     .org-primary-name { transition: none !important; }
   }
       .about-mark { color: inherit; background: linear-gradient(transparent 58%, rgba(168, 85, 247, 0.38) 58%); padding: 0 0.1em; }
+
+  /* ═══════════ Projects showcase: readable stacked cards without JS ═══════════ */
+  .pv-spine, .pv-rail-status, .pv-arrow { display: none; }
+  .pv-rail { display: grid; gap: 24px; }
+  .pv-proj { min-width: 0; border: 1px solid #1E2A3A; border-radius: 16px; background: #0E1420; overflow: hidden; }
+  .pv-proj .demo:empty { display: none; }
+  .pv-proj .info { padding: 22px 24px 24px; }
+  .pv-proj .demo:not(:empty) + .info { border-top: 1px solid #1E2A3A; }
+  .pv-proj .kind { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 500 10.5px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #C4B5FD; }
+  .pv-proj h3 { margin: 0; font: 600 22px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #EDF1F7; }
+  .pv-proj .role { margin: 4px 0 0; font: 400 12px 'JetBrains Mono', monospace; color: #8B98AC; }
+  .pv-fulltitle { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #8B98AC; font-style: italic; }
+  .pv-proj .tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0; }
+  .pv-proj .tldr > div { border-top: 1px solid #1E2A3A; padding-top: 10px; }
+  .pv-proj .tldr dt { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #8B98AC; }
+  .pv-proj .tldr dd { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: #C9D1DC; }
+  .pv-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; }
+  .pv-meta p { margin: 0; font: 400 10px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; color: #8B98AC; }
+  .pv-meta .pv-meta-value { font: 600 14px 'JetBrains Mono', monospace; text-transform: none; letter-spacing: 0; color: #EDF1F7; }
+  .pv-meta .pv-meta-value.text-terminal { color: #00FF87; }
+  .pv-proj .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; }
+  .pv-proj .cta { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1px solid #00FF87; border-radius: 9px; background: rgba(0,255,135,.1); color: #00FF87; font: 600 14px 'Inter', sans-serif; text-decoration: none; transition: background .2s; }
+  .pv-proj a.cta:hover { background: rgba(0,255,135,.2); }
+  .pv-proj .cta:focus-visible, .pv-proj .sub-link:focus-visible { outline: 2px solid #00FF87; outline-offset: 3px; }
+  .pv-proj .cta-off { border-style: dashed; border-color: #1E2A3A; background: none; color: #8B98AC; font: 500 11px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+  .pv-proj .sub-link { display: inline-flex; align-items: center; gap: 6px; font: 400 11px 'JetBrains Mono', monospace; color: #C4B5FD; text-decoration: none; transition: color .2s; }
+  .pv-proj .sub-link:hover { color: #7C3AED; }
+  .pv-login { border: 1px solid #1E2A3A; border-radius: 999px; padding: 1px 8px; font-size: 8px; text-transform: uppercase; letter-spacing: .08em; color: #8B98AC; }
+  .pv-proj .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  @media (max-width: 640px) {
+    .pv-proj .tldr { grid-template-columns: 1fr; gap: 10px; }
+    .pv-proj .actions .cta { width: 100%; justify-content: center; }
+  }
   </style>
 </head>
 <body class="noise antialiased">
@@ -991,6 +1088,20 @@
     </symbol>
     <symbol id="icon-flag" viewBox="0 0 24 24">
       <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
+    </symbol>
+    <symbol id="icon-fish" viewBox="0 0 24 24">
+      <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" />
+      <path d="M18 12v.5" />
+      <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" />
+      <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" />
+    </symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M4 22h16" />
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
     </symbol>
     <symbol id="icon-trending-down" viewBox="0 0 24 24">
       <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
@@ -1272,7 +1383,7 @@
             <h3 class="font-display font-semibold text-xl text-paper" data-employer-name><a data-org-primary-name href="https://linktr.ee/vespas_utfpr" target="_blank" rel="noopener noreferrer" class="org-primary-name">VESPAS (UTFPR)</a></h3>
           </header>
           <nav id="org-branches-vespas" class="org-branches" data-org-branches aria-hidden="true" aria-label="Links relacionados ao VESPAS" data-i18n-aria-label="exp.orgLinks.vespas" inert>
-            <a data-org-link="project" href="#project-vespas" class="org-branch-link"><span>AInjection 2026</span><span class="org-branch-arrow" aria-hidden="true">↓</span></a>
+            <a data-org-link="project" href="#project-ainjection" class="org-branch-link"><span>AInjection 2026</span><span class="org-branch-arrow" aria-hidden="true">↓</span></a>
             <a data-org-link="resource" href="https://utfpr.curitiba.br/vespas/" target="_blank" rel="noopener noreferrer" class="org-branch-link"><span data-i18n="exp.org.vespas.site">Site VESPAS</span><span class="org-branch-arrow" aria-hidden="true">↗</span></a>
             <a data-org-link="resource" href="https://github.com/vespas-utfpr" target="_blank" rel="noopener noreferrer" class="org-branch-link"><span data-i18n="exp.org.vespas.github">GitHub VESPAS</span><span class="org-branch-arrow" aria-hidden="true">↗</span></a>
           </nav>
@@ -1437,177 +1548,248 @@
 
   <!-- ═══════════ PROJETOS ═══════════ -->
   <section id="projetos" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28">
-    <div class="reveal flex items-baseline gap-4 mb-12">
+    <div class="reveal flex items-baseline gap-4 mb-4">
       <span class="font-mono text-sm text-purple">03</span>
       <h2 class="font-display font-bold text-3xl md:text-4xl tracking-tight"><span class="text-fog font-mono text-xl align-middle mr-1">//</span> <span data-i18n="proj.title">Projetos</span></h2>
       <div class="flex-1 h-px bg-line"></div>
     </div>
+    <p class="pv-lede text-fog text-[15px] mb-10" data-i18n="proj.lede">Cada projeto tem uma amostra que dá para usar: escolha na lista ou deslize.</p>
 
-    <div class="grid md:grid-cols-2 gap-6">
-      <!-- TCC — Pesquisa aplicada em cibersegurança -->
-      <article class="reveal card-hover bg-card border border-line rounded-xl p-6 md:p-8 md:col-span-2 overflow-hidden" data-project="tcc">
-        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-stretch">
-          <div class="min-w-0">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
-              <div class="flex min-w-0 items-start gap-2">
-                <svg class="line-icon line-icon--project shrink-0" data-icon="graduation-cap" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-graduation-cap"></use></svg>
-                <p class="min-w-0 break-words font-mono text-[11px] uppercase tracking-[0.14em] text-terminal" data-i18n="proj.tcc.kicker">pesquisa acadêmica · TCC · UTFPR · 2026</p>
+    <div class="pv" data-vitrine>
+      <nav class="pv-spine" aria-label="Lista de projetos" data-i18n-aria-label="proj.spineLabel" data-spine>
+        <p class="pv-spine-group" data-spine-group="academic" data-i18n="proj.group.academic">Acadêmico e extensão</p>
+        <button type="button" class="pv-spine-item" data-project-target="tcc" aria-controls="project-tcc"><span class="pv-thumb thumb-tcc" aria-hidden="true"></span><span><b data-i18n="proj.tcc.name">Phishing ao longo do tempo</b><small data-i18n="proj.tcc.sub">TCC · UTFPR</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="tubarao" aria-controls="project-tubarao"><span class="pv-thumb thumb-tubarao" aria-hidden="true"></span><span><b data-i18n="proj.tubarao.name">Desafio do tubarão</b><small data-i18n="proj.tubarao.sub">Jogo · VESPAS</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="ainjection" aria-controls="project-ainjection"><span class="pv-thumb thumb-ainjection" aria-hidden="true"></span><span><b data-i18n="proj.ainjection.name">AInjection</b><small data-i18n="proj.ainjection.sub">CTF · VESPAS</small></span></button>
+        <p class="pv-spine-group" data-spine-group="personal" data-i18n="proj.group.personal">Pessoais</p>
+        <button type="button" class="pv-spine-item" data-project-target="guide2achieve" aria-controls="project-guide2achieve"><span class="pv-thumb thumb-guide2achieve" aria-hidden="true"></span><span><b data-i18n="proj.guide2achieve.name">Guide2Achieve</b><small data-i18n="proj.guide2achieve.sub">Python · Linux</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="veripkg" aria-controls="project-veripkg"><span class="pv-thumb thumb-veripkg" aria-hidden="true"></span><span><b data-i18n="proj.veripkg.name">VeriPkg</b><small data-i18n="proj.veripkg.sub">Go · CLI</small></span></button>
+        <p class="pv-spine-group" data-spine-group="orgs" data-i18n="proj.group.orgs">Para organizações</p>
+        <button type="button" class="pv-spine-item" data-project-target="precoafiado" aria-controls="project-precoafiado"><span class="pv-thumb thumb-precoafiado" aria-hidden="true"></span><span><b data-i18n="proj.precoafiado.name">Preço Afiado</b><small data-i18n="proj.precoafiado.sub">Possamai Software Studio</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="portal" aria-controls="project-portal"><span class="pv-thumb thumb-portal" aria-hidden="true"></span><span><b data-i18n="proj.portal.name">Portal UTFPR</b><small data-i18n="proj.portal.sub">Volto · Plone 6</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="voip" aria-controls="project-voip"><span class="pv-thumb thumb-voip" aria-hidden="true"></span><span><b data-i18n="proj.voip.name">Migração VoIP</b><small data-i18n="proj.voip.sub">Câmara Municipal de Curitiba</small></span></button>
+      </nav>
+
+      <div class="pv-rail-status" aria-hidden="true" data-rail-status>
+        <span class="pv-rail-group" data-rail-group></span>
+        <span class="pv-rail-count" data-rail-count></span>
+        <div class="pv-rail-bar" data-rail-bar></div>
+      </div>
+
+      <div class="pv-stage" data-stage>
+        <div class="pv-rail" data-rail>
+
+          <!-- Phishing ao longo do tempo (TCC) -->
+          <article id="project-tcc" class="pv-proj" data-project="tcc" data-group="academic" tabindex="-1">
+            <div class="demo demo-tcc" data-demo="tcc"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="graduation-cap" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-graduation-cap"></use></svg><span data-i18n="proj.badge.rea">REA · CC BY 4.0</span></p>
+              <h3 data-i18n="proj.tcc.name">Phishing ao longo do tempo</h3>
+              <p class="role" data-i18n="proj.tcc.role">TCC de Sistemas de Informação · UTFPR · 2026</p>
+              <p class="pv-fulltitle" data-i18n="proj.tcc.t">Educação em Cibersegurança: uma abordagem holística para a compreensão do phishing multifacetado e seus desdobramentos no ecossistema digital</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.tcc.what">Intervenção educativa em cibersegurança no Portal Sophia-CT.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.tcc.how">Minicurso com narrativa histórica, atividades práticas e simulações de phishing mapeadas ao MITRE ATT&amp;CK.</dd></div>
+                <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.tcc.result">Nota 9,5 da banca e pôster aceito na VESPAS' Con 26.</dd></div>
+              </dl>
+              <aside class="pv-meta" aria-label="Resultados e metadados da pesquisa" data-i18n-aria-label="proj.tcc.metaLabel">
+                <div><p class="pv-meta-value text-terminal" data-i18n="proj.tcc.grade">9,5</p><p data-i18n="proj.tcc.gradeLabel">nota final da banca</p></div>
+                <div><p class="pv-meta-value">VESPAS' Con 26</p><p data-i18n="proj.tcc.poster">pôster aceito · 10 nov 2026</p></div>
+                <div><p class="pv-meta-value" data-i18n="proj.tcc.date">14 jul 2026</p><p data-i18n="proj.tcc.approved">data de aprovação</p></div>
+              </aside>
+              <div class="actions">
+                <a class="cta" data-project-link data-journey-link href="/phishing/"><span data-i18n="proj.tcc.journey">Viajar no tempo do phishing</span> <span aria-hidden="true">→</span></a>
+                <a class="sub-link" data-project-secondary data-tcc-link href="assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.tcc.cta">Ler pesquisa (PDF)</span> <span aria-hidden="true">↗</span></a>
+                <a class="sub-link" data-project-secondary data-course-link href="https://sophia.ct.utfpr.edu.br/course/view.php?id=118" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.tcc.course">Acessar minicurso</span> <span aria-hidden="true">↗</span> <span class="pv-login" data-i18n="proj.tcc.login">login Sophia-CT</span></a>
+                <a class="sub-link" data-project-secondary data-tcc-post href="https://www.linkedin.com/posts/thales-sgarbi-salata_ciberseguranaexa-phishing-educaaexaeto-activity-7488010229113217024-7BcI" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.tcc.post">Post no LinkedIn</span> <span aria-hidden="true">↗</span></a>
               </div>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <a data-tcc-link href="assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-purple-light hover:text-purple transition-colors">
-                  <span data-i18n="proj.tcc.cta">Ler pesquisa (PDF)</span> <span aria-hidden="true">↗</span>
-                </a>
-                <a data-course-link href="https://sophia.ct.utfpr.edu.br/course/view.php?id=118" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-terminal hover:text-terminal/75 transition-colors">
-                  <span data-i18n="proj.tcc.course">Acessar minicurso</span> <span aria-hidden="true">↗</span>
-                  <span class="rounded-full border border-line bg-panel px-2 py-0.5 text-[8px] uppercase tracking-wider text-fog" data-i18n="proj.tcc.login">login Sophia-CT</span>
-                </a>
-                <a data-tcc-post href="https://www.linkedin.com/posts/thales-sgarbi-salata_ciberseguranaexa-phishing-educaaexaeto-activity-7488010229113217024-7BcI" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-purple-light hover:text-purple transition-colors">
-                  <span data-i18n="proj.tcc.post">Post no LinkedIn</span> <span aria-hidden="true">↗</span>
-                </a>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Phishing</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">MOOC</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">MITRE ATT&amp;CK</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-i18n="proj.tcc.tagAi">IA Generativa</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-i18n="proj.tcc.tagMethods">Métodos mistos</span>
               </div>
             </div>
-            <h3 class="font-display font-semibold text-2xl md:text-3xl leading-tight text-paper mb-4" data-i18n="proj.tcc.t">Educação em Cibersegurança: uma abordagem holística para a compreensão do phishing multifacetado e seus desdobramentos no ecossistema digital</h3>
-            <p class="text-fog font-light text-[15px] leading-relaxed" data-i18n="proj.tcc.d">
-              No meu TCC, desenvolvi e avaliei uma intervenção educativa em cibersegurança no Portal Sophia-CT. Combinei um MOOC com narrativa histórica, atividades práticas e simulações de phishing mapeadas ao MITRE ATT&amp;CK. O pôster da pesquisa foi aceito para a VESPAS' Con 26.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a data-journey-link href="/phishing/" class="inline-flex items-center gap-2 rounded-lg border border-terminal bg-terminal/10 px-5 py-3 font-semibold text-terminal hover:bg-terminal/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal transition-colors"><span data-i18n="proj.tcc.journey">Viajar no tempo do phishing</span> <span aria-hidden="true">→</span></a>
-              <a data-shark-challenge-link href="/phishing/desafio/" class="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-5 py-3 font-semibold text-paper hover:border-terminal hover:text-terminal focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal transition-colors"><span data-i18n="proj.tcc.challenge">Jogar o desafio do tubarão</span> <span aria-hidden="true">→</span></a>
+          </article>
+
+          <!-- Desafio do tubarão -->
+          <article id="project-tubarao" class="pv-proj" data-project="tubarao" data-group="academic" tabindex="-1">
+            <div class="demo demo-tubarao" data-demo="tubarao"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="fish" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-fish"></use></svg><span data-i18n="proj.badge.mit">Open source · MIT</span></p>
+              <h3 data-i18n="proj.tubarao.name">Desafio do tubarão</h3>
+              <p class="role" data-i18n="proj.tubarao.role">Criei para o estande do VESPAS na Tecnológica 2026</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.tubarao.what">Jogo com cinco pares de links para reconhecer a imitação.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.tubarao.how">Do typosquatting ao link mascarado, cada rodada explica a técnica usada.</dd></div>
+                <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.tubarao.result">Usado no estande do VESPAS na Tecnológica 2026 – Feira de Cursos.</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="cta" data-project-link data-shark-challenge-link href="/phishing/desafio/"><span data-i18n="proj.tubarao.cta">Jogar o desafio do tubarão</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Phishing</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Typosquatting</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">JavaScript</span>
+              </div>
             </div>
-            <div class="flex flex-wrap gap-2 mt-6">
-              <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Phishing</span>
-              <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">MOOC</span>
-              <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">MITRE ATT&amp;CK</span>
-              <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-i18n="proj.tcc.tagAi">IA Generativa</span>
-              <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-i18n="proj.tcc.tagMethods">Métodos mistos</span>
+          </article>
+
+          <!-- AInjection -->
+          <article id="project-ainjection" class="pv-proj" data-project="ainjection" data-group="academic" tabindex="-1">
+            <div class="demo demo-ainjection" data-demo="ainjection"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="flag" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-flag"></use></svg><span data-i18n="proj.badge.playable">Jogável online</span></p>
+              <h3 data-i18n="proj.ainjection.name">AInjection</h3>
+              <p class="role" data-i18n="proj.ainjection.role">Desenvolvi para o CTF 2026 do VESPAS (UTFPR)</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.ainjection.what">Desafio de CTF sobre prompt injection em aplicações com LLM.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.ainjection.how">Níveis com um assistente de IA, explorando trust boundaries e o OWASP GenAI Top 10.</dd></div>
+                <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.ainjection.result">Versão de prática jogável online.</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="cta" data-project-link data-ainjection-link href="/ainjection/"><span data-i18n="proj.ainjection.play">Jogar o AInjection</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">CTF</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Prompt Injection</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">OWASP Top 10</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">OWASP GenAI Top 10</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Trust Boundaries</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">MITRE ATT&amp;CK</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">TypeScript</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-chip-href="https://github.com/vespas-utfpr">GitHub</span>
+              </div>
             </div>
-          </div>
-          <aside class="grid grid-cols-2 gap-3 border-t border-line pt-6 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0" aria-label="Resultados e metadados da pesquisa" data-i18n-aria-label="proj.tcc.metaLabel">
-            <div class="border-b border-line/70 pb-4 col-span-2 lg:col-span-1">
-              <p class="font-mono text-4xl font-semibold text-terminal" data-i18n="proj.tcc.grade">9,5</p>
-              <p class="font-mono text-[10px] uppercase tracking-wider text-fog mt-1" data-i18n="proj.tcc.gradeLabel">nota final da banca</p>
+          </article>
+
+          <!-- Guide2Achieve -->
+          <article id="project-guide2achieve" class="pv-proj" data-project="guide2achieve" data-group="personal" tabindex="-1">
+            <div class="demo demo-guide2achieve" data-demo="guide2achieve"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="trophy" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-trophy"></use></svg><span data-i18n="proj.badge.mit">Open source · MIT</span></p>
+              <h3 data-i18n="proj.guide2achieve.name">Guide2Achieve</h3>
+              <p class="role" data-i18n="proj.guide2achieve.role">Projeto pessoal · v0.2.0 pré-release</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.guide2achieve.what">Cada conquista da Steam vira um troféu, por cima do jogo.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.guide2achieve.how">Lê os arquivos que a Steam grava, sem injetar código nos jogos. A raridade global define bronze, prata ou ouro.</dd></div>
+                <div><dt data-i18n="proj.dl.where">onde roda</dt><dd data-i18n="proj.guide2achieve.result">Linux com X11. Ainda não no Wayland nem no Windows.</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="cta" data-project-link data-g2a-link href="https://github.com/Taresu/Guide2Achieve" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.guide2achieve.cta">Conhecer no GitHub</span> <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Python</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Linux</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">X11</span>
+              </div>
             </div>
-            <div>
-              <p class="font-mono text-sm font-semibold text-paper">VESPAS' Con 26</p>
-              <p class="font-mono text-[10px] uppercase tracking-wider text-fog mt-1" data-i18n="proj.tcc.poster">pôster aceito · 10 nov 2026</p>
+          </article>
+
+          <!-- VeriPkg -->
+          <article id="project-veripkg" class="pv-proj" data-project="veripkg" data-group="personal" tabindex="-1">
+            <div class="demo demo-veripkg" data-demo="veripkg"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="shield-check" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-shield-check"></use></svg><span data-i18n="proj.badge.mit">Open source · MIT</span></p>
+              <h3 data-i18n="proj.veripkg.name">VeriPkg</h3>
+              <p class="role" data-i18n="proj.veripkg.role">Projeto pessoal · CLI em Go</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.veripkg.what">Verifica arquivos baixados fora do gerenciador de pacotes.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.veripkg.how">Confere contra fontes confiáveis: assinatura OpenPGP ou hash fixado. Sem dependências de runtime.</dd></div>
+                <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.veripkg.result">Cada verificação informa o nível de confiança que realmente provou.</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="cta" data-project-link data-veripkg-link href="https://veripkg.thales-salata.dev/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.veripkg.site">Abrir página e simulador</span> <span aria-hidden="true">↗</span></a>
+                <a class="sub-link" data-project-secondary href="https://github.com/Taresu/veripkg" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.veripkg.github">Código no GitHub</span> <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Go</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Supply Chain Security</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">OpenPGP</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">SHA-256</span>
+              </div>
             </div>
-            <div>
-              <p class="font-mono text-sm font-semibold text-paper" data-i18n="proj.tcc.date">14 jul 2026</p>
-              <p class="font-mono text-[10px] uppercase tracking-wider text-fog mt-1" data-i18n="proj.tcc.approved">data de aprovação</p>
+          </article>
+
+          <!-- Preço Afiado -->
+          <article id="project-precoafiado" class="pv-proj" data-project="precoafiado" data-group="orgs" tabindex="-1">
+            <div class="demo demo-precoafiado" data-demo="precoafiado"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="trending-down" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-trending-down"></use></svg><span data-i18n="proj.badge.public">Site público</span></p>
+              <h3 data-i18n="proj.precoafiado.name">Preço Afiado</h3>
+              <p class="role" data-i18n="proj.precoafiado.role">Concepção, curadoria de dados, backend, frontend e deploy · Possamai Software Studio</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.precoafiado.what">Guias e análises independentes, com fontes, sobre whey protein e creatina.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.precoafiado.how">Dados só do rótulo ou de fonte oficial, status de laudos, comparação lado a lado e calculadora de custo real.</dd></div>
+                <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.precoafiado.result">No ar, com 239 produtos analisados.</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="cta" data-project-link href="https://precoafiado.com.br/?utm_source=portfolio" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.precoafiado.cta">Visitar o Preço Afiado</span> <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Python</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">SQLite</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Astro</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Cloudflare Workers</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Pagefind</span>
+              </div>
             </div>
-          </aside>
-        </div>
-      </article>
+          </article>
 
-      <!-- Preço Afiado — produto próprio da Possamai Software Studio -->
-      <article id="project-precoafiado" class="group reveal card-hover block bg-card border border-line rounded-xl p-6 md:col-span-2 md:p-8" data-project="precoafiado">
-        <div class="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1 mb-4">
-          <svg class="line-icon line-icon--project shrink-0" data-icon="trending-down" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-trending-down"></use></svg>
-          <p class="min-w-0 flex-1 break-words font-mono text-[11px] text-fog">~/projects/<span class="text-terminal">preco-afiado</span></p>
-          <a data-project-link href="https://precoafiado.com.br/?utm_source=portfolio" target="_blank" rel="noopener noreferrer" class="basis-full shrink-0 text-purple-light hover:text-purple font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple rounded-sm sm:ml-auto sm:basis-auto">precoafiado.com.br ↗</a>
-        </div>
-        <h3 class="font-display font-semibold text-xl text-paper mb-2" data-i18n="proj.preco.t">Preço Afiado — guias e comparador de suplementos</h3>
-        <p class="max-w-4xl text-fog font-light text-[15px] mb-3" data-i18n="proj.preco.d">
-          Site no ar que analisa whey protein e creatina vendidos no Brasil a partir do rótulo oficial de cada sabor e embalagem, de certificações e de laudos publicados: 239 produtos analisados, comparação lado a lado por critérios objetivos, guias embasados em estudos e normas da Anvisa e calculadoras de custo real por 25 g de proteína ou dose de 3 g. Nenhuma marca paga para aparecer.
-        </p>
-        <p class="max-w-4xl font-mono text-[12px] text-fog/80 mb-5" data-i18n="proj.preco.role">Meu papel: concepção, curadoria de dados, backend, frontend e deploy · Possamai Software Studio</p>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Python</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">SQLite</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Astro</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Cloudflare Workers</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Pagefind</span>
-        </div>
-      </article>
+          <!-- Portal UTFPR -->
+          <article id="project-portal" class="pv-proj" data-project="portal" data-group="orgs" tabindex="-1">
+            <div class="demo demo-portal" data-demo="portal"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="panels-top-left" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-panels-top-left"></use></svg><span data-i18n="proj.badge.public">Site público</span></p>
+              <h3 data-i18n="proj.portal.name">Portal UTFPR</h3>
+              <p class="role" data-i18n="proj.portal.role">Bolsa de desenvolvimento · UTFPR</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.portal.what">Reestruturação do portal institucional da universidade.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.portal.how">Componentes Volto / Plone 6 no Design System do Gov.br, migração de código deprecado e CI/CD no GitLab.</dd></div>
+                <div><dt data-i18n="proj.dl.practice">na prática</dt><dd data-i18n="proj.portal.result">Atuei quase como mantenedor do portal.</dd></div>
+              </dl>
+              <div class="actions" data-portal-actions>
+                <a class="cta" data-project-link href="https://www.utfpr.edu.br/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.portal.site">Visitar o portal</span> <span aria-hidden="true">↗</span></a>
+                <a class="sub-link" data-project-secondary data-team-link href="https://www.utfpr.edu.br/comunicacao/asport" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.portal.team">Conheça a equipe</span> <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Volto</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Plone 6</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">React</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">GitLab</span>
+              </div>
+            </div>
+          </article>
 
-      <!-- VeriPkg -->
-      <article class="group reveal card-hover block bg-card border border-line rounded-xl p-6 md:col-span-2 md:p-8" data-project="veripkg">
-        <div class="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1 mb-4">
-          <svg class="line-icon line-icon--project shrink-0" data-icon="shield-check" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-shield-check"></use></svg>
-          <p class="min-w-0 flex-1 break-words font-mono text-[11px] text-fog">~/projects/<span class="text-terminal">veripkg</span></p>
-          <a data-project-link href="https://github.com/Taresu/veripkg" target="_blank" rel="noopener noreferrer" class="basis-full shrink-0 text-purple-light hover:text-purple font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple rounded-sm sm:ml-auto sm:basis-auto">github.com/Taresu/veripkg ↗</a>
-        </div>
-        <h3 class="font-display font-semibold text-xl text-paper mb-2" data-i18n="proj.veripkg.t">VeriPkg — verificação honesta de downloads</h3>
-        <p class="max-w-4xl text-fog font-light text-[15px] mb-5" data-i18n="proj.veripkg.d">
-          CLI em Go, sem dependências de runtime, que verifica arquivos baixados fora do gerenciador de pacotes contra fontes confiáveis. Cada resultado informa seu nível de confiança: assinatura OpenPGP, hash fixado ou não verificado.
-        </p>
-        <a data-veripkg-link href="https://veripkg.thales-salata.dev/" target="_blank" rel="noopener noreferrer" class="mb-5 inline-flex items-center gap-2 rounded-lg border border-terminal bg-terminal/10 px-4 py-2.5 font-semibold text-terminal hover:bg-terminal/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal transition-colors"><span data-i18n="proj.veripkg.site">Abrir página e simulador</span> <span aria-hidden="true">↗</span></a>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Go</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Supply Chain Security</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">OpenPGP</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">SHA-256</span>
-        </div>
-      </article>
+          <!-- Migração VoIP (interno) -->
+          <article id="project-voip" class="pv-proj" data-project="voip" data-group="orgs" tabindex="-1">
+            <div class="demo demo-voip" data-demo="voip"></div>
+            <div class="info">
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="phone-call" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-phone-call"></use></svg><span data-i18n="proj.badge.internal">Interno</span></p>
+              <h3 data-i18n="proj.voip.name">Migração VoIP</h3>
+              <p class="role" data-i18n="proj.voip.role">Estágio de DevOps · Câmara Municipal de Curitiba</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.voip.what">Automação da migração dos telefones VoIP da Câmara.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.voip.how">Bot de web scraping em Python, com Selenium e requests com cookies de sessão.</dd></div>
+                <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.voip.result">~370 telefones VoIP migrados de IP fixo para DHCP.</dd></div>
+              </dl>
+              <div class="actions">
+                <span class="cta cta-off" data-project-visibility data-i18n="proj.voip.visibility">projeto interno · CMC</span>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Python</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Selenium</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Web Scraping</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-chip-href="https://github.com/CMCuritiba">GitHub</span>
+              </div>
+            </div>
+          </article>
 
-      <!-- VoIP -->
-      <article id="project-voip" tabindex="-1" class="reveal card-hover bg-card border border-line rounded-xl p-6" data-project="voip">
-        <div class="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1 mb-4">
-          <svg class="line-icon line-icon--project shrink-0" data-icon="phone-call" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-phone-call"></use></svg>
-          <p class="min-w-0 flex-1 break-words font-mono text-[11px] text-fog">~/projects/<span class="text-terminal">voip-migration</span></p>
-          <span class="basis-full shrink-0 rounded-full border border-line bg-panel px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-fog sm:ml-auto sm:basis-auto" data-project-visibility data-i18n="proj.voip.visibility">projeto interno · CMC</span>
         </div>
-        <h3 class="font-display font-semibold text-lg text-paper mb-2" data-i18n="proj.voip.t">Migração VoIP em escala</h3>
-        <p class="text-fog font-light text-[15px] mb-5" data-i18n="proj.voip.d">
-          Bot de web scraping em Python que permitiu reconfigurar ~370 telefones VoIP da Câmara Municipal de Curitiba, migrando-os de IP estático para DHCP — Selenium para automação web e requests com cookies de sessão para os métodos POST.
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Python</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Selenium</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Web Scraping</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-chip-href="https://github.com/CMCuritiba">GitHub</span>
-        </div>
-      </article>
-
-      <!-- Portal UTFPR -->
-      <article id="project-portal" tabindex="-1" class="group reveal card-hover block bg-card border border-line rounded-xl p-6" data-project="portal">
-        <div class="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1 mb-4">
-          <svg class="line-icon line-icon--project shrink-0" data-icon="panels-top-left" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-panels-top-left"></use></svg>
-          <p class="min-w-0 flex-1 break-words font-mono text-[11px] text-fog">~/projects/<span class="text-terminal">portal-utfpr</span></p>
-        </div>
-        <h3 class="font-display font-semibold text-lg text-paper mb-2" data-i18n="proj.portal.t">Reestruturação do Portal UTFPR</h3>
-        <p class="text-fog font-light text-[15px] mb-4" data-i18n="proj.portal.d">
-          Novos componentes Volto / Plone 6 para o portal institucional da universidade, alinhados ao Design System 4.0 do Gov.br — migração de código deprecado, documentação contínua e CI/CD no GitLab.
-        </p>
-        <div class="mb-5 flex flex-wrap gap-x-4 gap-y-2" data-portal-actions>
-          <a data-project-link href="https://www.utfpr.edu.br/" target="_blank" rel="noopener noreferrer" class="shrink-0 text-terminal hover:text-terminal/75 font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple rounded-sm"><span data-i18n="proj.portal.site">Visitar o portal</span> ↗</a>
-          <a data-team-link href="https://www.utfpr.edu.br/comunicacao/asport" target="_blank" rel="noopener noreferrer" class="shrink-0 text-purple-light hover:text-purple font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple rounded-sm"><span data-i18n="proj.portal.team">Conheça a equipe</span> ↗</a>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Volto</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Plone 6</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">React</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">GitLab</span>
-        </div>
-      </article>
-
-      <!-- VESPAS -->
-      <article id="project-vespas" class="group reveal card-hover block bg-card border border-line rounded-xl p-6" data-project="vespas">
-        <div class="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1 mb-4">
-          <svg class="line-icon line-icon--project shrink-0" data-icon="flag" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-flag"></use></svg>
-          <p class="min-w-0 flex-1 break-words font-mono text-[11px] text-fog">~/projects/<span class="text-terminal">vespas-ctf</span></p>
-          <div class="flex w-full basis-full flex-wrap gap-x-4 gap-y-2 sm:ml-auto sm:w-auto sm:basis-auto sm:justify-end">
-            <a data-project-link href="https://github.com/vespas-utfpr" target="_blank" rel="noopener noreferrer" class="shrink-0 text-purple-light hover:text-purple font-mono text-[11px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-purple rounded-sm">VESPAS GitHub ↗</a>
-            <span data-challenge-badge class="shrink-0 text-terminal/80 font-mono text-[11px]" data-i18n="proj.vespas.challenge">AInjection 2026 · jogável online</span>
-          </div>
-        </div>
-        <h3 class="font-display font-semibold text-lg text-paper mb-2" data-i18n="proj.vespas.t">VESPAS — Labs de CTF &amp; Alertas</h3>
-        <p class="text-fog font-light text-[15px] mb-5" data-i18n="proj.vespas.d">
-          Colaborei nos labs e desafios do VESPAS e coordeno o Canal de Alertas. Para o CTF 2026, desenvolvi o AInjection, projeto-base sobre Prompt Injection, trust boundaries e OWASP GenAI Top 10 em aplicações com LLM.
-        </p>
-        <a data-ainjection-link href="/ainjection/" class="mb-5 inline-flex items-center gap-2 rounded-lg border border-terminal bg-terminal/10 px-4 py-2.5 font-semibold text-terminal hover:bg-terminal/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-terminal transition-colors"><span data-i18n="proj.vespas.play">Jogar o AInjection</span> <span aria-hidden="true">→</span></a>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">CTF</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Prompt Injection</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">OWASP Top 10</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">OWASP GenAI Top 10</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Trust Boundaries</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">MITRE ATT&amp;CK</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">TypeScript</span>
-          <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-chip-href="https://github.com/vespas-utfpr">GitHub</span>
-        </div>
-      </article>
-
+        <button type="button" class="pv-arrow pv-prev" data-prev aria-label="Projeto anterior" data-i18n-aria-label="proj.prev"><span aria-hidden="true">‹</span></button>
+        <button type="button" class="pv-arrow pv-next" data-next aria-label="Próximo projeto" data-i18n-aria-label="proj.next"><span aria-hidden="true">›</span></button>
+      </div>
     </div>
   </section>
 
@@ -2009,28 +2191,54 @@
         'exp.vwti1': 'Apoiei as operações de TI no FIS Competence Center, com rotinas operacionais e suporte técnico em ambiente corporativo — base que levou à migração para a área de Segurança da Informação.',
         'exp.vwtiTag1': 'Operações de TI', 'exp.vwtiTag2': 'Infraestrutura de TI', 'exp.vwtiTag3': 'Suporte técnico',
         'proj.title': 'Projetos',
-        'proj.tcc.kicker': 'pesquisa acadêmica · TCC · UTFPR · 2026',
-        'proj.tcc.cta': 'Ler pesquisa (PDF)',
-        'proj.tcc.course': 'Acessar minicurso', 'proj.tcc.login': 'login Sophia-CT', 'proj.tcc.post': 'Post no LinkedIn',
+        'proj.lede': 'Cada projeto tem uma amostra que dá para usar: escolha na lista ou deslize.',
+        'proj.spineLabel': 'Lista de projetos', 'proj.prev': 'Projeto anterior', 'proj.next': 'Próximo projeto',
+        'proj.group.academic': 'Acadêmico e extensão', 'proj.group.personal': 'Pessoais', 'proj.group.orgs': 'Para organizações',
+        'proj.badge.rea': 'REA · CC BY 4.0', 'proj.badge.mit': 'Open source · MIT', 'proj.badge.playable': 'Jogável online', 'proj.badge.public': 'Site público', 'proj.badge.internal': 'Interno',
+        'proj.dl.what': 'o que é', 'proj.dl.how': 'como', 'proj.dl.result': 'resultado', 'proj.dl.practice': 'na prática', 'proj.dl.where': 'onde roda',
+        'proj.tcc.name': 'Phishing ao longo do tempo', 'proj.tcc.sub': 'TCC · UTFPR', 'proj.tcc.role': 'TCC de Sistemas de Informação · UTFPR · 2026',
         'proj.tcc.t': 'Educação em Cibersegurança: uma abordagem holística para a compreensão do phishing multifacetado e seus desdobramentos no ecossistema digital',
-        'proj.tcc.d': 'No meu TCC, desenvolvi e avaliei uma intervenção educativa em cibersegurança no Portal Sophia-CT. Combinei um MOOC com narrativa histórica, atividades práticas e simulações de phishing mapeadas ao MITRE ATT&CK. O pôster da pesquisa foi aceito para a VESPAS\' Con 26.',
+        'proj.tcc.what': 'Intervenção educativa em cibersegurança no Portal Sophia-CT.',
+        'proj.tcc.how': 'Minicurso com narrativa histórica, atividades práticas e simulações de phishing mapeadas ao MITRE ATT&CK.',
+        'proj.tcc.result': 'Nota 9,5 da banca e pôster aceito na VESPAS\' Con 26.',
+        'proj.tcc.cta': 'Ler pesquisa (PDF)', 'proj.tcc.course': 'Acessar minicurso', 'proj.tcc.login': 'login Sophia-CT', 'proj.tcc.post': 'Post no LinkedIn',
         'proj.tcc.tagAi': 'IA Generativa', 'proj.tcc.tagMethods': 'Métodos mistos', 'proj.tcc.poster': 'pôster aceito · 10 nov 2026',
-        'proj.tcc.grade': '9,5', 'proj.tcc.gradeLabel': 'nota final da banca', 'proj.tcc.journey': 'Viajar no tempo do phishing', 'proj.tcc.challenge': 'Jogar o desafio do tubarão', 'proj.tcc.date': '14 jul 2026', 'proj.tcc.approved': 'data de aprovação', 'proj.tcc.metaLabel': 'Resultados e metadados da pesquisa',
-        'proj.preco.t': 'Preço Afiado — guias e comparador de suplementos',
-        'proj.preco.d': 'Site no ar que analisa whey protein e creatina vendidos no Brasil a partir do rótulo oficial de cada sabor e embalagem, de certificações e de laudos publicados: 239 produtos analisados, comparação lado a lado por critérios objetivos, guias embasados em estudos e normas da Anvisa e calculadoras de custo real por 25 g de proteína ou dose de 3 g. Nenhuma marca paga para aparecer.',
-        'proj.preco.role': 'Meu papel: concepção, curadoria de dados, backend, frontend e deploy · Possamai Software Studio',
-        'proj.veripkg.t': 'VeriPkg — verificação honesta de downloads',
-        'proj.veripkg.d': 'CLI em Go, sem dependências de runtime, que verifica arquivos baixados fora do gerenciador de pacotes contra fontes confiáveis. Cada resultado informa seu nível de confiança: assinatura OpenPGP, hash fixado ou não verificado.',
-        'proj.veripkg.site': 'Abrir página e simulador',
-        'proj.voip.t': 'Migração VoIP em escala',
-        'proj.voip.d': 'Bot de web scraping em Python que permitiu reconfigurar ~370 telefones VoIP da Câmara Municipal de Curitiba, migrando-os de IP estático para DHCP — Selenium para automação web e requests com cookies de sessão para os métodos POST.',
-        'proj.voip.visibility': 'projeto interno · CMC',
-        'proj.portal.t': 'Reestruturação do Portal UTFPR',
-        'proj.portal.d': 'Novos componentes Volto / Plone 6 para o portal institucional da universidade, alinhados ao Design System 4.0 do Gov.br — migração de código deprecado, documentação contínua e CI/CD no GitLab.',
+        'proj.tcc.grade': '9,5', 'proj.tcc.gradeLabel': 'nota final da banca', 'proj.tcc.journey': 'Viajar no tempo do phishing', 'proj.tcc.date': '14 jul 2026', 'proj.tcc.approved': 'data de aprovação', 'proj.tcc.metaLabel': 'Resultados e metadados da pesquisa',
+        'proj.tubarao.name': 'Desafio do tubarão', 'proj.tubarao.sub': 'Jogo · VESPAS', 'proj.tubarao.role': 'Criei para o estande do VESPAS na Tecnológica 2026',
+        'proj.tubarao.what': 'Jogo com cinco pares de links para reconhecer a imitação.',
+        'proj.tubarao.how': 'Do typosquatting ao link mascarado, cada rodada explica a técnica usada.',
+        'proj.tubarao.result': 'Usado no estande do VESPAS na Tecnológica 2026 – Feira de Cursos.',
+        'proj.tubarao.cta': 'Jogar o desafio do tubarão',
+        'proj.ainjection.name': 'AInjection', 'proj.ainjection.sub': 'CTF · VESPAS', 'proj.ainjection.role': 'Desenvolvi para o CTF 2026 do VESPAS (UTFPR)',
+        'proj.ainjection.what': 'Desafio de CTF sobre prompt injection em aplicações com LLM.',
+        'proj.ainjection.how': 'Níveis com um assistente de IA, explorando trust boundaries e o OWASP GenAI Top 10.',
+        'proj.ainjection.result': 'Versão de prática jogável online.',
+        'proj.ainjection.play': 'Jogar o AInjection',
+        'proj.guide2achieve.name': 'Guide2Achieve', 'proj.guide2achieve.sub': 'Python · Linux', 'proj.guide2achieve.role': 'Projeto pessoal · v0.2.0 pré-release',
+        'proj.guide2achieve.what': 'Cada conquista da Steam vira um troféu, por cima do jogo.',
+        'proj.guide2achieve.how': 'Lê os arquivos que a Steam grava, sem injetar código nos jogos. A raridade global define bronze, prata ou ouro.',
+        'proj.guide2achieve.result': 'Linux com X11. Ainda não no Wayland nem no Windows.',
+        'proj.guide2achieve.cta': 'Conhecer no GitHub',
+        'proj.veripkg.name': 'VeriPkg', 'proj.veripkg.sub': 'Go · CLI', 'proj.veripkg.role': 'Projeto pessoal · CLI em Go',
+        'proj.veripkg.what': 'Verifica arquivos baixados fora do gerenciador de pacotes.',
+        'proj.veripkg.how': 'Confere contra fontes confiáveis: assinatura OpenPGP ou hash fixado. Sem dependências de runtime.',
+        'proj.veripkg.result': 'Cada verificação informa o nível de confiança que realmente provou.',
+        'proj.veripkg.site': 'Abrir página e simulador', 'proj.veripkg.github': 'Código no GitHub',
+        'proj.precoafiado.name': 'Preço Afiado', 'proj.precoafiado.sub': 'Possamai Software Studio', 'proj.precoafiado.role': 'Concepção, curadoria de dados, backend, frontend e deploy · Possamai Software Studio',
+        'proj.precoafiado.what': 'Guias e análises independentes, com fontes, sobre whey protein e creatina.',
+        'proj.precoafiado.how': 'Dados só do rótulo ou de fonte oficial, status de laudos, comparação lado a lado e calculadora de custo real.',
+        'proj.precoafiado.result': 'No ar, com 239 produtos analisados.',
+        'proj.precoafiado.cta': 'Visitar o Preço Afiado',
+        'proj.portal.name': 'Portal UTFPR', 'proj.portal.sub': 'Volto · Plone 6', 'proj.portal.role': 'Bolsa de desenvolvimento · UTFPR',
+        'proj.portal.what': 'Reestruturação do portal institucional da universidade.',
+        'proj.portal.how': 'Componentes Volto / Plone 6 no Design System do Gov.br, migração de código deprecado e CI/CD no GitLab.',
+        'proj.portal.result': 'Atuei quase como mantenedor do portal.',
         'proj.portal.site': 'Visitar o portal', 'proj.portal.team': 'Conheça a equipe',
-        'proj.vespas.t': 'VESPAS — Labs de CTF & Alertas',
-        'proj.vespas.d': 'Colaborei nos labs e desafios do VESPAS e coordeno o Canal de Alertas. Para o CTF 2026, desenvolvi o AInjection, projeto-base sobre Prompt Injection, trust boundaries e OWASP GenAI Top 10 em aplicações com LLM.',
-        'proj.vespas.challenge': 'AInjection 2026 · jogável online', 'proj.vespas.play': 'Jogar o AInjection',
+        'proj.voip.name': 'Migração VoIP', 'proj.voip.sub': 'Câmara Municipal de Curitiba', 'proj.voip.role': 'Estágio de DevOps · Câmara Municipal de Curitiba',
+        'proj.voip.what': 'Automação da migração dos telefones VoIP da Câmara.',
+        'proj.voip.how': 'Bot de web scraping em Python, com Selenium e requests com cookies de sessão.',
+        'proj.voip.result': '~370 telefones VoIP migrados de IP fixo para DHCP.',
+        'proj.voip.visibility': 'projeto interno · CMC',
         'skills.title': 'Formação', 'skills.g1': 'segurança ofensiva', 'skills.g2': 'defesa & detecção', 'skills.g4': 'desenvolvimento', 'skills.g5': 'IA aplicada', 'skills.multiagent': 'Orquestração Multiagente',
         'skills.relation.title': 'correlação', 'skills.relation.direct': 'direta', 'skills.relation.workflow': 'fluxo', 'skills.relation.context': 'contexto', 'skills.relation.ariaLabel': 'Força das relações entre habilidades',
         'credentials.technical': 'credenciais técnicas', 'credentials.cisco': 'Cisco Networking Academy', 'credentials.devSecurity': 'Desenvolvimento e segurança', 'credentials.professional': 'desenvolvimento profissional & pessoal',
@@ -2096,28 +2304,54 @@
         'exp.vwti1': 'Supported IT operations at the FIS Competence Center, handling operational routines and technical support in a corporate environment — the foundation that led to the move into Information Security.',
         'exp.vwtiTag1': 'IT Operations', 'exp.vwtiTag2': 'IT Infrastructure', 'exp.vwtiTag3': 'Technical Support',
         'proj.title': 'Projects',
-        'proj.tcc.kicker': 'academic research · final paper · UTFPR · 2026',
-        'proj.tcc.cta': 'Read research (PDF)',
-        'proj.tcc.course': 'Access short course', 'proj.tcc.login': 'Sophia-CT login', 'proj.tcc.post': 'LinkedIn post',
+        'proj.lede': 'Every project has a sample you can try: pick one from the list or swipe.',
+        'proj.spineLabel': 'Project list', 'proj.prev': 'Previous project', 'proj.next': 'Next project',
+        'proj.group.academic': 'Academic & outreach', 'proj.group.personal': 'Personal', 'proj.group.orgs': 'For organizations',
+        'proj.badge.rea': 'OER · CC BY 4.0', 'proj.badge.mit': 'Open source · MIT', 'proj.badge.playable': 'Playable online', 'proj.badge.public': 'Public site', 'proj.badge.internal': 'Internal',
+        'proj.dl.what': 'what it is', 'proj.dl.how': 'how', 'proj.dl.result': 'result', 'proj.dl.practice': 'in practice', 'proj.dl.where': 'where it runs',
+        'proj.tcc.name': 'Phishing through time', 'proj.tcc.sub': 'Final paper · UTFPR', 'proj.tcc.role': 'Information Systems final paper · UTFPR · 2026',
         'proj.tcc.t': 'Education in Cybersecurity: a holistic approach to understanding multifaceted phishing and its implications in the digital ecosystem',
-        'proj.tcc.d': 'For my final paper, I developed and evaluated a cybersecurity education intervention on Portal Sophia-CT. I combined a MOOC with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted for VESPAS\' Con 26.',
+        'proj.tcc.what': 'A cybersecurity education intervention on Portal Sophia-CT.',
+        'proj.tcc.how': 'A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK.',
+        'proj.tcc.result': '9.5 committee grade and a poster accepted at VESPAS\' Con 26.',
+        'proj.tcc.cta': 'Read research (PDF)', 'proj.tcc.course': 'Access short course', 'proj.tcc.login': 'Sophia-CT login', 'proj.tcc.post': 'LinkedIn post',
         'proj.tcc.tagAi': 'Generative AI', 'proj.tcc.tagMethods': 'Mixed methods', 'proj.tcc.poster': 'poster accepted · 10 Nov 2026',
-        'proj.tcc.grade': '9.5', 'proj.tcc.gradeLabel': 'final committee grade', 'proj.tcc.journey': 'Travel through phishing time', 'proj.tcc.challenge': 'Play the shark challenge (in Portuguese)', 'proj.tcc.date': '14 Jul 2026', 'proj.tcc.approved': 'approval date', 'proj.tcc.metaLabel': 'Research results and metadata',
-        'proj.preco.t': 'Preço Afiado — supplement guides and comparison',
-        'proj.preco.d': 'A live site that analyzes whey protein and creatine sold in Brazil from the official label of each flavor and package, certifications and published lab reports: 239 analyzed products, side-by-side comparison on objective criteria, guides grounded in studies and Anvisa rules, and real-cost calculators per 25 g of protein or 3 g dose. No brand pays to appear.',
-        'proj.preco.role': 'My role: concept, data curation, backend, frontend and deploy · Possamai Software Studio',
-        'proj.veripkg.t': 'VeriPkg — honest download verification',
-        'proj.veripkg.d': 'Dependency-free Go CLI that verifies files downloaded outside the package manager against trusted sources. Every result reports its trust tier: OpenPGP signature, pinned hash, or unverified.',
-        'proj.veripkg.site': 'Open page & simulator',
-        'proj.voip.t': 'VoIP migration at scale',
-        'proj.voip.d': 'Python web-scraping bot that enabled the reconfiguration of ~370 VoIP phones at the Curitiba City Council, migrating them from static IP to DHCP — Selenium for web automation and requests with session cookies for POST methods.',
-        'proj.voip.visibility': 'internal project · CMC',
-        'proj.portal.t': 'UTFPR Portal restructuring',
-        'proj.portal.d': "New Volto / Plone 6 components for the university's institutional portal, aligned with the Gov.br Design System 4.0 — deprecated-code migration, continuous documentation and GitLab CI/CD.",
+        'proj.tcc.grade': '9.5', 'proj.tcc.gradeLabel': 'final committee grade', 'proj.tcc.journey': 'Travel through phishing time', 'proj.tcc.date': '14 Jul 2026', 'proj.tcc.approved': 'approval date', 'proj.tcc.metaLabel': 'Research results and metadata',
+        'proj.tubarao.name': 'Shark challenge', 'proj.tubarao.sub': 'Game · VESPAS', 'proj.tubarao.role': 'I built it for the VESPAS booth at Tecnológica 2026',
+        'proj.tubarao.what': 'A game with five pairs of links where you spot the fake one.',
+        'proj.tubarao.how': 'From typosquatting to masked links, every round explains the technique behind it.',
+        'proj.tubarao.result': 'Used at the VESPAS booth at Tecnológica 2026, the UTFPR course fair.',
+        'proj.tubarao.cta': 'Play the shark challenge (in Portuguese)',
+        'proj.ainjection.name': 'AInjection', 'proj.ainjection.sub': 'CTF · VESPAS', 'proj.ainjection.role': 'I developed it for the VESPAS 2026 CTF (UTFPR)',
+        'proj.ainjection.what': 'A CTF challenge on prompt injection in LLM applications.',
+        'proj.ainjection.how': 'Levels with an AI assistant, exploring trust boundaries and the OWASP GenAI Top 10.',
+        'proj.ainjection.result': 'A practice version you can play online.',
+        'proj.ainjection.play': 'Play AInjection (in Portuguese)',
+        'proj.guide2achieve.name': 'Guide2Achieve', 'proj.guide2achieve.sub': 'Python · Linux', 'proj.guide2achieve.role': 'Personal project · v0.2.0 pre-release',
+        'proj.guide2achieve.what': 'Every Steam achievement becomes a trophy, on top of the game.',
+        'proj.guide2achieve.how': 'Reads the files Steam writes, without injecting code into games. Global rarity decides bronze, silver or gold.',
+        'proj.guide2achieve.result': 'Linux with X11. Not yet on Wayland or Windows.',
+        'proj.guide2achieve.cta': 'See it on GitHub',
+        'proj.veripkg.name': 'VeriPkg', 'proj.veripkg.sub': 'Go · CLI', 'proj.veripkg.role': 'Personal project · Go CLI',
+        'proj.veripkg.what': 'Verifies files downloaded outside the package manager.',
+        'proj.veripkg.how': 'Checks them against trusted sources: an OpenPGP signature or a pinned hash. No runtime dependencies.',
+        'proj.veripkg.result': 'Every check reports the trust tier it actually proved.',
+        'proj.veripkg.site': 'Open page & simulator', 'proj.veripkg.github': 'Code on GitHub',
+        'proj.precoafiado.name': 'Preço Afiado', 'proj.precoafiado.sub': 'Possamai Software Studio', 'proj.precoafiado.role': 'Concept, data curation, backend, frontend and deploy · Possamai Software Studio',
+        'proj.precoafiado.what': 'Independent, sourced guides and analyses of whey protein and creatine.',
+        'proj.precoafiado.how': 'Data only from the label or official sources, lab-report status, side-by-side comparison and a real-cost calculator.',
+        'proj.precoafiado.result': 'Live, with 239 products analyzed.',
+        'proj.precoafiado.cta': 'Visit Preço Afiado',
+        'proj.portal.name': 'UTFPR Portal', 'proj.portal.sub': 'Volto · Plone 6', 'proj.portal.role': 'Development scholarship · UTFPR',
+        'proj.portal.what': "Restructuring of the university's institutional portal.",
+        'proj.portal.how': 'Volto / Plone 6 components on the Gov.br Design System, deprecated-code migration and GitLab CI/CD.',
+        'proj.portal.result': "I acted almost as the portal's maintainer.",
         'proj.portal.site': 'Visit the portal', 'proj.portal.team': 'Meet the team',
-        'proj.vespas.t': 'VESPAS — CTF Labs & Alerts',
-        'proj.vespas.d': 'I contributed to VESPAS labs and challenges and coordinate the Alerts Channel. For the 2026 CTF, I developed AInjection, a base project covering Prompt Injection, trust boundaries and the OWASP GenAI Top 10 in LLM applications.',
-        'proj.vespas.challenge': 'AInjection 2026 · playable online', 'proj.vespas.play': 'Play AInjection (in Portuguese)',
+        'proj.voip.name': 'VoIP migration', 'proj.voip.sub': 'Curitiba City Council', 'proj.voip.role': 'DevOps internship · Curitiba City Council',
+        'proj.voip.what': "Automating the migration of the Council's VoIP phones.",
+        'proj.voip.how': 'A Python web-scraping bot using Selenium, and requests with session cookies.',
+        'proj.voip.result': '~370 VoIP phones migrated from static IP to DHCP.',
+        'proj.voip.visibility': 'internal project · CMC',
         'skills.title': 'Credentials', 'skills.g1': 'offensive security', 'skills.g2': 'defense & detection', 'skills.g4': 'development', 'skills.g5': 'Applied AI', 'skills.multiagent': 'Multi-agent Orchestration',
         'skills.relation.title': 'correlation', 'skills.relation.direct': 'direct', 'skills.relation.workflow': 'workflow', 'skills.relation.context': 'context', 'skills.relation.ariaLabel': 'Strength of skill relationships',
         'credentials.technical': 'Technical credentials', 'credentials.cisco': 'Cisco Networking Academy', 'credentials.devSecurity': 'Development and security', 'credentials.professional': 'Professional & personal development',
@@ -2690,10 +2924,10 @@
       });
 
       // ── Interaction listeners ──
-      document.querySelectorAll('[data-project]').forEach(card => {
+      document.querySelectorAll('[data-project], [data-project-target]').forEach(card => {
         let cardCued = false;
         const triggerProjectCue = () => {
-          if (scheduleAmbientCue('project', card.dataset.project)) cardCued = true;
+          if (scheduleAmbientCue('project', card.dataset.project || card.dataset.projectTarget)) cardCued = true;
         };
         card.addEventListener('pointerenter', () => { cardCued = false; triggerProjectCue(); });
         card.addEventListener('focusin', () => { if (!cardCued) triggerProjectCue(); });
@@ -2934,6 +3168,8 @@
       'Cloudflare Workers': 'https://developers.cloudflare.com/workers/',
       'SQLite': 'https://www.sqlite.org/docs.html',
       'Pagefind': 'https://pagefind.app/',
+      'Typosquatting': 'https://en.wikipedia.org/wiki/Typosquatting',
+      'X11': 'https://www.x.org/wiki/',
     };
 
     document.querySelectorAll('.chip').forEach(chip => {
@@ -3580,12 +3816,14 @@
             inputSchema: { type: 'object', properties: {} },
             execute: async () => ({
               projects: [
-                { name: 'Education in Cybersecurity (final paper)', type: 'Academic research', year: 2026, url: 'https://thales-salata.dev/phishing/', grade: 9.5, description: 'For my final paper, I developed and evaluated a cybersecurity education intervention combining a MOOC, hands-on activities and MITRE ATT&CK-mapped phishing simulations. The research poster was accepted for VESPAS Con 26 (10 Nov 2026).' },
-                { name: 'Preço Afiado', type: 'Live product (Possamai Software Studio)', url: 'https://precoafiado.com.br/', stack: ['Python', 'SQLite', 'Astro', 'Cloudflare Workers', 'Pagefind'], description: 'Whey protein and creatine guides and comparison built from official labels, certifications and published lab reports, with real-cost calculators per 25 g of protein or 3 g dose. Role: concept, data curation, backend, frontend and deploy.' },
-                { name: 'VeriPkg', type: 'Open-source CLI', url: 'https://github.com/Taresu/veripkg', stack: ['Go', 'OpenPGP', 'SHA-256'], description: 'Dependency-free Go CLI that verifies files downloaded outside the package manager and reports the trust tier of every result.' },
-                { name: 'VoIP migration at scale', type: 'Automation', stack: ['Python', 'Selenium', 'requests'], description: 'Python web-scraping bot that enabled ~370 VoIP phones to be migrated from static IP to DHCP at Curitiba City Council.' },
-                { name: 'UTFPR Portal restructuring', type: 'Web development', stack: ['Volto', 'Plone 6', 'GitLab CI/CD'], description: "New components for UTFPR's institutional portal aligned with Gov.br Design System 4.0." },
-                { name: 'VESPAS — CTF Labs & Alerts', type: 'Security', description: 'Contributed to CTF labs and challenges, co-coordinates the public cybersecurity Alerts Channel, and co-maintains the VESPAS website.' },
+                { name: 'Phishing through time — Education in Cybersecurity (final paper)', group: 'Academic & outreach', license: 'CC BY 4.0', year: 2026, url: 'https://thales-salata.dev/phishing/', grade: 9.5, description: 'A cybersecurity education intervention on Portal Sophia-CT: a short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted for VESPAS\' Con 26.' },
+                { name: 'Shark challenge', group: 'Academic & outreach', license: 'MIT', url: 'https://thales-salata.dev/phishing/desafio/', stack: ['JavaScript'], description: 'A game with five pairs of links where you spot the fake one, built for the VESPAS booth at Tecnológica 2026.' },
+                { name: 'AInjection', group: 'Academic & outreach', url: 'https://thales-salata.dev/ainjection/', description: 'A CTF challenge on prompt injection in LLM applications, developed for the VESPAS 2026 CTF; a practice version is playable online.' },
+                { name: 'Guide2Achieve', group: 'Personal', license: 'MIT', url: 'https://github.com/Taresu/Guide2Achieve', stack: ['Python', 'Linux', 'X11'], description: 'Every Steam achievement becomes a trophy, on top of the game. Linux with X11; v0.2.0 pre-release.' },
+                { name: 'VeriPkg', group: 'Personal', license: 'MIT', url: 'https://veripkg.thales-salata.dev/', stack: ['Go', 'OpenPGP', 'SHA-256'], description: 'Dependency-free Go CLI that verifies files downloaded outside the package manager and reports the trust tier of every result.' },
+                { name: 'Preço Afiado', group: 'For organizations', url: 'https://precoafiado.com.br/', stack: ['Python', 'SQLite', 'Astro', 'Cloudflare Workers', 'Pagefind'], description: 'Independent, sourced guides and analyses of whey protein and creatine, with 239 products analyzed. Role: concept, data curation, backend, frontend and deploy (Possamai Software Studio).' },
+                { name: 'UTFPR Portal', group: 'For organizations', url: 'https://www.utfpr.edu.br/', stack: ['Volto', 'Plone 6', 'GitLab CI/CD'], description: "Restructuring of the university's institutional portal with Volto / Plone 6 components on the Gov.br Design System." },
+                { name: 'VoIP migration', group: 'For organizations', visibility: 'internal', stack: ['Python', 'Selenium', 'requests'], description: 'Python web-scraping bot that migrated ~370 VoIP phones from static IP to DHCP at Curitiba City Council.' },
               ],
             }),
           },

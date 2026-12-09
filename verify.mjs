@@ -94,7 +94,22 @@ results.profile = await page.evaluate(() => ({
     .map(line => line.textContent.trim())
     .filter(Boolean),
   nerdzAbsent: !document.querySelector('[data-project="nerdz"]') && !/Nerdz/.test(document.body.textContent),
-  linkedProjects: ['veripkg', 'portal', 'vespas'].map(name => {
+  projectOrder: [...document.querySelectorAll('#projetos article[data-project]')].map(card => card.dataset.project),
+  projectGroups: [...document.querySelectorAll('#projetos article[data-project]')].map(card => card.dataset.group),
+  projectBadges: Object.fromEntries([...document.querySelectorAll('#projetos article[data-project]')]
+    .map(card => [card.dataset.project, card.querySelector('.kind [data-i18n^="proj.badge."]')?.textContent.trim()])),
+  projectPrimaryLinks: [...document.querySelectorAll('#projetos article[data-project]')].map(card => {
+    const links = [...card.querySelectorAll('[data-project-link]')];
+    return {
+      name: card.dataset.project,
+      count: links.length,
+      href: links[0]?.href,
+      external: links[0] ? !links[0].href.startsWith(location.origin) : null,
+      target: links[0]?.target,
+      rel: links[0]?.rel || '',
+    };
+  }),
+  linkedProjects: ['veripkg', 'portal', 'ainjection'].map(name => {
     const card = document.querySelector(`[data-project="${name}"]`);
     const primaryLink = card?.querySelector('[data-project-link]');
     return {
@@ -110,7 +125,7 @@ results.profile = await page.evaluate(() => ({
   }),
   veripkg: {
     title: document.querySelector('[data-project="veripkg"] h3')?.textContent.trim(),
-    summary: document.querySelector('[data-project="veripkg"] [data-i18n="proj.veripkg.d"]')?.textContent.trim(),
+    summary: document.querySelector('[data-project="veripkg"] dl')?.textContent.replace(/\s+/g, ' ').trim(),
     siteLink: document.querySelector('[data-project="veripkg"] [data-veripkg-link]')?.href,
     siteLabel: document.querySelector('[data-project="veripkg"] [data-veripkg-link]')?.textContent.trim(),
     tags: [...document.querySelectorAll('[data-project="veripkg"] .chip')].map(tag => tag.textContent.trim()),
@@ -118,28 +133,35 @@ results.profile = await page.evaluate(() => ({
   voip: {
     isLink: document.querySelector('[data-project="voip"]')?.matches('a'),
     visibility: document.querySelector('[data-project="voip"] [data-project-visibility]')?.textContent.trim(),
-    summary: document.querySelector('[data-project="voip"] [data-i18n="proj.voip.d"]')?.textContent.trim(),
+    summary: document.querySelector('[data-project="voip"] dl')?.textContent.replace(/\s+/g, ' ').trim(),
     tags: [...document.querySelectorAll('[data-project="voip"] .chip')].map(tag => ({
       label: tag.textContent.trim(),
       href: tag.href,
     })),
   },
-  projectTags: Object.fromEntries(['portal', 'vespas'].map(name => [name,
+  projectTags: Object.fromEntries(['portal', 'ainjection', 'tubarao', 'guide2achieve'].map(name => [name,
     [...document.querySelectorAll(`[data-project="${name}"] .chip`)].map(tag => ({
       label: tag.textContent.trim(),
       href: tag.href,
     })),
   ])),
-  projectDescriptionWords: Object.fromEntries(['portal', 'vespas'].map(name => [name,
-    document.querySelector(`[data-project="${name}"] [data-i18n="proj.${name}.d"]`)
-      ?.textContent.trim().split(/\s+/).length,
+  projectDescriptionWords: Object.fromEntries(['portal', 'ainjection'].map(name => [name,
+    document.querySelector(`[data-project="${name}"] dl`)?.textContent.trim().split(/\s+/).length,
   ])),
   vespasChallenge: {
-    isLink: Boolean(document.querySelector('[data-project="vespas"] [data-challenge-link]')),
-    label: document.querySelector('[data-project="vespas"] [data-challenge-badge]')?.textContent.trim(),
-    playLink: document.querySelector('[data-project="vespas"] [data-ainjection-link]')?.href,
-    playLabel: document.querySelector('[data-project="vespas"] [data-ainjection-link]')?.textContent.trim(),
-    summary: document.querySelector('[data-project="vespas"] [data-i18n="proj.vespas.d"]')?.textContent.trim(),
+    playLink: document.querySelector('[data-project="ainjection"] [data-ainjection-link]')?.href,
+    playLabel: document.querySelector('[data-project="ainjection"] [data-ainjection-link]')?.textContent.trim(),
+    summary: document.querySelector('[data-project="ainjection"] dl')?.textContent.replace(/\s+/g, ' ').trim(),
+    role: document.querySelector('[data-project="ainjection"] [data-i18n="proj.ainjection.role"]')?.textContent.trim(),
+  },
+  shark: {
+    link: document.querySelector('[data-project="tubarao"] [data-shark-challenge-link]')?.href,
+    label: document.querySelector('[data-project="tubarao"] [data-shark-challenge-link]')?.textContent.trim(),
+    role: document.querySelector('[data-project="tubarao"] [data-i18n="proj.tubarao.role"]')?.textContent.trim(),
+  },
+  guide2achieve: {
+    link: document.querySelector('[data-project="guide2achieve"] [data-project-link]')?.href,
+    text: document.querySelector('[data-project="guide2achieve"]')?.textContent.replace(/\s+/g, ' '),
   },
   vespasResponsibility: {
     about: document.querySelector('[data-i18n-rich="about.p3"]')?.textContent.trim(),
@@ -156,7 +178,7 @@ results.profile = await page.evaluate(() => ({
   },
   portalActionFlow: (() => {
     const card = document.querySelector('[data-project="portal"]');
-    const summary = card?.querySelector('[data-i18n="proj.portal.d"]');
+    const summary = card?.querySelector('dl');
     const actions = card?.querySelector('[data-portal-actions]');
     const firstTag = card?.querySelector('.chip');
     const summaryRect = summary?.getBoundingClientRect();
@@ -180,15 +202,15 @@ results.profile = await page.evaluate(() => ({
   })(),
   tcc: {
     card: Boolean(document.querySelector('[data-project="tcc"]')),
-    firstProject: document.querySelector('#projetos article')?.dataset.project,
+    firstProject: document.querySelector('#projetos article[data-project]')?.dataset.project,
     title: document.querySelector('[data-project="tcc"] h3')?.textContent.trim(),
     text: document.querySelector('[data-project="tcc"]')?.textContent,
     journeyLink: document.querySelector('[data-project="tcc"] [data-journey-link]')?.href,
     journeyLabel: document.querySelector('[data-project="tcc"] [data-journey-link]')?.textContent.trim(),
-    sharkLink: document.querySelector('[data-project="tcc"] [data-shark-challenge-link]')?.href,
-    sharkLabel: document.querySelector('[data-project="tcc"] [data-shark-challenge-link]')?.textContent.trim(),
+    fullTitle: document.querySelector('[data-project="tcc"] [data-i18n="proj.tcc.t"]')?.textContent.trim(),
+    sharkInCard: Boolean(document.querySelector('[data-project="tcc"] [data-shark-challenge-link]')),
     aside: document.querySelector('[data-project="tcc"] aside')?.textContent,
-    summary: document.querySelector('[data-project="tcc"] [data-i18n="proj.tcc.d"]')?.textContent.trim(),
+    summary: document.querySelector('[data-project="tcc"] dl')?.textContent.replace(/\s+/g, ' ').trim(),
     link: document.querySelector('[data-project="tcc"] [data-tcc-link]')?.href,
     course: {
       href: document.querySelector('[data-project="tcc"] [data-course-link]')?.href,
@@ -229,11 +251,11 @@ results.profile = await page.evaluate(() => ({
   },
   firstExperience: document.querySelector('#experiencia article')?.dataset.employerGroup,
   precoAfiado: {
-    secondProject: document.querySelectorAll('#projetos article')[1]?.dataset.project,
+    secondProject: document.querySelectorAll('#projetos article[data-project]')[1]?.dataset.project,
     link: document.querySelector('[data-project="precoafiado"] [data-project-link]')?.href,
     target: document.querySelector('[data-project="precoafiado"] [data-project-link]')?.target,
     rel: document.querySelector('[data-project="precoafiado"] [data-project-link]')?.rel,
-    role: document.querySelector('[data-project="precoafiado"] [data-i18n="proj.preco.role"]')?.textContent.trim(),
+    role: document.querySelector('[data-project="precoafiado"] [data-i18n="proj.precoafiado.role"]')?.textContent.trim(),
   },
   organizationsStat: {
     groups: document.querySelectorAll('#experiencia [data-employer-group]').length,
@@ -360,7 +382,7 @@ results.profile = await page.evaluate(() => ({
       kind: link.dataset.orgLink,
     })),
   })),
-  projectAnchorIds: ['portal', 'vespas', 'voip'].map(project =>
+  projectAnchorIds: ['portal', 'ainjection', 'voip'].map(project =>
     document.querySelector(`[data-project="${project}"]`)?.id,
   ),
   contactIcons: [...document.querySelectorAll('[data-contact]')].map(control => ({
@@ -666,7 +688,10 @@ results.en = await page.evaluate(() => ({
   credentials: document.querySelector('[data-credentials]')?.textContent,
   veripkg: document.querySelector('[data-project="veripkg"]')?.textContent,
   voip: document.querySelector('[data-project="voip"]')?.textContent,
-  vespas: document.querySelector('[data-project="vespas"]')?.textContent,
+  ainjection: document.querySelector('[data-project="ainjection"]')?.textContent,
+  tubarao: document.querySelector('[data-project="tubarao"]')?.textContent,
+  guide2achieve: document.querySelector('[data-project="guide2achieve"]')?.textContent,
+  badges: [...document.querySelectorAll('#projetos [data-i18n^="proj.badge."]')].map(badge => badge.textContent.trim()),
   vespasResponsibility: {
     about: document.querySelector('[data-i18n-rich="about.p3"]')?.textContent.trim(),
     role: document.querySelector('[data-i18n="exp.vespasRole"]')?.textContent.trim(),
@@ -674,7 +699,6 @@ results.en = await page.evaluate(() => ({
     labs: document.querySelector('[data-i18n="exp.ves2"]')?.textContent.trim(),
     site: document.querySelector('[data-i18n="exp.ves3"]')?.textContent.trim(),
     siteHref: document.querySelector('[data-vespas-site]')?.href,
-    project: document.querySelector('[data-i18n="proj.vespas.d"]')?.textContent.trim(),
   },
   organizationNetworkLabels: Object.fromEntries(
     [...document.querySelectorAll('[data-org-network]')].map(network => [
@@ -995,7 +1019,7 @@ results.mobileExperienceLogoOverlaps = await mob.evaluate(() =>
   }),
 );
 results.mobilePortalHeader = await mob.evaluate(() => {
-  const pathLabel = document.querySelector('[data-project="portal"] > div:first-child > p');
+  const pathLabel = document.querySelector('[data-project="portal"] .kind');
   const actions = document.querySelector('[data-project="portal"] [data-portal-actions]');
   if (!pathLabel || !actions) return { present: false };
   const pathRect = pathLabel.getBoundingClientRect();
@@ -1008,7 +1032,7 @@ results.mobilePortalHeader = await mob.evaluate(() => {
   };
 });
 results.mobileProjectPathWraps = await mob.evaluate(() =>
-  [...document.querySelectorAll('#projetos [data-project] > div:first-child > p')].flatMap(label => {
+  [...document.querySelectorAll('#projetos article[data-project] .kind')].flatMap(label => {
     const rect = label.getBoundingClientRect();
     const lineHeight = Number.parseFloat(getComputedStyle(label).lineHeight);
     return rect.height > lineHeight * 1.5 ? [label.textContent.trim()] : [];
@@ -1271,20 +1295,54 @@ const assertions = [
   [results.profile.nerdzAbsent, 'the discontinued Nerdz product no longer appears anywhere on the page'],
   [
     [
-      ['veripkg', 'https://github.com/Taresu/veripkg'],
+      ['veripkg', 'https://veripkg.thales-salata.dev/'],
       ['portal', 'https://www.utfpr.edu.br/'],
-      ['vespas', 'https://github.com/vespas-utfpr'],
+      ['ainjection', `${BASE}/ainjection/`],
     ].every(([name, href]) => results.profile.linkedProjects.some(project =>
       project.name === name && !project.isLink && project.isArticle && project.href === href &&
-        project.target === '_blank' && project.rel.includes('noopener') && project.keyboardFocusable &&
+        (href.startsWith(BASE) || (project.target === '_blank' && project.rel.includes('noopener'))) && project.keyboardFocusable &&
         project.nestedAnchorCount === 0
     )),
     'linked project cards use a safe explicit primary link so their documentation chips are valid',
   ],
   [results.profile.tcc.card && results.profile.tcc.firstProject === 'tcc', 'the TCC appears first among featured projects'],
   [
-    results.profile.veripkg.title === 'VeriPkg — verificação honesta de downloads' &&
-      results.profile.veripkg.summary?.includes('Go') &&
+    JSON.stringify(results.profile.projectOrder) ===
+      JSON.stringify(['tcc', 'tubarao', 'ainjection', 'guide2achieve', 'veripkg', 'precoafiado', 'portal', 'voip']) &&
+      JSON.stringify(results.profile.projectGroups) ===
+        JSON.stringify(['academic', 'academic', 'academic', 'personal', 'personal', 'orgs', 'orgs', 'orgs']),
+    'the showcase lists the eight projects in the approved order and groups',
+  ],
+  [
+    JSON.stringify(results.profile.projectBadges) === JSON.stringify({
+      tcc: 'REA · CC BY 4.0', tubarao: 'Open source · MIT', ainjection: 'Jogável online',
+      guide2achieve: 'Open source · MIT', veripkg: 'Open source · MIT', precoafiado: 'Site público',
+      portal: 'Site público', voip: 'Interno',
+    }),
+    'each project shows its openness badge',
+  ],
+  [
+    results.profile.projectPrimaryLinks.every(project => project.name === 'voip'
+      ? project.count === 0
+      : project.count === 1 && (!project.external || (project.target === '_blank' &&
+        project.rel.includes('noopener') && project.rel.includes('noreferrer')))),
+    'every public project has exactly one safe primary link and the internal project has none',
+  ],
+  [
+    results.profile.shark.link === `${BASE}/phishing/desafio/` &&
+      results.profile.shark.label?.startsWith('Jogar o desafio do tubarão') &&
+      results.profile.shark.role?.includes('Tecnológica 2026') && !results.profile.tcc.sharkInCard,
+    'the shark challenge is its own project, built for the VESPAS booth at Tecnológica 2026',
+  ],
+  [
+    results.profile.guide2achieve.link === 'https://github.com/Taresu/Guide2Achieve' &&
+      ['X11', 'Wayland', 'v0.2.0'].every(term => results.profile.guide2achieve.text?.includes(term)) &&
+      !/Valve|Sony|anti-cheat/i.test(results.profile.guide2achieve.text || ''),
+    'Guide2Achieve links to its repository and states where it runs',
+  ],
+  [
+    results.profile.veripkg.title === 'VeriPkg' &&
+      results.profile.veripkg.summary?.includes('OpenPGP') &&
       results.profile.veripkg.summary?.includes('nível de confiança') &&
       results.profile.veripkg.siteLink === 'https://veripkg.thales-salata.dev/' &&
       results.profile.veripkg.siteLabel?.startsWith('Abrir página e simulador') &&
@@ -1294,7 +1352,7 @@ const assertions = [
   [
     !results.profile.voip.isLink &&
       results.profile.voip.visibility === 'projeto interno · CMC' &&
-      results.profile.voip.summary?.startsWith('Bot de web scraping em Python') &&
+      results.profile.voip.summary?.includes('Bot de web scraping em Python') &&
       results.profile.voip.summary?.includes('~370 telefones VoIP'),
     'the private VoIP project is non-interactive and describes the scraping bot and its impact',
   ],
@@ -1321,26 +1379,25 @@ const assertions = [
       ['OWASP Top 10', 'https://owasp.org/www-project-top-ten/'],
       ['MITRE ATT&CK', 'https://attack.mitre.org/'],
       ['GitHub', 'https://github.com/vespas-utfpr'],
-    ].every(([label, href]) => results.profile.projectTags.vespas.some(tag => tag.label === label && tag.href === href)),
-    'the VESPAS project includes linked OWASP Top 10, MITRE ATT&CK and GitHub tags',
+    ].every(([label, href]) => results.profile.projectTags.ainjection.some(tag => tag.label === label && tag.href === href)),
+    'the AInjection project includes linked OWASP Top 10, MITRE ATT&CK and GitHub tags',
   ],
   [
-    !results.profile.vespasChallenge.isLink &&
-      results.profile.vespasChallenge.label === 'AInjection 2026 · jogável online' &&
+    results.profile.vespasChallenge.role?.includes('CTF 2026 do VESPAS') &&
       results.profile.vespasChallenge.playLink === `${BASE}/ainjection/` &&
       results.profile.vespasChallenge.playLabel?.startsWith('Jogar o AInjection') &&
-      ['AInjection', 'OWASP GenAI Top 10', 'Prompt Injection', 'trust boundaries', 'aplicações com LLM']
+      ['OWASP GenAI Top 10', 'prompt injection', 'trust boundaries', 'aplicações com LLM']
         .every(term => results.profile.vespasChallenge.summary?.includes(term)) &&
       [
         ['OWASP GenAI Top 10', 'https://genai.owasp.org/llm-top-10/'],
         ['Trust Boundaries', 'https://en.wikipedia.org/wiki/Trust_boundary'],
         ['TypeScript', 'https://www.typescriptlang.org/docs/'],
-      ].every(([label, href]) => results.profile.projectTags.vespas.some(tag => tag.label === label && tag.href === href)),
-    'the VESPAS card links to the playable AInjection 2026 challenge and describes its core security concepts',
+      ].every(([label, href]) => results.profile.projectTags.ainjection.some(tag => tag.label === label && tag.href === href)),
+    'the AInjection card links to the playable challenge and describes its core security concepts',
   ],
   [
-    results.profile.projectDescriptionWords.vespas <= results.profile.projectDescriptionWords.portal + 10,
-    'the VESPAS description stays close to the Portal card density',
+    results.profile.projectDescriptionWords.ainjection <= results.profile.projectDescriptionWords.portal + 10,
+    'the AInjection description stays close to the Portal card density',
   ],
   [
     results.profile.vespasResponsibility.about?.includes('canal de alertas de segurança') &&
@@ -1349,19 +1406,18 @@ const assertions = [
       results.profile.vespasResponsibility.alerts?.startsWith('Coordeno o Canal de Alertas') &&
       results.profile.vespasResponsibility.labs?.startsWith('Ajudo os integrantes') &&
       results.profile.vespasResponsibility.site?.startsWith('Também sou um dos mantenedores') &&
-      results.profile.vespasResponsibility.siteHref === 'https://utfpr.curitiba.br/vespas/' &&
-      !results.profile.vespasChallenge.summary?.includes('Coordeno os labs'),
+      results.profile.vespasResponsibility.siteHref === 'https://utfpr.curitiba.br/vespas/',
     'the Portuguese VESPAS copy states volunteer role, Alerts Channel coordination and Blue Team mentoring',
   ],
   [
-    results.profile.chipLinks.total === 117 && results.profile.chipLinks.linked === 117 &&
+    results.profile.chipLinks.total === 123 && results.profile.chipLinks.linked === 123 &&
       results.profile.chipLinks.allSafeExternal && results.profile.chipLinks.nestedInteractive.length === 0 &&
       results.profile.chipLinks.emptyLabels === 0,
-    'all 117 experience, project and skill chips are safe external documentation links without nested interactions',
+    'all 123 experience, project and skill chips are safe external documentation links without nested interactions',
   ],
   [
-    results.profile.tcc.title?.includes('Educação em Cibersegurança') &&
-      results.profile.tcc.summary?.startsWith('No meu TCC, desenvolvi e avaliei') &&
+    results.profile.tcc.title === 'Phishing ao longo do tempo' &&
+      results.profile.tcc.fullTitle?.includes('Educação em Cibersegurança') &&
       results.profile.tcc.summary?.includes('Portal Sophia-CT') &&
       results.profile.tcc.summary?.includes("VESPAS' Con 26") &&
       !/7,54|9,85/.test(results.profile.tcc.text || ''),
@@ -1412,11 +1468,10 @@ const assertions = [
     'the current Magalu Cloud role opens the timeline and the Possamai Software Studio partnership links to the studio',
   ],
   [
-    results.profile.precoAfiado.secondProject === 'precoafiado' &&
-      results.profile.precoAfiado.link === 'https://precoafiado.com.br/?utm_source=portfolio' &&
+    results.profile.precoAfiado.link === 'https://precoafiado.com.br/?utm_source=portfolio' &&
       results.profile.precoAfiado.target === '_blank' && results.profile.precoAfiado.rel.includes('noopener') &&
-      results.profile.precoAfiado.role?.startsWith('Meu papel: concepção'),
-    'Preço Afiado follows the research as the live product, with a safe tracked link and the owner role',
+      results.profile.precoAfiado.role?.startsWith('Concepção, curadoria de dados'),
+    'Preço Afiado has a safe tracked link and the owner role',
   ],
   [
     results.profile.yearsStat.value === '3+' && results.profile.yearsStat.label === 'anos em TI' &&
@@ -1440,11 +1495,6 @@ const assertions = [
     results.profile.tcc.journeyLink === `${BASE}/phishing/` &&
       results.profile.tcc.journeyLabel?.startsWith('Viajar no tempo do phishing'),
     'the research card leads into the phishing journey with a prominent action',
-  ],
-  [
-    results.profile.tcc.sharkLink === `${BASE}/phishing/desafio/` &&
-      results.profile.tcc.sharkLabel?.startsWith('Jogar o desafio do tubarão'),
-    'the research card links straight to the shark phishing challenge',
   ],
   [
     results.profile.tcc.aside?.includes('9,5') && results.profile.tcc.aside.includes('nota final da banca') &&
@@ -1484,7 +1534,7 @@ const assertions = [
     [
       ['utfpr', 'Projeto Portal', `${BASE}/#project-portal`, 'project'],
       ['utfpr', 'Equipe ASport', 'https://www.utfpr.edu.br/comunicacao/asport', 'resource'],
-      ['vespas', 'AInjection 2026', `${BASE}/#project-vespas`, 'project'],
+      ['vespas', 'AInjection 2026', `${BASE}/#project-ainjection`, 'project'],
       ['vespas', 'Site VESPAS', 'https://utfpr.curitiba.br/vespas/', 'resource'],
       ['vespas', 'GitHub VESPAS', 'https://github.com/vespas-utfpr', 'resource'],
       ['cmc', 'Projeto VoIP', `${BASE}/#project-voip`, 'project'],
@@ -1493,7 +1543,7 @@ const assertions = [
       results.profile.organizationNetworks.find(network => network.organization === organization)
         ?.links.some(link => link.label === label && link.href === href && link.kind === kind &&
           (href.startsWith(BASE) ? !link.target : link.target === '_blank' && link.rel.includes('noopener')))
-    ) && JSON.stringify(results.profile.projectAnchorIds) === JSON.stringify(['project-portal', 'project-vespas', 'project-voip']),
+    ) && JSON.stringify(results.profile.projectAnchorIds) === JSON.stringify(['project-portal', 'project-ainjection', 'project-voip']),
     'organization branches lead to the approved useful resource or related project destination',
   ],
   [
@@ -1513,11 +1563,13 @@ const assertions = [
   [
     [
       ['tcc', 'graduation-cap'],
-      ['precoafiado', 'trending-down'],
+      ['tubarao', 'fish'],
+      ['ainjection', 'flag'],
+      ['guide2achieve', 'trophy'],
       ['veripkg', 'shield-check'],
-      ['voip', 'phone-call'],
+      ['precoafiado', 'trending-down'],
       ['portal', 'panels-top-left'],
-      ['vespas', 'flag'],
+      ['voip', 'phone-call'],
     ].every(([project, iconName]) => results.profile.projectIcons.some(icon =>
       icon.project === project && icon.name === iconName && icon.href === `#icon-${iconName}`
     )),
@@ -1637,7 +1689,7 @@ const assertions = [
   ],
   [
     [
-      'Education in Cybersecurity', 'For my final paper, I developed and evaluated', 'Portal Sophia-CT',
+      'Phishing through time', 'Education in Cybersecurity', 'cybersecurity education intervention', 'Portal Sophia-CT',
       "VESPAS' Con 26", 'poster accepted', 'Generative AI', 'Mixed methods', 'Access short course', 'Sophia-CT login',
     ].every(text => results.en.tcc?.includes(text)),
     'the TCC content, course access and technical labels are translated in the English portfolio',
@@ -1652,7 +1704,7 @@ const assertions = [
     'credential hierarchy and actions are translated in the English portfolio',
   ],
   [
-    ['VeriPkg — honest download verification', 'Go CLI', 'trust tier'].every(text => results.en.veripkg?.includes(text)),
+    ['VeriPkg', 'Go CLI', 'trust tier'].every(text => results.en.veripkg?.includes(text)),
     'the VeriPkg project is translated in the English portfolio',
   ],
   [
@@ -1684,9 +1736,12 @@ const assertions = [
     'the private VoIP project context, implementation and impact are translated in English',
   ],
   [
-    ['AInjection 2026 · playable online', 'Play AInjection', 'LLM applications', 'OWASP GenAI Top 10', 'Prompt Injection', 'trust boundaries']
-      .every(term => results.en.vespas?.includes(term)),
-    'the AInjection challenge context is translated in the English VESPAS card',
+    ['Playable online', 'Play AInjection', 'LLM applications', 'OWASP GenAI Top 10', 'prompt injection', 'trust boundaries']
+      .every(term => results.en.ainjection?.includes(term)) &&
+      ['Shark challenge', 'Tecnológica 2026'].every(term => results.en.tubarao?.includes(term)) &&
+      ['Every Steam achievement', 'Linux with X11'].every(term => results.en.guide2achieve?.includes(term)) &&
+      ['OER · CC BY 4.0', 'Open source · MIT', 'Public site', 'Internal'].every(badge => results.en.badges.includes(badge)),
+    'the new projects and the openness badges are translated in English',
   ],
   [
     results.en.vespasResponsibility.about?.includes('security alerts channel') &&
@@ -1695,9 +1750,7 @@ const assertions = [
       results.en.vespasResponsibility.alerts?.startsWith('I coordinate the cybersecurity Alerts Channel') &&
       results.en.vespasResponsibility.labs?.startsWith('I mentor') &&
       results.en.vespasResponsibility.site?.startsWith('I am also one of the maintainers') &&
-      results.en.vespasResponsibility.siteHref === 'https://utfpr.curitiba.br/vespas/' &&
-      results.en.vespasResponsibility.project?.startsWith('I contribute') &&
-      !results.en.vespasResponsibility.project?.includes('I coordinate VESPAS labs'),
+      results.en.vespasResponsibility.siteHref === 'https://utfpr.curitiba.br/vespas/',
     'the English VESPAS copy preserves the distinction between channel coordination and lab collaboration',
   ],
   [results.en.appliedAiHeading === 'Applied AI', 'the applied-AI heading is translated concisely in English'],
@@ -1743,7 +1796,7 @@ const assertions = [
     'the consolidated credential-verification note is translated in English',
   ],
   [
-    results.englishReloadChipLinks.total === 117 && results.englishReloadChipLinks.linked === 117,
+    results.englishReloadChipLinks.total === 123 && results.englishReloadChipLinks.linked === 123,
     'all documentation chips remain linked when English is the saved language at page load',
   ],
   [results.tccPdf.status === 200 && results.tccPdf.type === 'application/pdf', 'TCC PDF is readable from the portfolio'],
@@ -1792,8 +1845,8 @@ const assertions = [
   ],
   [results.mobileAiSkillGroup.graphHidden, 'the dense relationship graph remains hidden on mobile'],
   [
-    results.profile.lineIcons.length === 17 && results.profile.spriteSymbols.length === 14,
-    'the page renders 17 semantic instances from 14 unique local symbols',
+    results.profile.lineIcons.length === 19 && results.profile.spriteSymbols.length === 16,
+    'the page renders 19 semantic instances from 16 unique local symbols',
   ],
   [
     results.profile.lineIcons.every(icon => icon.href?.startsWith('#icon-')),

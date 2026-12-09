@@ -38,3 +38,68 @@ test('project media stays small and self-hosted', () => {
   }
   assert.match(read('assets/fonts/OFL-Poppins.txt'), /SIL Open Font License/);
 });
+
+const html = () => read('index.html');
+
+function i18nBlock(source, lang) {
+  const start = source.indexOf(`${lang}: {`, source.indexOf('const I18N = {'));
+  assert.ok(start > 0, `the I18N dictionary must have a ${lang} block`);
+  let depth = 0;
+  for (let i = source.indexOf('{', start); i < source.length; i++) {
+    if (source[i] === '{') depth++;
+    if (source[i] === '}' && --depth === 0) return source.slice(start, i);
+  }
+  throw new Error(`unterminated ${lang} block`);
+}
+
+function projKeys(block) {
+  const keys = new Map();
+  for (const match of block.matchAll(/'(proj\.[^']+)':\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) {
+    keys.set(match[1], match[2] ?? match[3]);
+  }
+  return keys;
+}
+
+test('projects section lists eight projects in the approved order', () => {
+  const section = html().match(/<section id="projetos"[\s\S]*?<\/section>/)[0];
+  const articles = [...section.matchAll(/<article\b[^>]*>/g)].map(match => match[0]);
+  assert.deepEqual(articles.map(tag => tag.match(/data-project="([^"]+)"/)?.[1]), PROJECT_IDS);
+  for (const [index, tag] of articles.entries()) {
+    assert.match(tag, new RegExp(`id="project-${PROJECT_IDS[index]}"`));
+  }
+  assert.doesNotMatch(html(), /data-project="vespas"/);
+});
+
+test('every proj key has Portuguese and English text', () => {
+  const source = html();
+  const pt = projKeys(i18nBlock(source, 'pt'));
+  const en = projKeys(i18nBlock(source, 'en'));
+  assert.deepEqual([...pt.keys()].sort(), [...en.keys()].sort(), 'PT and EN must define the same proj keys');
+  for (const [key, value] of [...pt, ...en]) assert.ok(value.trim(), `${key} must not be empty`);
+  const used = [...source.matchAll(/data-i18n(?:-[a-z]+)?="(proj\.[^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(used.filter(key => !pt.has(key)), [], 'every proj key used in the HTML must exist');
+  for (const id of PROJECT_IDS) {
+    for (const part of ['name', 'sub', 'role', 'what']) assert.ok(pt.has(`proj.${id}.${part}`), `proj.${id}.${part}`);
+  }
+});
+
+test('structured data lists every project', () => {
+  const source = html();
+  const data = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const pt = projKeys(i18nBlock(source, 'pt'));
+  const works = data.mainEntity.subjectOf;
+  assert.ok(Array.isArray(works) && works.length === PROJECT_IDS.length, 'Person.subjectOf must list eight projects');
+  for (const [index, id] of PROJECT_IDS.entries()) {
+    const work = works[index];
+    assert.equal(work.description, pt.get(`proj.${id}.what`), `${id} description must match the card`);
+    assert.ok(work.name && work.url?.startsWith('https://'), `${id} needs a name and an https url`);
+  }
+  const byUrl = id => works[PROJECT_IDS.indexOf(id)];
+  for (const id of ['tubarao', 'guide2achieve', 'veripkg']) {
+    assert.equal(byUrl(id)['@type'], 'SoftwareSourceCode');
+    assert.ok(byUrl(id).codeRepository?.startsWith('https://github.com/'));
+    assert.equal(byUrl(id).license, 'https://opensource.org/licenses/MIT');
+  }
+  assert.equal(byUrl('tcc').license, 'https://creativecommons.org/licenses/by/4.0/');
+  for (const id of ['ainjection', 'precoafiado', 'portal', 'voip']) assert.equal(byUrl(id).license, undefined);
+});
