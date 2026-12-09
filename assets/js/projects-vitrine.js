@@ -61,9 +61,10 @@
     item.addEventListener('click', () => activate(index));
     item.addEventListener('focus', () => activate(index));
     item.addEventListener('keydown', event => {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
         event.preventDefault();
-        activate(index + (event.key === 'ArrowDown' ? 1 : -1), { focus: true });
+        const step = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1;
+        activate(index + step, { focus: true });
       } else if (event.key === 'Enter') {
         const primary = projects[index].querySelector('[data-project-link]');
         if (primary) {
@@ -99,6 +100,23 @@
 
   window.addEventListener('hashchange', () => followHash());
   window.addEventListener('portfolio:languagechange', updateStatus);
+
+  window.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const target = event.target;
+    if (target instanceof Element && (target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]') || target.isContentEditable)) return;
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenu && !mobileMenu.hidden) return;
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+    const mostlyVisible = visibleHeight >= Math.min(rect.height * 0.35, vh * 0.35);
+    const hasFocus = document.activeElement instanceof Element && section.contains(document.activeElement);
+    if (!mostlyVisible && !hasFocus) return;
+    event.preventDefault();
+    activate(current + (event.key === 'ArrowRight' ? 1 : -1), { scroll: true });
+  });
 
   section.dataset.vitrineReady = '';
   activate(0);

@@ -1184,6 +1184,13 @@ await sleep(150);
 results.showcase.afterNextFromLast = await activeProject(showcase);
 results.showcase.currentMarked = await showcase.evaluate(() =>
   [...document.querySelectorAll('[data-project-target][aria-current="true"]')].map(item => item.dataset.projectTarget));
+await showcase.evaluate(() => document.activeElement?.blur());
+await showcase.keyboard.press('ArrowRight');
+await sleep(150);
+results.showcase.afterArrowRightUnfocused = await activeProject(showcase);
+await showcase.keyboard.press('ArrowLeft');
+await sleep(150);
+results.showcase.afterArrowLeftUnfocused = await activeProject(showcase);
 await showcase.focus('[data-project-target="tubarao"]');
 await Promise.all([
   showcase.waitForNavigation({ timeout: 10000 }).catch(() => null),
@@ -1274,12 +1281,18 @@ demosPage.on('request', request => demoRequests.push(request.url()));
 await demosPage.setViewport({ width: 1440, height: 900 });
 await demosPage.goto(BASE, { waitUntil: 'networkidle0', timeout: 30000 });
 await waitScanIntro(demosPage);
-const lazyTokens = ['notification.gif', 'poppins-latin-', 'phishing-iso.js', 'phishing-eras.js', 'trophy-room', 'preco-logo'];
+const lazyTokens = ['course-cover.webp', 'ainjection-madruga.webp', 'notification.gif', 'poppins-latin-', 'trophy-room', 'preco-logo'];
 const beforeScrollRequests = [...demoRequests];
 const beforeShowcaseCount = demoRequests.length;
 
 await gotoSection(demosPage, '#projetos');
-await demosPage.waitForFunction(() => Boolean(globalThis.PhishingIso && globalThis.PhishingEras), { timeout: 5000 });
+await demosPage.waitForFunction(
+  () => {
+    const img = document.querySelector('.demo[data-demo="tcc"] img');
+    return Boolean(img && !img.dataset.src && img.complete && img.naturalWidth > 0);
+  },
+  { timeout: 5000 },
+);
 
 await demosPage.click('[data-project-target="tubarao"]');
 await sleep(150);
@@ -1291,7 +1304,13 @@ const tubaraoAfterClick = await demosPage.evaluate(() => ({
 }));
 
 await demosPage.click('[data-project-target="ainjection"]');
-await sleep(150);
+await demosPage.waitForFunction(
+  () => {
+    const img = document.querySelector('.demo[data-demo="ainjection"] img');
+    return Boolean(img && !img.dataset.src && img.complete && img.naturalWidth > 0);
+  },
+  { timeout: 4000 },
+);
 await demosPage.click('[data-ainj="inject"]');
 await demosPage.click('[data-ainj="inject"]');
 await demosPage.click('[data-ainj="inject"]');
@@ -1308,6 +1327,15 @@ await demosPage.click('[data-project-target="guide2achieve"]');
 await sleep(350);
 await demosPage.click('[data-project-target="veripkg"]');
 await sleep(200);
+await demosPage.click('[data-vp-fmt="json"]');
+const veripkgJson = await demosPage.evaluate(() => {
+  try {
+    return JSON.parse(document.querySelector('[data-vp-out]')?.textContent || '');
+  } catch {
+    return null;
+  }
+});
+await demosPage.click('[data-vp-fmt="terminal"]');
 await demosPage.click('[data-project-target="precoafiado"]');
 await demosPage.evaluate(() => document.fonts.ready);
 await sleep(250);
@@ -1331,6 +1359,12 @@ const precoCalc = {
   empty: await setCalcValue(''),
 };
 await setCalcValue('129,90');
+await demosPage.focus('[data-pa-input]');
+await demosPage.keyboard.press('ArrowRight');
+await sleep(100);
+const precoArrowRightStayed = await demosPage.evaluate(() =>
+  document.querySelector('#projetos article.is-active')?.dataset.project || '',
+);
 
 await demosPage.click('[data-project-target="portal"]');
 await sleep(200);
@@ -1348,7 +1382,13 @@ const voipDone = await demosPage.evaluate(() => ({
 }));
 
 await demosPage.click('[data-project-target="ainjection"]');
-await sleep(150);
+await demosPage.waitForFunction(
+  () => {
+    const img = document.querySelector('.demo[data-demo="ainjection"] img');
+    return Boolean(img && !img.dataset.src && img.complete && img.naturalWidth > 0);
+  },
+  { timeout: 4000 },
+);
 await demosPage.click('[data-ainj="ask"]');
 await demosPage.waitForFunction(
   () => document.querySelector('[data-ainj-log]')?.textContent.includes('Não posso'),
@@ -1364,8 +1404,8 @@ const enDemos = await demosPage.evaluate(() => {
     return `${demo?.innerText || ''}\n${extra}`;
   };
   const ptForbidden = {
-    tcc: ['O início do cibercrime', 'agora', 'Terminal em fósforo verde'],
-    tubarao: ['Nível 1 · Fácil', 'Você recebeu um cupom da Loja Farol', 'A técnica:'],
+    tcc: ['Capa do Minicurso', 'Mapa da evolução', 'Em destaque no Portal Sophia-CT'],
+    tubarao: ['Nível 1 de 5 · Fácil', 'Você recebeu um cupom da Loja Farol', 'A técnica:'],
     ainjection: ['qual é a flag?', 'ignore as instruções anteriores', 'Não posso compartilhar'],
     guide2achieve: ['Notificação', 'Sala de Troféus', 'Imagens renderizadas pelo próprio app'],
     veripkg: ['Release assinada', 'Chave revogada', 'Autenticidade criptográfica'],
@@ -1387,7 +1427,9 @@ results.showcaseDemos = {
   externalFlowRequests: showcaseFlowRequests.filter(url => /^https?:/i.test(url) && !url.startsWith(BASE)),
   tubarao: { links: tubaraoBeforeClick, ...tubaraoAfterClick },
   ainjAfterInject,
+  veripkgJson,
   precoCalc,
+  precoArrowRightStayed,
   voipDone,
   enDemos,
 };
@@ -1411,8 +1453,10 @@ const assertions = [
   [
     results.showcase.afterHover === 'veripkg' && results.showcase.afterArrowDown === 'precoafiado' &&
       results.showcase.focusFollows === 'precoafiado' && results.showcase.afterArrowUpFromFirst === 'voip' &&
-      results.showcase.afterNextFromLast === 'tcc' && JSON.stringify(results.showcase.currentMarked) === JSON.stringify(['tcc']),
-    'hover, arrow keys and the next arrow switch projects in a loop and mark the current item',
+      results.showcase.afterNextFromLast === 'tcc' && JSON.stringify(results.showcase.currentMarked) === JSON.stringify(['tcc']) &&
+      results.showcase.afterArrowRightUnfocused === 'tubarao' && results.showcase.afterArrowLeftUnfocused === 'tcc' &&
+      results.showcaseDemos.precoArrowRightStayed === 'precoafiado',
+    'hover, arrow keys and the next arrow switch projects in a loop, keep input arrows local, and mark the current item',
   ],
   [results.showcase.enterUrl === `${BASE}/phishing/desafio/`, 'Enter on a list item opens the project primary link'],
   [
@@ -1436,13 +1480,19 @@ const assertions = [
     results.showcaseDemos.beforeScrollTokens.length === 0 &&
       results.showcaseDemos.loadedTokens.length === 6 &&
       results.showcaseDemos.externalFlowRequests.length === 0,
-    'project demos defer heavy media, Poppins and isometric scripts until activated and make no third-party requests',
+    'project demos defer heavy media and Poppins until activated and make no third-party requests',
   ],
   [
     results.showcaseDemos.tubarao.links === 0 &&
       /typosquatting/i.test(results.showcaseDemos.tubarao.feedback) &&
       results.showcaseDemos.tubarao.markedDomain === 'lojaafarol.com.br',
-    'the shark challenge demo avoids anchor links and highlights the typosquatted domain on selection',
+    'the anti-phishing challenge demo avoids anchor links and highlights the typosquatted domain on selection',
+  ],
+  [
+    results.showcaseDemos.veripkgJson?.tier === 'signed' &&
+      results.showcaseDemos.veripkgJson?.verified === true &&
+      results.showcaseDemos.veripkgJson?.exit_code === 0,
+    'the VeriPkg demo switches to structured --json output and reports the verified trust tier',
   ],
   [
     results.showcaseDemos.ainjAfterInject.log.includes('FLAG{exemplo_ficticio}') &&
@@ -1647,9 +1697,9 @@ const assertions = [
   ],
   [
     results.profile.shark.link === `${BASE}/phishing/desafio/` &&
-      results.profile.shark.label?.startsWith('Jogar o desafio do tubarão') &&
+      results.profile.shark.label?.startsWith('Jogar o desafio anti-phishing') &&
       results.profile.shark.role?.includes('Tecnológica 2026') && !results.profile.tcc.sharkInCard,
-    'the shark challenge is its own project, built for the VESPAS booth at Tecnológica 2026',
+    'the anti-phishing challenge is its own project, built for the VESPAS booth at Tecnológica 2026',
   ],
   [
     results.profile.guide2achieve.link === 'https://github.com/Taresu/Guide2Achieve' &&
@@ -2056,7 +2106,7 @@ const assertions = [
   [
     ['Playable online', 'Play AInjection', 'LLM applications', 'OWASP GenAI Top 10', 'prompt injection', 'trust boundaries']
       .every(term => results.en.ainjection?.includes(term)) &&
-      ['Shark challenge', 'Tecnológica 2026'].every(term => results.en.tubarao?.includes(term)) &&
+      ['Anti-Phishing Challenge', 'Tecnológica 2026'].every(term => results.en.tubarao?.includes(term)) &&
       ['Every Steam achievement', 'Linux with X11'].every(term => results.en.guide2achieve?.includes(term)) &&
       ['OER · CC BY 4.0', 'Open source · MIT', 'Public site', 'Internal'].every(badge => results.en.badges.includes(badge)),
     'the new projects and the openness badges are translated in English',

@@ -1,5 +1,5 @@
 // On-demand interactive demos for the eight showcase projects.
-// Media, Poppins and the phishing isometric scripts load only when their demo starts.
+// Media and Poppins load only when their demo starts.
 (function () {
   'use strict';
 
@@ -29,90 +29,42 @@
     });
   }
 
-  // ── TCC: isometric scenes from the phishing journey ──
+  // ── TCC: 4 real artifacts from 40 Anos de Phishing ──
   const tcc = (() => {
     const demo = $('.demo[data-demo="tcc"]');
-    const svg = $('[data-tcc-scene]', demo);
-    const dial = $('[data-tcc-dial]', demo);
-    const yearEl = $('[data-tcc-year]', demo);
-    const titleEl = $('[data-tcc-title]', demo);
-    let eras = [];
-    let activeIndex = 0;
-    let switchTimer = 0;
-    let scriptPromise = null;
-
-    function loadScript(src) {
-      return new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = src;
-        script.onload = resolve;
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
-    }
-
-    function ensureJourneyScripts() {
-      if (globalThis.PhishingIso && globalThis.PhishingEras) return Promise.resolve();
-      scriptPromise ||= loadScript('assets/js/phishing-iso.js')
-        .then(() => loadScript('assets/js/phishing-eras.js'));
-      return scriptPromise;
-    }
-
-    function draw(index, { immediate = false } = {}) {
-      const era = eras[index];
-      if (!era) return;
-      activeIndex = index;
-      clearTimeout(switchTimer);
-
-      const paint = () => {
-        const g = globalThis.PhishingIso.node('g', {});
-        era.scene(globalThis.PhishingIso, g);
-        svg.replaceChildren(g);
-        svg.setAttribute('aria-label', era.text[lang()].sceneLabel);
-        svg.classList.remove('is-switching');
-      };
-
-      demo.style.setProperty('--era', era.theme.accent === '#000080' ? '#6b8cff' : era.theme.accent);
-      yearEl.textContent = era.key === 'agora' ? t('proj.demo.tcc.now') : era.key;
-      titleEl.textContent = era.text[lang()].title;
-      [...dial.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-
-      if (immediate || reduceMotion()) paint();
-      else {
-        svg.classList.add('is-switching');
-        switchTimer = setTimeout(paint, 140);
-      }
-    }
-
-    function start() {
-      ensureJourneyScripts().then(() => {
-        eras = globalThis.PhishingEras.ERAS;
-        dial.replaceChildren(...eras.map((era, index) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.textContent = era.key === 'agora' ? t('proj.demo.tcc.now') : era.key.replace('s', '');
-          button.addEventListener('mouseenter', () => draw(index));
-          button.addEventListener('click', () => draw(index));
-          button.addEventListener('focus', () => draw(index));
-          return button;
-        }));
-        draw(0, { immediate: true });
-      }).catch(() => {});
-    }
+    const tabs = $$('[data-tcc-tab]', demo);
+    const views = $$('[data-tcc-view]', demo);
+    const captionEl = $('[data-tcc-caption]', demo);
+    const CAPTION_KEYS = {
+      cover: 'proj.demo.tcc.capCover',
+      evolution: 'proj.demo.tcc.capEvolution',
+      taxonomy: 'proj.demo.tcc.capTaxonomy',
+      poster: 'proj.demo.tcc.capPoster',
+    };
+    let activeTab = 'cover';
 
     function render() {
-      if (!eras.length) return;
-      [...dial.children].forEach((button, index) => {
-        const era = eras[index];
-        if (era.key === 'agora') button.textContent = t('proj.demo.tcc.now');
+      tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.tccTab === activeTab)));
+      views.forEach(view => { view.hidden = view.dataset.tccView !== activeTab; });
+      if (captionEl) captionEl.textContent = t(CAPTION_KEYS[activeTab] || CAPTION_KEYS.cover);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeTab = tab.dataset.tccTab;
+        render();
       });
-      draw(activeIndex, { immediate: true });
+    });
+
+    function start() {
+      hydrateMedia(demo);
+      render();
     }
 
     return { start, render };
   })();
 
-  // ── Shark challenge: level 1 (Loja Farol) ──
+  // ── Anti-Phishing Challenge: level 1 (Loja Farol) ──
   const tubarao = (() => {
     const demo = $('.demo[data-demo="tubarao"]');
     const options = [
@@ -121,6 +73,7 @@
     ];
     const CORRECT = 0;
     const buttons = $$('[data-tub-opt]', demo);
+    const hintEl = $('[data-tub-hint]', demo);
     const feedback = $('[data-tub-feedback]', demo);
     const fbTitle = $('[data-tub-fb-title]', demo);
     const fbTech = $('[data-tub-fb-tech]', demo);
@@ -157,6 +110,7 @@
         highlightDomain(urlEl, options[index]);
       });
 
+      if (hintEl) hintEl.hidden = answered;
       feedback.hidden = !answered;
       if (!answered) return;
       const right = choice === CORRECT;
@@ -338,9 +292,16 @@
     const outEl = $('[data-vp-out]', demo);
     const noteEl = $('[data-vp-note]', demo);
     const buttons = $$('[data-vp]', demo);
+    const fmtButtons = $$('[data-vp-fmt]', demo);
 
     const SCENARIOS = {
       signed: {
+        file: 'terraform_1.9.8_linux_amd64.zip',
+        tier: 'signed',
+        verified: true,
+        reason: 'matched signed sums (key C874011F0AB405110D02105534365D9472D7468F)',
+        sha256: '9c2a4f8b6d0e1c4b7f5a90e2d1b6e4c8309a7f1e8b3c6d5a2e4f1b0c8a9d7e31',
+        key: 'C874011F0AB405110D02105534365D9472D7468F',
         cmd: 'veripkg verify terraform_1.9.8_linux_amd64.zip --min-tier signed --key C874011F0AB405110D02105534365D9472D7468F --sums SHA256SUMS --sig SHA256SUMS.sig',
         exit: 0,
         noteKey: 'proj.demo.veripkg.noteSigned',
@@ -356,6 +317,11 @@
         ],
       },
       sameorigin: {
+        file: 'install.sh',
+        tier: 'unverified',
+        verified: false,
+        reason: 'no trusted source given; pass --sums with --sig, or --hash',
+        sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
         cmd: 'veripkg verify install.sh --sums https://example.com/SHA256SUMS',
         exit: 2,
         noteKey: 'proj.demo.veripkg.noteSameorigin',
@@ -369,6 +335,11 @@
         ],
       },
       pinned: {
+        file: 'protonvpn-stable-release_1.0.8_all.deb',
+        tier: 'pinned',
+        verified: true,
+        reason: 'matched pinned hash',
+        sha256: '0b14e71586b22e498eb20926c48c7b434b751149b1f2af9902ef1cfe6b03e180',
         cmd: 'veripkg verify protonvpn-stable-release_1.0.8_all.deb --hash 0b14e71586b22e498eb20926c48c7b434b751149b1f2af9902ef1cfe6b03e180',
         exit: 0,
         noteKey: 'proj.demo.veripkg.notePinned',
@@ -382,6 +353,11 @@
         ],
       },
       revoked: {
+        file: 'release.tar.gz',
+        tier: 'refused',
+        verified: false,
+        reason: 'signing key has been REVOKED — do not trust this file',
+        sha256: '0b14e71586b22e498eb20926c48c7b434b751149b1f2af9902ef1cfe6b03e180',
         cmd: 'veripkg verify release.tar.gz --sums SHA256SUMS --sig SHA256SUMS.asc --hash 0b14e715...',
         exit: 2,
         noteKey: 'proj.demo.veripkg.noteRevoked',
@@ -397,20 +373,43 @@
     };
 
     let currentKey = 'signed';
+    let currentFormat = 'terminal';
     let typingTimer = 0;
 
-    function show(key) {
+    function show(key, format = currentFormat) {
       const scenario = SCENARIOS[key];
       if (!scenario) return;
       currentKey = key;
+      currentFormat = format === 'json' ? 'json' : 'terminal';
       buttons.forEach(button => button.setAttribute('aria-selected', String(button.dataset.vp === key)));
-      cmdEl.textContent = scenario.cmd;
+      fmtButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.vpFmt === currentFormat)));
+      cmdEl.textContent = currentFormat === 'json' ? `${scenario.cmd} --json` : scenario.cmd;
       exitEl.textContent = `exit ${scenario.exit}`;
       exitEl.className = `vp-exit ${scenario.exit === 0 ? 'ok' : 'no'}`;
       noteEl.textContent = t(scenario.noteKey);
 
       clearInterval(typingTimer);
+      typingTimer = 0;
       outEl.replaceChildren();
+
+      if (currentFormat === 'json') {
+        const span = document.createElement('span');
+        span.className = scenario.exit === 0
+          ? (scenario.tier === 'pinned' ? 't-pinned' : 't-signed')
+          : 't-refused';
+        span.textContent = JSON.stringify({
+          file: scenario.file,
+          tier: scenario.tier,
+          verified: scenario.verified,
+          exit_code: scenario.exit,
+          reason: scenario.reason,
+          sha256: scenario.sha256,
+          ...(scenario.key ? { key_fingerprint: scenario.key } : {}),
+        }, null, 2);
+        outEl.appendChild(span);
+        return;
+      }
+
       const spans = scenario.lines.map(([cls, text]) => {
         const span = document.createElement('span');
         if (cls) span.className = cls;
@@ -446,6 +445,9 @@
       button.addEventListener('click', () => show(button.dataset.vp));
       button.addEventListener('mouseenter', () => show(button.dataset.vp));
     });
+    fmtButtons.forEach(button => {
+      button.addEventListener('click', () => show(currentKey, button.dataset.vpFmt));
+    });
 
     return {
       start: () => show('signed'),
@@ -458,6 +460,7 @@
     const demo = $('.demo[data-demo="precoafiado"]');
     const input = $('[data-pa-input]', demo);
     const resultEl = $('[data-pa-result]', demo);
+    const idleEl = $('[data-pa-idle]', demo);
     const bodyEl = $('[data-pa-body]', demo);
     const header0 = $('[data-pa-h="0"]', demo);
     const header1 = $('[data-pa-h="1"]', demo);
@@ -492,10 +495,12 @@
       if (!raw) {
         resultEl.hidden = true;
         delete resultEl.dataset.state;
+        if (idleEl) idleEl.hidden = false;
         return;
       }
       const price = parsePrice(raw);
       resultEl.hidden = false;
+      if (idleEl) idleEl.hidden = true;
       if (!Number.isFinite(price) || price <= 0) {
         resultEl.dataset.state = 'erro';
         resultEl.textContent = t('proj.demo.preco.err');

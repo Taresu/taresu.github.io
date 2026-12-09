@@ -15,12 +15,13 @@ test('project media stays small and self-hosted', () => {
   const guide2achieve = ['notification-still.png', 'notification.gif', 'trophy-room.webp', 'panel.webp',
     'bronze.png', 'silver.png', 'gold.png', 'platinum.png'].map(name => `assets/guide2achieve/${name}`);
   const thumbs = PROJECT_IDS.map(id => `assets/projects/thumb-${id}.webp`);
-  const files = [...guide2achieve, ...thumbs, 'assets/projects/preco-logo.webp',
+  const files = [...guide2achieve, ...thumbs, 'assets/projects/ainjection-madruga.webp', 'assets/projects/preco-logo.webp',
     'assets/fonts/poppins-latin-600.woff2', 'assets/fonts/poppins-latin-800.woff2', 'assets/fonts/OFL-Poppins.txt'];
 
   const missing = files.filter(file => !existsSync(fromRoot(file)));
   assert.deepEqual(missing, [], 'every project media file must exist');
 
+  assert.ok(kib('assets/projects/ainjection-madruga.webp') <= 80, 'the AInjection Madruga visual must be at most 80 KB');
   assert.ok(kib('assets/projects/preco-logo.webp') <= 40, 'the Preço Afiado logo must be at most 40 KB');
   for (const thumb of thumbs) assert.ok(kib(thumb) <= 12, `${thumb} must be at most 12 KB`);
   assert.ok(kib('assets/guide2achieve/notification.gif') <= 600, 'the notification GIF must be at most 600 KB');
@@ -109,7 +110,7 @@ test('public docs list every project and the licence split', () => {
   const indexMd = read('index.md');
   const requiredNames = [
     /40 Years of Phishing/i,
-    /shark/i,
+    /Anti-Phishing Challenge/i,
     /AInjection/,
     /Guide2Achieve/,
     /VeriPkg/,

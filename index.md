@@ -61,17 +61,17 @@ A cybersecurity education intervention on Portal Sophia-CT. A short course with 
 
 **Links:** [Interactive journey](https://thales-salata.dev/phishing/) · [Research PDF](https://thales-salata.dev/assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf) · [Short course (Sophia-CT login)](https://sophia.ct.utfpr.edu.br/course/view.php?id=118)
 
-#### [Shark challenge](https://thales-salata.dev/phishing/desafio/) (Game · VESPAS · Open source · MIT)
+#### [Anti-Phishing Challenge](https://thales-salata.dev/phishing/desafio/) (Game · VESPAS · Open source · MIT)
 *Tags: Phishing, Typosquatting, JavaScript*
 
-A game with five pairs of links where you spot the fake one. From typosquatting to masked links, every round explains the technique behind it. Built for the VESPAS booth at Tecnológica 2026, the UTFPR course fair.
+An interactive game with five rounds where you tell the legitimate link from the fake one — covering typosquatting, suspicious subdomains, misleading parameters and masked links, with an instant explanation of each technique. Built for the VESPAS booth at Tecnológica 2026, the UTFPR course fair.
 
 **Play it:** https://thales-salata.dev/phishing/desafio/
 
 #### [AInjection](https://thales-salata.dev/ainjection/) (CTF · VESPAS · Playable online)
 *Tags: CTF, Prompt Injection, OWASP Top 10, OWASP GenAI Top 10, Trust Boundaries, MITRE ATT&CK, TypeScript, GitHub*
 
-A CTF challenge on prompt injection in LLM applications, developed for the VESPAS 2026 CTF (UTFPR): levels with an AI assistant, exploring trust boundaries and the OWASP GenAI Top 10, with a practice version you can play online.
+Prompt injection CTF built for VESPAS CTF 2026 (UTFPR) in the theme of Vila do Chaves. Levels starring MadrugaBot test system prompt leaks, role-playing overrides and trust boundaries from the OWASP GenAI Top 10, with a practice version you can play online.
 
 **Showcase & play:** https://thales-salata.dev/#project-ainjection · https://thales-salata.dev/ainjection/
 
@@ -80,14 +80,14 @@ A CTF challenge on prompt injection in LLM applications, developed for the VESPA
 #### [Guide2Achieve](https://github.com/Taresu/Guide2Achieve) (Python · Linux · Open source · MIT)
 *Tags: Python, Linux, X11*
 
-Every Steam achievement becomes a trophy, on top of the game. Reads the files Steam writes, without injecting code into games; global rarity decides bronze, silver or gold. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
 
 **Repository:** https://github.com/Taresu/Guide2Achieve
 
 #### [VeriPkg](https://veripkg.thales-salata.dev/) (Go · CLI · Open source · MIT)
 *Tags: Go, Supply Chain Security, OpenPGP, SHA-256*
 
-Verifies files downloaded outside the package manager. Checks them against trusted sources: an OpenPGP signature or a pinned hash, with no runtime dependencies. Every check reports the trust tier it actually proved.
+Verifies installers downloaded outside the package manager (`curl | bash`, `.deb`, binaries). Checks them against trusted sources — OpenPGP signatures or pinned SHA-256 hashes — with no runtime dependencies, enforces minimum trust tiers and reports why each check passed or failed. Includes an interactive WASM playground on its page.
 
 **Landing page & simulator:** https://veripkg.thales-salata.dev/ · **Repository:** https://github.com/Taresu/veripkg
 
@@ -96,7 +96,7 @@ Verifies files downloaded outside the package manager. Checks them against trust
 #### [Preço Afiado](https://precoafiado.com.br/) (Possamai Software Studio · Public site)
 *Tags: Python, SQLite, Astro, Cloudflare Workers, Pagefind*
 
-Independent, sourced guides and analyses of whey protein and creatine. Data only from the label or official sources, lab-report status, side-by-side comparison and a real-cost calculator — live, with 239 products analyzed. My role: concept, data curation, backend, frontend and deploy.
+Independent, sourced guides and analyses of whey protein and creatine. Uses data only from the label or official sources — no brand pays to appear — with lab-report status, side-by-side comparison and a real-cost calculator (239 products analyzed). My role: concept, data curation, backend, frontend and deploy.
 
 **Site:** https://precoafiado.com.br/
 
