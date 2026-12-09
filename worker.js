@@ -45,22 +45,49 @@ function appendVary(headers, value) {
 }
 
 // Apps served under a subpath, each by its own Worker (service binding).
-// The app sets its own CSP; only missing baseline headers are added here.
+// They share this origin, so the proxy keeps them inside their own path:
+// only their own cookies go in, only cookies scoped to their path come out,
+// baseline headers are always enforced and service-worker scope cannot widen.
+// The app may set its own CSP; the site CSP applies when it sets none.
 const SUBPATH_SERVICES = Object.freeze({
-  '/ainjection': 'AINJECTION',
+  '/ainjection': { binding: 'AINJECTION', cookiePrefix: 'ainj_' },
 });
 
 function matchSubpathService(pathname) {
-  for (const [prefix, binding] of Object.entries(SUBPATH_SERVICES)) {
-    if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return binding;
+  for (const [prefix, service] of Object.entries(SUBPATH_SERVICES)) {
+    if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return { prefix, ...service };
   }
   return null;
 }
 
-function withBaselineHeaders(response) {
+function forwardRequest(request, cookiePrefix) {
+  const forwarded = new Request(request);
+  forwarded.headers.delete('Authorization');
+  const cookies = (request.headers.get('Cookie') || '')
+    .split(';')
+    .map(part => part.trim())
+    .filter(part => part.startsWith(cookiePrefix));
+  if (cookies.length) forwarded.headers.set('Cookie', cookies.join('; '));
+  else forwarded.headers.delete('Cookie');
+  return forwarded;
+}
+
+function cookieStaysInPath(setCookie, prefix) {
+  const path = setCookie.match(/;\s*path=([^;]*)/i)?.[1]?.trim();
+  return Boolean(path) && path.startsWith(`${prefix}/`);
+}
+
+function secureSubpathResponse(response, prefix) {
   const proxied = new Response(response.body, response);
+  const setCookies = proxied.headers.getSetCookie();
+  proxied.headers.delete('Set-Cookie');
+  for (const cookie of setCookies) {
+    if (cookieStaysInPath(cookie, prefix)) proxied.headers.append('Set-Cookie', cookie);
+  }
+  proxied.headers.delete('Service-Worker-Allowed');
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
-    if (!proxied.headers.has(name)) proxied.headers.set(name, value);
+    if (name === 'Content-Security-Policy' && proxied.headers.has(name)) continue;
+    proxied.headers.set(name, value);
   }
   return proxied;
 }
@@ -69,11 +96,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    const binding = matchSubpathService(url.pathname);
-    if (binding) {
-      const service = env[binding];
+    const subpath = matchSubpathService(url.pathname);
+    if (subpath) {
+      const service = env[subpath.binding];
       if (!service) return secureResponse(new Response('Service unavailable', { status: 503 }));
-      return withBaselineHeaders(await service.fetch(request));
+      const response = await service.fetch(forwardRequest(request, subpath.cookiePrefix));
+      return secureSubpathResponse(response, subpath.prefix);
     }
     const accept = request.headers.get('Accept') || '';
 

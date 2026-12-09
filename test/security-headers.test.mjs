@@ -208,3 +208,39 @@ test('wrangler routes /ainjection through the Worker and binds its service', () 
   assert.match(config, /run_worker_first = \[[^\]]*"\/ainjection", "\/ainjection\/\*"/);
   assert.match(config, /\[\[services\]\]\s*\nbinding = "AINJECTION"\s*\nservice = "ainjection"/);
 });
+
+test('subpath proxy keeps the app inside its path', async () => {
+  let seen;
+  const env = {
+    ...createAssetEnvironment(),
+    AINJECTION: {
+      async fetch(request) {
+        seen = request;
+        const headers = new Headers({
+          'X-Frame-Options': 'SAMEORIGIN',
+          'Service-Worker-Allowed': '/',
+        });
+        headers.append('Set-Cookie', 'ainj_session=ok; Path=/ainjection/; HttpOnly; Secure; SameSite=Strict');
+        headers.append('Set-Cookie', 'evil=1; Path=/; Secure');
+        headers.append('Set-Cookie', 'nopath=1; Secure');
+        return new Response('app', { headers });
+      },
+    },
+  };
+
+  const response = await worker.fetch(
+    new Request('https://thales-salata.dev/ainjection/api/session', {
+      headers: { Cookie: 'lang=en; ainj_session=abc; other=1', Authorization: 'Bearer x' },
+    }),
+    env,
+  );
+
+  assert.equal(seen.headers.get('cookie'), 'ainj_session=abc');
+  assert.equal(seen.headers.get('authorization'), null);
+  assert.deepEqual(response.headers.getSetCookie(), [
+    'ainj_session=ok; Path=/ainjection/; HttpOnly; Secure; SameSite=Strict',
+  ]);
+  assert.equal(response.headers.get('service-worker-allowed'), null);
+  assert.equal(response.headers.get('x-frame-options'), 'DENY');
+  assert.ok(response.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"));
+});
