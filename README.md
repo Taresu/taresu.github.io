@@ -19,7 +19,7 @@ On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado
 
 ### Academic & outreach
 
-#### Phishing through time (`OER · CC BY 4.0`)
+#### 40 Years of Phishing (`OER · CC BY 4.0`)
 
 A cybersecurity education intervention on Portal Sophia-CT. A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK — 9.5 committee grade and a poster accepted at VESPAS' Con 26.
 

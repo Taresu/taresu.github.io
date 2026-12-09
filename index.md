@@ -54,7 +54,7 @@ Supported IT operations at the FIS Competence Center, handling operational routi
 
 ### Academic & outreach
 
-#### [Phishing through time](https://thales-salata.dev/phishing/) (Final paper · UTFPR, 2026 · OER · CC BY 4.0)
+#### [40 Years of Phishing](https://thales-salata.dev/phishing/) (Final paper · MOOC · UTFPR, 2026 · OER · CC BY 4.0)
 *Tags: Phishing, MOOC, MITRE ATT&CK, Generative AI, Mixed methods*
 
 A cybersecurity education intervention on Portal Sophia-CT. A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted at VESPAS' Con 26 (10 Nov 2026). Final committee grade: 9.5.

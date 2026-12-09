@@ -73,7 +73,7 @@
         "subjectOf": [
           {
             "@type": "LearningResource",
-            "name": "Phishing ao longo do tempo",
+            "name": "40 Anos de Phishing",
             "url": "https://thales-salata.dev/phishing/",
             "description": "Intervenção educativa em cibersegurança no Portal Sophia-CT.",
             "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -989,9 +989,9 @@
   .pv-spine, .pv-rail-status, .pv-arrow { display: none; }
   .pv-rail { display: grid; gap: 24px; }
   .pv-proj { min-width: 0; border: 1px solid #1E2A3A; border-radius: 16px; background: #0E1420; overflow: hidden; }
-  .pv-proj .demo:empty { display: none; }
+  .pv-proj .demo:empty, #projetos:not([data-vitrine-ready]) .pv-proj .demo { display: none; }
   .pv-proj .info { padding: 22px 24px 24px; }
-  .pv-proj .demo:not(:empty) + .info { border-top: 1px solid #1E2A3A; }
+  #projetos[data-vitrine-ready] .pv-proj .demo:not(:empty) + .info { border-top: 1px solid #1E2A3A; }
   .pv-proj .kind { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 500 10.5px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #C4B5FD; }
   .pv-proj h3 { margin: 0; font: 600 22px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #EDF1F7; }
   .pv-proj .role { margin: 4px 0 0; font: 400 12px 'JetBrains Mono', monospace; color: #8B98AC; }
@@ -1042,7 +1042,7 @@
   .pv-arrow:hover, .pv-arrow:focus-visible { color: #00FF87; border-color: #00FF87; outline: none; }
   .pv-prev { left: -17px; } .pv-next { right: -17px; }
   @media (min-width: 901px) {
-    #projetos[data-vitrine-ready] .pv { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; }
+    #projetos[data-vitrine-ready] .pv { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; }
     #projetos[data-vitrine-ready] .pv-spine { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 96px; }
     #projetos[data-vitrine-ready] .pv-stage { position: relative; min-width: 0; }
     #projetos[data-vitrine-ready] .pv-rail { gap: 0; }
@@ -1821,7 +1821,7 @@
     <div class="pv" data-vitrine>
       <nav class="pv-spine" aria-label="Lista de projetos" data-i18n-aria-label="proj.spineLabel" data-spine>
         <p class="pv-spine-group" data-spine-group="academic" data-i18n="proj.group.academic">Acadêmico e extensão</p>
-        <button type="button" class="pv-spine-item" data-project-target="tcc" aria-controls="project-tcc"><span class="pv-thumb thumb-tcc" aria-hidden="true"></span><span><b data-i18n="proj.tcc.name">Phishing ao longo do tempo</b><small data-i18n="proj.tcc.sub">TCC · UTFPR</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="tcc" aria-controls="project-tcc"><span class="pv-thumb thumb-tcc" aria-hidden="true"></span><span><b data-i18n="proj.tcc.name">40 Anos de Phishing</b><small data-i18n="proj.tcc.sub">TCC · Minicurso · UTFPR</small></span></button>
         <button type="button" class="pv-spine-item" data-project-target="tubarao" aria-controls="project-tubarao"><span class="pv-thumb thumb-tubarao" aria-hidden="true"></span><span><b data-i18n="proj.tubarao.name">Desafio do tubarão</b><small data-i18n="proj.tubarao.sub">Jogo · VESPAS</small></span></button>
         <button type="button" class="pv-spine-item" data-project-target="ainjection" aria-controls="project-ainjection"><span class="pv-thumb thumb-ainjection" aria-hidden="true"></span><span><b data-i18n="proj.ainjection.name">AInjection</b><small data-i18n="proj.ainjection.sub">CTF · VESPAS</small></span></button>
         <p class="pv-spine-group" data-spine-group="personal" data-i18n="proj.group.personal">Pessoais</p>
@@ -1842,7 +1842,7 @@
       <div class="pv-stage" data-stage>
         <div class="pv-rail" data-rail>
 
-          <!-- Phishing ao longo do tempo (TCC) -->
+          <!-- 40 Anos de Phishing (TCC) -->
           <article id="project-tcc" class="pv-proj" data-project="tcc" data-group="academic" tabindex="-1">
             <div class="demo demo-tcc" data-demo="tcc">
               <svg class="tcc-scene" viewBox="-105 -52 243 213" role="img" aria-label="Cena da época escolhida" data-i18n-aria-label="proj.demo.tcc.sceneLabel" data-tcc-scene></svg>
@@ -1851,7 +1851,7 @@
             </div>
             <div class="info">
               <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="graduation-cap" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-graduation-cap"></use></svg><span data-i18n="proj.badge.rea">REA · CC BY 4.0</span></p>
-              <h3 data-i18n="proj.tcc.name">Phishing ao longo do tempo</h3>
+              <h3 data-i18n="proj.tcc.name">40 Anos de Phishing</h3>
               <p class="role" data-i18n="proj.tcc.role">TCC do Curso de Bacharelado em Sistemas de Informação · UTFPR · 2026</p>
               <p class="pv-fulltitle" data-i18n="proj.tcc.t">Educação em Cibersegurança: uma abordagem holística para a compreensão do phishing multifacetado e seus desdobramentos no ecossistema digital</p>
               <dl class="tldr">
@@ -1948,7 +1948,7 @@
               </div>
             </div>
             <div class="info">
-              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="flag" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-flag"></use></svg><span data-i18n="proj.badge.playable">Jogável online</span></p>
+              <p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="flag" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-flag"></use></svg><span data-challenge-badge data-i18n="proj.badge.playable">Jogável online</span></p>
               <h3 data-i18n="proj.ainjection.name">AInjection</h3>
               <p class="role" data-i18n="proj.ainjection.role">Desenvolvi para o CTF 2026 do VESPAS (UTFPR)</p>
               <dl class="tldr">
@@ -2589,7 +2589,7 @@
         'proj.group.academic': 'Acadêmico e extensão', 'proj.group.personal': 'Pessoais', 'proj.group.orgs': 'Para organizações',
         'proj.badge.rea': 'REA · CC BY 4.0', 'proj.badge.mit': 'Open source · MIT', 'proj.badge.playable': 'Jogável online', 'proj.badge.public': 'Site público', 'proj.badge.internal': 'Interno',
         'proj.dl.what': 'o que é', 'proj.dl.how': 'como', 'proj.dl.result': 'resultado', 'proj.dl.practice': 'na prática', 'proj.dl.where': 'onde roda',
-        'proj.tcc.name': 'Phishing ao longo do tempo', 'proj.tcc.sub': 'TCC · UTFPR', 'proj.tcc.role': 'TCC do Curso de Bacharelado em Sistemas de Informação · UTFPR · 2026',
+        'proj.tcc.name': '40 Anos de Phishing', 'proj.tcc.sub': 'TCC · Minicurso · UTFPR', 'proj.tcc.role': 'TCC do Curso de Bacharelado em Sistemas de Informação · UTFPR · 2026',
         'proj.tcc.t': 'Educação em Cibersegurança: uma abordagem holística para a compreensão do phishing multifacetado e seus desdobramentos no ecossistema digital',
         'proj.tcc.what': 'Intervenção educativa em cibersegurança no Portal Sophia-CT.',
         'proj.tcc.how': 'Minicurso com narrativa histórica, atividades práticas e simulações de phishing mapeadas ao MITRE ATT&CK.',
@@ -2798,7 +2798,7 @@
         'proj.group.academic': 'Academic & outreach', 'proj.group.personal': 'Personal', 'proj.group.orgs': 'For organizations',
         'proj.badge.rea': 'OER · CC BY 4.0', 'proj.badge.mit': 'Open source · MIT', 'proj.badge.playable': 'Playable online', 'proj.badge.public': 'Public site', 'proj.badge.internal': 'Internal',
         'proj.dl.what': 'what it is', 'proj.dl.how': 'how', 'proj.dl.result': 'result', 'proj.dl.practice': 'in practice', 'proj.dl.where': 'where it runs',
-        'proj.tcc.name': 'Phishing through time', 'proj.tcc.sub': 'Final paper · UTFPR', 'proj.tcc.role': 'B.Sc. in Information Systems final paper · UTFPR · 2026',
+        'proj.tcc.name': '40 Years of Phishing', 'proj.tcc.sub': 'Final paper · MOOC · UTFPR', 'proj.tcc.role': 'B.Sc. in Information Systems final paper · UTFPR · 2026',
         'proj.tcc.t': 'Education in Cybersecurity: a holistic approach to understanding multifaceted phishing and its implications in the digital ecosystem',
         'proj.tcc.what': 'A cybersecurity education intervention on Portal Sophia-CT.',
         'proj.tcc.how': 'A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK.',
@@ -4401,9 +4401,9 @@
             inputSchema: { type: 'object', properties: {} },
             execute: async () => ({
               projects: [
-                { name: 'Phishing through time — Education in Cybersecurity (final paper)', group: 'Academic & outreach', license: 'CC BY 4.0', year: 2026, url: 'https://thales-salata.dev/phishing/', grade: 9.5, description: 'A cybersecurity education intervention on Portal Sophia-CT: a short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted for VESPAS\' Con 26.' },
-                { name: 'Shark challenge', group: 'Academic & outreach', license: 'MIT', url: 'https://thales-salata.dev/phishing/desafio/', stack: ['JavaScript'], description: 'A game with five pairs of links where you spot the fake one, built for the VESPAS booth at Tecnológica 2026.' },
-                { name: 'AInjection', group: 'Academic & outreach', url: 'https://thales-salata.dev/ainjection/', description: 'A CTF challenge on prompt injection in LLM applications, developed for the VESPAS 2026 CTF; a practice version is playable online.' },
+                { name: '40 Years of Phishing — Education in Cybersecurity (final paper)', group: 'Academic & outreach', license: 'CC BY 4.0', year: 2026, url: 'https://thales-salata.dev/phishing/', grade: 9.5, description: 'A cybersecurity education intervention on Portal Sophia-CT: a short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted for VESPAS\' Con 26.' },
+                { name: 'Shark challenge', group: 'Academic & outreach', license: 'MIT', url: 'https://thales-salata.dev/phishing/desafio/', stack: ['Phishing', 'Typosquatting', 'JavaScript'], description: 'A game with five pairs of links where you spot the fake one, built for the VESPAS booth at Tecnológica 2026.' },
+                { name: 'AInjection', group: 'Academic & outreach', url: 'https://thales-salata.dev/ainjection/', stack: ['CTF', 'Prompt Injection', 'OWASP Top 10', 'OWASP GenAI Top 10', 'Trust Boundaries', 'MITRE ATT&CK', 'TypeScript'], description: 'A CTF challenge on prompt injection in LLM applications, developed for the VESPAS 2026 CTF; a practice version is playable online.' },
                 { name: 'Guide2Achieve', group: 'Personal', license: 'MIT', url: 'https://github.com/Taresu/Guide2Achieve', stack: ['Python', 'Linux', 'X11'], description: 'Every Steam achievement becomes a trophy, on top of the game. Linux with X11; v0.2.0 pre-release.' },
                 { name: 'VeriPkg', group: 'Personal', license: 'MIT', url: 'https://veripkg.thales-salata.dev/', stack: ['Go', 'OpenPGP', 'SHA-256'], description: 'Dependency-free Go CLI that verifies files downloaded outside the package manager and reports the trust tier of every result.' },
                 { name: 'Preço Afiado', group: 'For organizations', url: 'https://precoafiado.com.br/', stack: ['Python', 'SQLite', 'Astro', 'Cloudflare Workers', 'Pagefind'], description: 'Independent, sourced guides and analyses of whey protein and creatine, with 239 products analyzed. Role: concept, data curation, backend, frontend and deploy (Possamai Software Studio).' },

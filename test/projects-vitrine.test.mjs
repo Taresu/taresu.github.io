@@ -108,7 +108,7 @@ test('public docs list every project and the licence split', () => {
   const readme = read('README.md');
   const indexMd = read('index.md');
   const requiredNames = [
-    /Phishing through time/i,
+    /40 Years of Phishing/i,
     /shark/i,
     /AInjection/,
     /Guide2Achieve/,

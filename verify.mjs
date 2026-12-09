@@ -149,6 +149,7 @@ results.profile = await page.evaluate(() => ({
     document.querySelector(`[data-project="${name}"] dl`)?.textContent.trim().split(/\s+/).length,
   ])),
   vespasChallenge: {
+    badgePresent: Boolean(document.querySelector('[data-project="ainjection"] [data-challenge-badge]')),
     playLink: document.querySelector('[data-project="ainjection"] [data-ainjection-link]')?.href,
     playLabel: document.querySelector('[data-project="ainjection"] [data-ainjection-link]')?.textContent.trim(),
     summary: document.querySelector('[data-project="ainjection"] dl')?.textContent.replace(/\s+/g, ' ').trim(),
@@ -1699,7 +1700,8 @@ const assertions = [
     'the AInjection project includes linked OWASP Top 10, MITRE ATT&CK and GitHub tags',
   ],
   [
-    results.profile.vespasChallenge.role?.includes('CTF 2026 do VESPAS') &&
+    results.profile.vespasChallenge.badgePresent &&
+      results.profile.vespasChallenge.role?.includes('CTF 2026 do VESPAS') &&
       results.profile.vespasChallenge.playLink === `${BASE}/ainjection/` &&
       results.profile.vespasChallenge.playLabel?.startsWith('Jogar o AInjection') &&
       ['OWASP GenAI Top 10', 'prompt injection', 'trust boundaries', 'aplicações com LLM']
@@ -1732,7 +1734,7 @@ const assertions = [
     'all 123 experience, project and skill chips are safe external documentation links without nested interactions',
   ],
   [
-    results.profile.tcc.title === 'Phishing ao longo do tempo' &&
+    results.profile.tcc.title === '40 Anos de Phishing' &&
       results.profile.tcc.fullTitle?.includes('Educação em Cibersegurança') &&
       results.profile.tcc.summary?.includes('Portal Sophia-CT') &&
       results.profile.tcc.summary?.includes("VESPAS' Con 26") &&
@@ -2005,7 +2007,7 @@ const assertions = [
   ],
   [
     [
-      'Phishing through time', 'Education in Cybersecurity', 'cybersecurity education intervention', 'Portal Sophia-CT',
+      '40 Years of Phishing', 'Education in Cybersecurity', 'cybersecurity education intervention', 'Portal Sophia-CT',
       "VESPAS' Con 26", 'poster accepted', 'Generative AI', 'Mixed methods', 'Access short course', 'Sophia-CT login',
     ].every(text => results.en.tcc?.includes(text)),
     'the TCC content, course access and technical labels are translated in the English portfolio',
