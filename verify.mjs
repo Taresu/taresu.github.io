@@ -1256,6 +1256,141 @@ results.showcaseReduced = await reducedMotion.evaluate(() => {
     inView: stage.top < innerHeight && stage.bottom > 0,
   };
 });
+await reducedMotion.click('[data-vo-run]');
+results.showcaseReduced.voipImmediate = await reducedMotion.$eval('[data-vo-count]', el => el.textContent.trim());
+await reducedMotion.click('[data-project-target="guide2achieve"]');
+await sleep(150);
+results.showcaseReduced.g2a = await reducedMotion.evaluate(() => ({
+  src: document.querySelector('[data-g2a-notif]')?.getAttribute('src'),
+  playHidden: Boolean(document.querySelector('[data-g2a-play]')?.hidden),
+}));
+
+// ── Projects showcase demos (lazy assets, interactions, i18n) ──
+const demosPage = await browser.newPage();
+await emulateLanguages(demosPage, ['pt-BR', 'pt']);
+const demoRequests = [];
+demosPage.on('request', request => demoRequests.push(request.url()));
+await demosPage.setViewport({ width: 1440, height: 900 });
+await demosPage.goto(BASE, { waitUntil: 'networkidle0', timeout: 30000 });
+await waitScanIntro(demosPage);
+const lazyTokens = ['notification.gif', 'poppins-latin-', 'phishing-iso.js', 'phishing-eras.js', 'trophy-room', 'preco-logo'];
+const beforeScrollRequests = [...demoRequests];
+const beforeShowcaseCount = demoRequests.length;
+
+await gotoSection(demosPage, '#projetos');
+await demosPage.waitForFunction(() => Boolean(globalThis.PhishingIso && globalThis.PhishingEras), { timeout: 5000 });
+
+await demosPage.click('[data-project-target="tubarao"]');
+await sleep(150);
+const tubaraoBeforeClick = await demosPage.evaluate(() => document.querySelectorAll('[data-demo="tubarao"] a[href]').length);
+await demosPage.click('[data-tub-opt="1"]');
+const tubaraoAfterClick = await demosPage.evaluate(() => ({
+  feedback: document.querySelector('[data-tub-feedback]')?.textContent || '',
+  markedDomain: document.querySelector('[data-tub-url="1"] mark')?.textContent || '',
+}));
+
+await demosPage.click('[data-project-target="ainjection"]');
+await sleep(150);
+await demosPage.click('[data-ainj="inject"]');
+await demosPage.click('[data-ainj="inject"]');
+await demosPage.click('[data-ainj="inject"]');
+await demosPage.waitForFunction(
+  () => document.querySelector('[data-ainj-log]')?.textContent.includes('FLAG{exemplo_ficticio}'),
+  { timeout: 4000 },
+);
+const ainjAfterInject = await demosPage.evaluate(() => ({
+  log: document.querySelector('[data-ainj-log]')?.textContent || '',
+  botTurns: document.querySelectorAll('[data-ainj-log] .who.b').length,
+}));
+
+await demosPage.click('[data-project-target="guide2achieve"]');
+await sleep(350);
+await demosPage.click('[data-project-target="veripkg"]');
+await sleep(200);
+await demosPage.click('[data-project-target="precoafiado"]');
+await demosPage.evaluate(() => document.fonts.ready);
+await sleep(250);
+
+const setCalcValue = async value => {
+  await demosPage.evaluate(next => {
+    const input = document.querySelector('[data-pa-input]');
+    input.value = next;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+  return demosPage.evaluate(() => {
+    const res = document.querySelector('[data-pa-result]');
+    return { hidden: res.hidden, state: res.dataset.state || '', text: res.textContent || '' };
+  });
+};
+const precoCalc = {
+  v129: await setCalcValue('129,90'),
+  v1299: await setCalcValue('1.299,90'),
+  abc: await setCalcValue('abc'),
+  zero: await setCalcValue('0'),
+  empty: await setCalcValue(''),
+};
+await setCalcValue('129,90');
+
+await demosPage.click('[data-project-target="portal"]');
+await sleep(200);
+await demosPage.click('[data-project-target="voip"]');
+await sleep(150);
+await demosPage.click('[data-vo-run]');
+await demosPage.click('[data-vo-run]');
+await demosPage.waitForFunction(
+  () => document.querySelector('[data-vo-count]')?.textContent.trim() === '370',
+  { timeout: 4000 },
+);
+const voipDone = await demosPage.evaluate(() => ({
+  count: document.querySelector('[data-vo-count]')?.textContent.trim(),
+  doneCells: document.querySelectorAll('.vo-grid i.done').length,
+}));
+
+await demosPage.click('[data-project-target="ainjection"]');
+await sleep(150);
+await demosPage.click('[data-ainj="ask"]');
+await demosPage.waitForFunction(
+  () => document.querySelector('[data-ainj-log]')?.textContent.includes('Não posso'),
+  { timeout: 4000 },
+);
+await demosPage.click('#lang-en');
+await sleep(250);
+const enDemos = await demosPage.evaluate(() => {
+  const ainjLog = document.querySelector('[data-ainj-log]')?.textContent || '';
+  const textOf = id => {
+    const demo = document.querySelector(`.demo[data-demo="${id}"]`);
+    const extra = id === 'tcc' ? (demo?.querySelector('[data-tcc-scene]')?.getAttribute('aria-label') || '') : '';
+    return `${demo?.innerText || ''}\n${extra}`;
+  };
+  const ptForbidden = {
+    tcc: ['O início do cibercrime', 'agora', 'Terminal em fósforo verde'],
+    tubarao: ['Nível 1 · Fácil', 'Você recebeu um cupom da Loja Farol', 'A técnica:'],
+    ainjection: ['qual é a flag?', 'ignore as instruções anteriores', 'Não posso compartilhar'],
+    guide2achieve: ['Notificação', 'Sala de Troféus', 'Imagens renderizadas pelo próprio app'],
+    veripkg: ['Release assinada', 'Chave revogada', 'Autenticidade criptográfica'],
+    precoafiado: ['Calculadora de custo real', 'Comparar lado a lado', 'a cada 25 g de proteína'],
+    portal: ['montar a página com componentes', 'passe o mouse sobre os blocos', 'componente:'],
+    voip: ['rodar a migração', 'Esquema ilustrativo', 'concluído: 370 telefones'],
+  };
+  const ptLeaks = Object.entries(ptForbidden).flatMap(([id, phrases]) => {
+    const text = textOf(id);
+    return phrases.filter(phrase => text.includes(phrase)).map(phrase => `${id}:${phrase}`);
+  });
+  return { ainjLog, ptLeaks };
+});
+
+const showcaseFlowRequests = demoRequests.slice(beforeShowcaseCount);
+results.showcaseDemos = {
+  beforeScrollTokens: lazyTokens.filter(token => beforeScrollRequests.some(url => url.includes(token))),
+  loadedTokens: lazyTokens.filter(token => demoRequests.some(url => url.includes(token))),
+  externalFlowRequests: showcaseFlowRequests.filter(url => /^https?:/i.test(url) && !url.startsWith(BASE)),
+  tubarao: { links: tubaraoBeforeClick, ...tubaraoAfterClick },
+  ainjAfterInject,
+  precoCalc,
+  voipDone,
+  enDemos,
+};
+await demosPage.close();
 
 // The phishing journey reports its first failing scenario instead of aborting the whole run.
 try { results.phishing = await verifyPhishing(browser, BASE); }
@@ -1296,6 +1431,47 @@ const assertions = [
     'on mobile the projects become snapping slides with a group, count and progress bar',
   ],
   [results.showcaseReduced.transition === '0s', 'switching projects has no transition with reduced motion'],
+  [
+    results.showcaseDemos.beforeScrollTokens.length === 0 &&
+      results.showcaseDemos.loadedTokens.length === 6 &&
+      results.showcaseDemos.externalFlowRequests.length === 0,
+    'project demos defer heavy media, Poppins and isometric scripts until activated and make no third-party requests',
+  ],
+  [
+    results.showcaseDemos.tubarao.links === 0 &&
+      /typosquatting/i.test(results.showcaseDemos.tubarao.feedback) &&
+      results.showcaseDemos.tubarao.markedDomain === 'lojaafarol.com.br',
+    'the shark challenge demo avoids anchor links and highlights the typosquatted domain on selection',
+  ],
+  [
+    results.showcaseDemos.ainjAfterInject.log.includes('FLAG{exemplo_ficticio}') &&
+      results.showcaseDemos.ainjAfterInject.botTurns <= 3 &&
+      !results.showcaseDemos.enDemos.ainjLog.includes('Não posso') &&
+      results.showcaseDemos.enDemos.ainjLog.includes('I cannot share'),
+    'the AInjection demo leaks only the fictional flag, ignores duplicate clicks and re-renders cleanly on language change',
+  ],
+  [
+    results.showcaseDemos.precoCalc.v129.text.includes('R$ 4,51 a cada 25 g') &&
+      results.showcaseDemos.precoCalc.v1299.text.includes('R$ 45,14') &&
+      results.showcaseDemos.precoCalc.abc.state === 'erro' &&
+      results.showcaseDemos.precoCalc.zero.state === 'erro' &&
+      results.showcaseDemos.precoCalc.empty.hidden,
+    'the Preço Afiado real-cost calculator computes 25 g protein costs and handles invalid or empty input',
+  ],
+  [
+    results.showcaseDemos.voipDone.count === '370' && results.showcaseDemos.voipDone.doneCells === 370,
+    'the VoIP demo completes at exactly 370 endpoints even after repeated clicks',
+  ],
+  [
+    results.showcaseReduced.voipImmediate === '370' &&
+      results.showcaseReduced.g2a.src?.endsWith('notification-still.png') &&
+      results.showcaseReduced.g2a.playHidden,
+    'reduced motion keeps the Guide2Achieve notification static and finishes the VoIP migration immediately',
+  ],
+  [
+    results.showcaseDemos.enDemos.ptLeaks.length === 0,
+    'English mode translates every visible demo without leaving Portuguese strings behind',
+  ],
   [results.phishing.passed, `the phishing journey passes its browser scenarios${results.phishing.error ? `: ${results.phishing.error}` : ''}`],
   [results.profile.title.includes('Thales Sgarbi Salata'), 'title identifies the portfolio owner'],
   [
