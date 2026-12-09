@@ -269,3 +269,49 @@ test('the Pages build contains only published site artifacts', () => {
   assert.equal(deployedFiles.some(file => file.startsWith('docs')), false);
   assert.equal(deployedFiles.includes('wrangler.toml'), false);
 });
+
+// Groups robots.txt lines by user-agent, following RFC 9309: consecutive
+// User-agent lines share the rules that follow them.
+function robotsGroups(text) {
+  const groups = [];
+  let current = null;
+  let lastWasAgent = false;
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/#.*/, '').trim();
+    if (!line) continue;
+    const [field, ...rest] = line.split(':');
+    const key = field.trim().toLowerCase();
+    const value = rest.join(':').trim();
+    if (key === 'user-agent') {
+      if (!lastWasAgent) { current = { agents: [], rules: [] }; groups.push(current); }
+      current.agents.push(value.toLowerCase());
+      lastWasAgent = true;
+    } else {
+      if (current && key !== 'sitemap') current.rules.push(`${key}: ${value}`);
+      lastWasAgent = false;
+    }
+  }
+  return groups;
+}
+
+test('robots.txt welcomes search and AI answers but refuses AI training', () => {
+  const groups = robotsGroups(readFileSync(path.join(projectRoot, 'robots.txt'), 'utf8'));
+  const rulesFor = agent => groups.find(group => group.agents.includes(agent.toLowerCase()))?.rules ?? null;
+
+  const everyone = rulesFor('*');
+  assert.ok(everyone, 'a default group must exist');
+  assert.ok(everyone.includes('allow: /'));
+  assert.ok(
+    everyone.includes('content-signal: search=yes, ai-input=yes, ai-train=no'),
+    'the content signal must sit in the default group, where crawlers read it',
+  );
+
+  for (const trainer of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'meta-externalagent']) {
+    assert.deepEqual(rulesFor(trainer), ['disallow: /'], `${trainer} collects training data and must be disallowed`);
+  }
+
+  for (const answerer of ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot']) {
+    const rules = rulesFor(answerer);
+    assert.ok(rules === null || !rules.includes('disallow: /'), `${answerer} serves search or answers and must stay allowed`);
+  }
+});
