@@ -818,10 +818,10 @@ if (started) {
   // cue cooldown — wait >800ms to ensure the initial top motif cooldown has expired
   await sleep(1000);
   const cueCountBefore = await audioPage.$eval('[data-ambient-player]', node => Number(node.dataset.cueCount));
-  await audioPage.hover('[data-project="tcc"]');
+  await audioPage.hover('[data-project-target="tcc"]');
   await sleep(50);
   const firstCueCount = await audioPage.$eval('[data-ambient-player]', node => Number(node.dataset.cueCount));
-  await audioPage.hover('[data-project="veripkg"]');
+  await audioPage.hover('[data-project-target="veripkg"]');
   await sleep(50);
   const cooledCueCount = await audioPage.$eval('[data-ambient-player]', node => Number(node.dataset.cueCount));
   await sleep(850);
@@ -1147,6 +1147,116 @@ results.reducedMotionAmbientPlayer = await reducedMotion.evaluate(() => {
   };
 });
 
+// ── Projects showcase navigation ──
+const activeProject = target => target.evaluate(() => {
+  const active = [...document.querySelectorAll('#projetos article.is-active')];
+  return active.length === 1 ? active[0].dataset.project : `${active.length} active`;
+});
+const waitScanIntro = target => target.waitForFunction(() => {
+  const intro = document.querySelector('#scan-intro');
+  return !intro || intro.hidden || intro.classList.contains('done');
+}, { timeout: 15000 }).catch(() => {});
+const showcase = await browser.newPage();
+await showcase.setViewport({ width: 1440, height: 900 });
+await showcase.goto(BASE, { waitUntil: 'networkidle0', timeout: 30000 });
+await waitScanIntro(showcase);
+await gotoSection(showcase, '#projetos');
+results.showcase = { initial: await activeProject(showcase) };
+results.showcase.spine = await showcase.evaluate(() => [...document.querySelectorAll('[data-spine] > *')]
+  .map(node => node.matches('[data-spine-group]') ? `#${node.dataset.spineGroup}` : node.dataset.projectTarget));
+results.showcase.hiddenVisible = await showcase.evaluate(() => [...document.querySelectorAll('#projetos article:not(.is-active)')]
+  .filter(card => getComputedStyle(card).visibility === 'visible').length);
+await showcase.hover('[data-project-target="veripkg"]');
+await sleep(250);
+results.showcase.afterHover = await activeProject(showcase);
+await showcase.focus('[data-project-target="veripkg"]');
+await showcase.keyboard.press('ArrowDown');
+await sleep(150);
+results.showcase.afterArrowDown = await activeProject(showcase);
+results.showcase.focusFollows = await showcase.evaluate(() => document.activeElement?.dataset.projectTarget);
+await showcase.focus('[data-project-target="tcc"]');
+await showcase.keyboard.press('ArrowUp');
+await sleep(150);
+results.showcase.afterArrowUpFromFirst = await activeProject(showcase);
+await showcase.click('[data-next]');
+await sleep(150);
+results.showcase.afterNextFromLast = await activeProject(showcase);
+results.showcase.currentMarked = await showcase.evaluate(() =>
+  [...document.querySelectorAll('[data-project-target][aria-current="true"]')].map(item => item.dataset.projectTarget));
+await showcase.focus('[data-project-target="tubarao"]');
+await Promise.all([
+  showcase.waitForNavigation({ timeout: 10000 }).catch(() => null),
+  showcase.keyboard.press('Enter'),
+]);
+results.showcase.enterUrl = showcase.url();
+await showcase.goto(`${BASE}/#project-voip`, { waitUntil: 'networkidle0', timeout: 30000 });
+await sleep(600);
+results.showcase.hashDesktop = {
+  active: await activeProject(showcase),
+  inView: await showcase.evaluate(() => {
+    const rect = document.querySelector('#projetos [data-stage]').getBoundingClientRect();
+    return rect.top < innerHeight && rect.bottom > 0;
+  }),
+};
+await showcase.setViewport({ width: 1024, height: 768 });
+await gotoSection(showcase, '#projetos');
+results.showcase.narrowDesktop = await showcase.evaluate(() => {
+  const cta = document.querySelector('#projetos article.is-active [data-project-link], #projetos article.is-active .cta');
+  cta?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const rect = cta?.getBoundingClientRect();
+  return {
+    noOverflow: document.documentElement.scrollWidth <= innerWidth,
+    ctaInside: Boolean(rect && rect.left >= 0 && rect.right <= innerWidth),
+  };
+});
+await showcase.close();
+
+const showcaseMobile = await browser.newPage();
+await showcaseMobile.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true });
+await showcaseMobile.goto(BASE, { waitUntil: 'networkidle0', timeout: 30000 });
+await gotoSection(showcaseMobile, '#projetos');
+results.showcaseMobile = await showcaseMobile.evaluate(() => ({
+  noOverflow: document.documentElement.scrollWidth <= innerWidth,
+  snap: getComputedStyle(document.querySelector('[data-rail]')).scrollSnapType,
+  spineHidden: getComputedStyle(document.querySelector('[data-spine]')).display === 'none',
+}));
+await showcaseMobile.evaluate(() => {
+  const rail = document.querySelector('[data-rail]');
+  const slides = rail.querySelectorAll('article');
+  rail.scrollTo({ left: slides[2].offsetLeft - rail.offsetLeft - 20, behavior: 'instant' });
+});
+await sleep(600);
+results.showcaseMobile.status = await showcaseMobile.evaluate(() => ({
+  count: document.querySelector('[data-rail-count]')?.textContent.trim(),
+  group: document.querySelector('[data-rail-group]')?.textContent.trim(),
+  expectedGroup: document.querySelector('[data-spine-group="academic"]')?.textContent.trim(),
+  segments: document.querySelectorAll('[data-rail-bar] > *').length,
+}));
+await showcaseMobile.goto(`${BASE}/#project-portal`, { waitUntil: 'networkidle0', timeout: 30000 });
+await sleep(800);
+results.showcaseMobile.hash = await showcaseMobile.evaluate(() => {
+  const rail = document.querySelector('[data-rail]');
+  const slide = document.querySelector('#project-portal').getBoundingClientRect();
+  const railRect = rail.getBoundingClientRect();
+  return {
+    count: document.querySelector('[data-rail-count]')?.textContent.trim(),
+    slideVisible: slide.left >= railRect.left - 2 && slide.left < railRect.left + railRect.width / 2,
+  };
+});
+await showcaseMobile.close();
+
+await reducedMotion.goto(`${BASE}/#project-voip`, { waitUntil: 'networkidle0', timeout: 30000 });
+await sleep(400);
+results.showcaseReduced = await reducedMotion.evaluate(() => {
+  const active = document.querySelector('#projetos article.is-active');
+  const stage = document.querySelector('#projetos [data-stage]').getBoundingClientRect();
+  return {
+    active: active?.dataset.project,
+    transition: active ? getComputedStyle(active).transitionDuration : null,
+    inView: stage.top < innerHeight && stage.bottom > 0,
+  };
+});
+
 // The phishing journey reports its first failing scenario instead of aborting the whole run.
 try { results.phishing = await verifyPhishing(browser, BASE); }
 catch (error) { results.phishing = { passed: false, error: error.message }; }
@@ -1156,6 +1266,36 @@ await browser.close();
 const expectedSkillIcons = ['crosshair', 'shield-check', 'cloud-cog', 'code-xml', 'brain-circuit'];
 
 const assertions = [
+  [
+    results.showcase.initial === 'tcc' && results.showcase.hiddenVisible === 0 &&
+      JSON.stringify(results.showcase.spine) === JSON.stringify(['#academic', 'tcc', 'tubarao', 'ainjection',
+        '#personal', 'guide2achieve', 'veripkg', '#orgs', 'precoafiado', 'portal', 'voip']),
+    'the showcase lists every project, grouped, and shows only the active one',
+  ],
+  [
+    results.showcase.afterHover === 'veripkg' && results.showcase.afterArrowDown === 'precoafiado' &&
+      results.showcase.focusFollows === 'precoafiado' && results.showcase.afterArrowUpFromFirst === 'voip' &&
+      results.showcase.afterNextFromLast === 'tcc' && JSON.stringify(results.showcase.currentMarked) === JSON.stringify(['tcc']),
+    'hover, arrow keys and the next arrow switch projects in a loop and mark the current item',
+  ],
+  [results.showcase.enterUrl === `${BASE}/phishing/desafio/`, 'Enter on a list item opens the project primary link'],
+  [
+    results.showcase.hashDesktop.active === 'voip' && results.showcase.hashDesktop.inView &&
+      results.showcaseMobile.hash.count === '7 / 8' && results.showcaseMobile.hash.slideVisible &&
+      results.showcaseReduced.active === 'voip' && results.showcaseReduced.inView,
+    'project deep links activate and reveal the project on desktop, mobile and with reduced motion',
+  ],
+  [
+    results.showcase.narrowDesktop.noOverflow && results.showcase.narrowDesktop.ctaInside,
+    'the showcase fits a 1024 px viewport with the primary action visible',
+  ],
+  [
+    results.showcaseMobile.noOverflow && results.showcaseMobile.snap.includes('x') && results.showcaseMobile.spineHidden &&
+      results.showcaseMobile.status.count === '3 / 8' && results.showcaseMobile.status.group === results.showcaseMobile.status.expectedGroup &&
+      results.showcaseMobile.status.segments === 8,
+    'on mobile the projects become snapping slides with a group, count and progress bar',
+  ],
+  [results.showcaseReduced.transition === '0s', 'switching projects has no transition with reduced motion'],
   [results.phishing.passed, `the phishing journey passes its browser scenarios${results.phishing.error ? `: ${results.phishing.error}` : ''}`],
   [results.profile.title.includes('Thales Sgarbi Salata'), 'title identifies the portfolio owner'],
   [
