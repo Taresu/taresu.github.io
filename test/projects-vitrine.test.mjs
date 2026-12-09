@@ -103,3 +103,33 @@ test('structured data lists every project', () => {
   assert.equal(byUrl('tcc').license, 'https://creativecommons.org/licenses/by/4.0/');
   for (const id of ['ainjection', 'precoafiado', 'portal', 'voip']) assert.equal(byUrl(id).license, undefined);
 });
+
+test('public docs list every project and the licence split', () => {
+  const readme = read('README.md');
+  const indexMd = read('index.md');
+  const requiredNames = [
+    /Phishing through time/i,
+    /shark/i,
+    /AInjection/,
+    /Guide2Achieve/,
+    /VeriPkg/,
+    /Preço Afiado/,
+    /UTFPR Portal/,
+    /VoIP/,
+  ];
+
+  for (const [name, content] of [['README.md', readme], ['index.md', indexMd]]) {
+    for (const pattern of requiredNames) {
+      assert.match(content, pattern, `${name} must list ${pattern}`);
+    }
+    assert.doesNotMatch(content, /7[.,]54|9[.,]85/, `${name} must not mention the pilot score`);
+  }
+
+  const licenseSection = readme.match(/## License[\s\S]*$/)?.[0] || '';
+  assert.match(licenseSection, /\bMIT\b/, 'README.md License section must mention MIT');
+  assert.match(licenseSection, /CC BY 4\.0/, 'README.md License section must mention CC BY 4.0');
+  assert.match(licenseSection, /phishing\//, 'README.md License section must mention phishing/');
+
+  assert.doesNotMatch(indexMd, /#project-vespas/, 'index.md must not point to #project-vespas');
+  assert.match(indexMd, /#project-ainjection/, 'index.md must link AInjection via #project-ainjection');
+});

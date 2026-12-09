@@ -17,35 +17,59 @@ On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado
 
 ## Selected work
 
-### Education against phishing
+### Academic & outreach
 
-From research to the public: my final paper (9.5) produced a phishing MOOC told as history, now featured on Portal Sophia, a poster accepted for VESPAS' Con 26, and a phishing challenge I built for the VESPAS booth at Tecnológica 2026.
+#### Phishing through time (`OER · CC BY 4.0`)
 
-[Take the time-travel journey](https://thales-salata.dev/phishing/) · [Play the shark challenge](https://thales-salata.dev/phishing/desafio/)
+A cybersecurity education intervention on Portal Sophia-CT. A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK — 9.5 committee grade and a poster accepted at VESPAS' Con 26.
 
-### UTFPR Portal
+[Travel through phishing time](https://thales-salata.dev/phishing/) · [Read research (PDF)](https://thales-salata.dev/assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf)
 
-React and Volto interfaces integrated with Plone 6, aligned with the Gov.br Design System and supported by GitLab CI/CD.
+#### Shark challenge (`Open source · MIT`)
 
-[Visit UTFPR](https://www.utfpr.edu.br/)
+A game with five pairs of links where you spot the fake one. From typosquatting to masked links, every round explains the technique behind it. Built for the VESPAS booth at Tecnológica 2026.
 
-### Preço Afiado
+[Play the shark challenge](https://thales-salata.dev/phishing/desafio/)
 
-Supplement guides and comparison built at Possamai Software Studio: whey protein and creatine analyzed from official labels, certifications and published lab reports, with real-cost calculators per 25 g of protein or 3 g dose, on an Astro site with Cloudflare Workers.
+#### AInjection (`Playable online`)
+
+A CTF challenge on prompt injection in LLM applications. Levels with an AI assistant, exploring trust boundaries and the OWASP GenAI Top 10, built for the VESPAS 2026 CTF, with a practice version playable online.
+
+[Play AInjection](https://thales-salata.dev/ainjection/) · [View showcase entry](https://thales-salata.dev/#project-ainjection)
+
+### Personal
+
+#### Guide2Achieve (`Open source · MIT`)
+
+Every Steam achievement becomes a trophy, on top of the game. Reads the files Steam writes, without injecting code into games; global rarity decides bronze, silver or gold. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+
+[See it on GitHub](https://github.com/Taresu/Guide2Achieve)
+
+#### VeriPkg (`Open source · MIT`)
+
+Verifies files downloaded outside the package manager. Checks them against trusted sources — an OpenPGP signature or a pinned hash — with no runtime dependencies, and reports the trust tier each check actually proved.
+
+[Open page & simulator](https://veripkg.thales-salata.dev/) · [Code on GitHub](https://github.com/Taresu/veripkg)
+
+### For organizations
+
+#### Preço Afiado (`Public site`)
+
+Independent, sourced guides and analyses of whey protein and creatine, built at Possamai Software Studio. Uses data only from the label or official sources, with lab-report status, side-by-side comparison and a real-cost calculator — live, with 239 products analyzed.
 
 [Visit Preço Afiado](https://precoafiado.com.br/)
 
-### VeriPkg
+#### UTFPR Portal (`Public site`)
 
-A dependency-free Go CLI for honest verification of downloaded packages using OpenPGP signatures, pinned hashes, and explicit trust levels.
+Restructuring of the university's institutional portal. Built Volto / Plone 6 components on the Gov.br Design System, migrated deprecated code and maintained GitLab CI/CD.
 
-[Visit landing page](https://veripkg.thales-salata.dev/) · [View repository](https://github.com/Taresu/veripkg)
+[Visit the portal](https://www.utfpr.edu.br/)
 
-### VESPAS
+#### VoIP migration (`Internal`)
 
-Cybersecurity alerts, CTF labs, and security research through UTFPR’s VESPAS extension program. I coordinate the Alerts Channel and mentor members in Blue Team. For the 2026 CTF I built AInjection, a prompt injection challenge for LLM applications.
+Automating the migration of the Curitiba City Council's VoIP phones. A Python web-scraping bot using Selenium, and requests with session cookies, migrated ~370 VoIP phones from static IP to DHCP.
 
-[Play AInjection](https://thales-salata.dev/ainjection/) · [View organization](https://github.com/vespas-utfpr)
+[View showcase entry](https://thales-salata.dev/#project-voip)
 
 ## Capabilities
 
@@ -113,4 +137,4 @@ package.json     Development commands and tooling
 
 ## License
 
-The project is released under the [MIT License](LICENSE).
+Code in this repository is released under the [MIT License](LICENSE). Educational content of the phishing journey (`phishing/`) and the questions of the shark challenge are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

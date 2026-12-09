@@ -52,41 +52,67 @@ Supported IT operations at the FIS Competence Center, handling operational routi
 
 ## Projects
 
-### [Education in Cybersecurity](https://thales-salata.dev/assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf) (TCC / Final Course Project — UTFPR, 2026)
-*Tags: Generative AI, Mixed methods, MITRE ATT&CK, Phishing, MOOC*
+### Academic & outreach
 
-Mixed-methods applied research that developed and evaluated a cybersecurity education intervention on Portal Sophia-CT, combining a MOOC, historical narrative, practical activities and phishing simulations mapped with MITRE ATT&CK. The research poster was accepted for VESPAS Con 26 (10 Nov 2026). Final committee grade: 9.5.
+#### [Phishing through time](https://thales-salata.dev/phishing/) (Final paper · UTFPR, 2026 · OER · CC BY 4.0)
+*Tags: Phishing, MOOC, MITRE ATT&CK, Generative AI, Mixed methods*
 
-**Interactive journey:** https://thales-salata.dev/phishing/ — six stops through 40 years of phishing, with the course (featured on Portal Sophia), the paper, the poster and the playable shark challenge built for the VESPAS booth at Tecnológica 2026.
+A cybersecurity education intervention on Portal Sophia-CT. A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted at VESPAS' Con 26 (10 Nov 2026). Final committee grade: 9.5.
 
-### [VeriPkg](https://github.com/Taresu/veripkg) — Honest download verification
-*Stack: Go, Supply Chain Security, OpenPGP, SHA-256*
+**Links:** [Interactive journey](https://thales-salata.dev/phishing/) · [Research PDF](https://thales-salata.dev/assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf) · [Short course (Sophia-CT login)](https://sophia.ct.utfpr.edu.br/course/view.php?id=118)
 
-Dependency-free Go CLI that verifies files downloaded outside the package manager against trusted sources. Every result reports its trust tier: OpenPGP signature, pinned hash, or unverified.
+#### [Shark challenge](https://thales-salata.dev/phishing/desafio/) (Game · VESPAS · Open source · MIT)
+*Tags: Phishing, Typosquatting, JavaScript*
 
-**Landing page & simulator:** https://veripkg.thales-salata.dev/ — trust tiers, interactive output simulator, install snippets and references.
+A game with five pairs of links where you spot the fake one. From typosquatting to masked links, every round explains the technique behind it. Built for the VESPAS booth at Tecnológica 2026, the UTFPR course fair.
 
-### [Preço Afiado](https://precoafiado.com.br/) — Supplement guides and comparison (Possamai Software Studio)
-*Stack: Python, SQLite, Astro, Cloudflare Workers, Pagefind*
+**Play it:** https://thales-salata.dev/phishing/desafio/
 
-A live site that analyzes whey protein and creatine sold in Brazil from the official label of each flavor and package, certifications and published lab reports: 239 analyzed products, side-by-side comparison on objective criteria, guides grounded in studies and Anvisa rules, and real-cost calculators per 25 g of protein or 3 g dose. No brand pays to appear. My role: concept, data curation, backend, frontend and deploy.
+#### [AInjection](https://thales-salata.dev/ainjection/) (CTF · VESPAS · Playable online)
+*Tags: CTF, Prompt Injection, OWASP Top 10, OWASP GenAI Top 10, Trust Boundaries, MITRE ATT&CK, TypeScript, GitHub*
 
-### VoIP migration at scale
-*Stack: Python, Selenium, requests*
+A CTF challenge on prompt injection in LLM applications, developed for the VESPAS 2026 CTF (UTFPR): levels with an AI assistant, exploring trust boundaries and the OWASP GenAI Top 10, with a practice version you can play online.
 
-Python bot that reconfigured ~370 VoIP phones at the Curitiba City Council, migrating from static IP to DHCP — Selenium for web automation plus requests with session cookies for the POST calls.
+**Showcase & play:** https://thales-salata.dev/#project-ainjection · https://thales-salata.dev/ainjection/
 
-### [UTFPR Portal restructuring](https://www.utfpr.edu.br/)
-*Stack: React, Volto, Plone 6, GitLab CI/CD*
+### Personal
 
-New Volto / Plone 6 components for the university's institutional portal, aligned with the Gov.br Design System 4.0 — deprecated-code migration, continuous documentation and GitLab CI/CD.
+#### [Guide2Achieve](https://github.com/Taresu/Guide2Achieve) (Python · Linux · Open source · MIT)
+*Tags: Python, Linux, X11*
 
-### [VESPAS](https://github.com/vespas-utfpr) — CTF Labs & Alerts
-*Stack: CTF, Prompt Injection, OWASP Top 10, OWASP GenAI Top 10, MITRE ATT&CK, TypeScript*
+Every Steam achievement becomes a trophy, on top of the game. Reads the files Steam writes, without injecting code into games; global rarity decides bronze, silver or gold. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
 
-Contributed to VESPAS labs and challenges; coordinate the Alerts Channel. For the 2026 CTF, developed **AInjection**, a base project covering Prompt Injection, trust boundaries and the OWASP GenAI Top 10 in LLM applications.
+**Repository:** https://github.com/Taresu/Guide2Achieve
 
-**Play it:** https://thales-salata.dev/ainjection/ — practice version of the three levels (in Portuguese).
+#### [VeriPkg](https://veripkg.thales-salata.dev/) (Go · CLI · Open source · MIT)
+*Tags: Go, Supply Chain Security, OpenPGP, SHA-256*
+
+Verifies files downloaded outside the package manager. Checks them against trusted sources: an OpenPGP signature or a pinned hash, with no runtime dependencies. Every check reports the trust tier it actually proved.
+
+**Landing page & simulator:** https://veripkg.thales-salata.dev/ · **Repository:** https://github.com/Taresu/veripkg
+
+### For organizations
+
+#### [Preço Afiado](https://precoafiado.com.br/) (Possamai Software Studio · Public site)
+*Tags: Python, SQLite, Astro, Cloudflare Workers, Pagefind*
+
+Independent, sourced guides and analyses of whey protein and creatine. Data only from the label or official sources, lab-report status, side-by-side comparison and a real-cost calculator — live, with 239 products analyzed. My role: concept, data curation, backend, frontend and deploy.
+
+**Site:** https://precoafiado.com.br/
+
+#### [UTFPR Portal](https://www.utfpr.edu.br/) (Volto · Plone 6 · Public site)
+*Tags: Volto, Plone 6, React, GitLab*
+
+Restructuring of the university's institutional portal: Volto / Plone 6 components on the Gov.br Design System, deprecated-code migration and GitLab CI/CD. In practice, I acted almost as the portal's maintainer.
+
+**Portal:** https://www.utfpr.edu.br/ · **Showcase:** https://thales-salata.dev/#project-portal
+
+#### [VoIP migration](https://thales-salata.dev/#project-voip) (Curitiba City Council · Internal)
+*Tags: Python, Selenium, Web Scraping, GitHub*
+
+Automating the migration of the Council's VoIP phones: a Python web-scraping bot using Selenium, and requests with session cookies, migrated ~370 VoIP phones from static IP to DHCP.
+
+**Showcase:** https://thales-salata.dev/#project-voip
 
 ---
 
