@@ -74,3 +74,13 @@ This repository is public: treat every file, commit message and branch as publis
 ## Inline scripts and the CSP
 
 Every inline `<script>` in `index.html` is allow-listed by SHA-256 in `_headers` and `worker.js`. After editing an inline script, recompute the hashes and update both files. `serve.mjs` does not send the CSP, so a local run does not exercise it.
+
+## AI co-authorship in commits
+
+Every commit an AI agent creates ends with a `Co-authored-by` trailer for that agent, after a blank line, so each commit shows which agent co-wrote it:
+
+- Claude Code: `Co-Authored-By: Claude <model name> <noreply@anthropic.com>`
+- Codex: `Co-authored-by: Codex <noreply@openai.com>`
+- Google Antigravity: `Co-authored-by: Antigravity <antigravity@google.com>`
+
+Only the agent that actually wrote the change signs it. Never add a trailer for another agent, and never rewrite published history to add trailers.
