@@ -128,7 +128,8 @@ test('the challenge title strikes through the shark', () => {
   assert.equal(DICT.pt['desafio.titleStrike'], 'tubarão');
   assert.equal(DICT.en['desafio.titleStrike'], 'shark');
   const page = readFileSync(path.join(projectRoot, 'phishing', 'index.html'), 'utf8');
-  assert.match(page, /<s data-i18n="desafio\.titleStrike">tubarão<\/s>/);
+  assert.match(page, /<s class="shark-cut" data-i18n="desafio\.titleStrike">tubarão<\/s>/);
+  assert.match(page, /\.shark-cut::after \{[^}]*transform: rotate\(-16deg\)/);
 });
 
 test('fitFontSize shrinks long text to the available width', () => {

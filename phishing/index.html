@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Uma viagem pelo tempo do phishing | Thales Sgarbi Salata</title>
-  <meta name="description" content="Do TCC ao estande: uma jornada interativa por 40 anos de phishing, com o curso em destaque no Portal Sophia, o pôster da VESPAS' Con 26 e o desafio do tubarão."/>
+  <meta name="description" content="Do TCC ao estande: uma jornada interativa pela evolução do phishing, com o curso em destaque no Portal Sophia, o pôster da VESPAS' Con 26 e o desafio anti-phishing."/>
   <link rel="canonical" href="https://thales-salata.dev/phishing/"/>
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="Uma viagem pelo tempo do phishing"/>
@@ -20,6 +20,8 @@
   <script src="/assets/js/phishing-i18n.js" defer></script>
   <script src="/assets/js/phishing-journey.js" defer></script>
   <style>
+    .shark-cut { position: relative; display: inline-block; text-decoration: none; color: #a5bfc7; }
+    .shark-cut::after { content: ""; position: absolute; left: -6%; right: -6%; top: 50%; height: 2px; background: #ffd562; transform: rotate(-16deg); pointer-events: none; }
     *, *::before, *::after { box-sizing: border-box; }
     body { background: #0A0E14; color: #EDF1F7; font-family: 'Inter', sans-serif; line-height: 1.7; overflow-x: hidden; }
     a:focus-visible, button:focus-visible { outline: 2px solid #00FF87; outline-offset: 3px; border-radius: 6px; }
@@ -129,7 +131,7 @@
           <a href="https://sophia.ct.utfpr.edu.br/course/view.php?id=118" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-2xl border border-line transition-transform hover:-translate-y-0.5">
             <img data-hero-cover src="/assets/phishing/course-cover.webp" width="1100" height="614" alt="Capa do minicurso &quot;Uma viagem pelo tempo&quot;: linha do tempo de 1980 a 2024, relógio, terminal antigo e um SMS de golpe no celular." data-i18n-alt="hero.coverAlt" class="w-full h-auto">
           </a>
-          <figcaption class="font-mono text-[11px] text-fog mt-2" data-i18n="hero.coverCaption">Capa criada para o minicurso: 40 anos de golpes numa linha do tempo.</figcaption>
+          <figcaption class="font-mono text-[11px] text-fog mt-2" data-i18n="hero.coverCaption">Capa criada para o minicurso: a engenharia social dos anos 1980 aos 2020 numa linha do tempo.</figcaption>
         </figure>
       </div>
 
@@ -251,7 +253,7 @@
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-terminal" data-i18n="curso.kicker">02 · minicurso · MOOC</p>
             <h3 class="font-display font-semibold text-xl mt-2" data-i18n="curso.title">Criei um minicurso "open-source"</h3>
             <p class="inline-block mt-2 rounded-full border border-terminal/50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-terminal" data-i18n="curso.badge">em destaque no Portal Sophia</p>
-            <p class="text-fog mt-3"><span data-i18n="curso.body">Transformei 40 anos de phishing num minicurso prático e gratuito, contado como história: seis paradas, dos BBS dos anos 80 ao deepfake de voz, com atividades práticas e simulações.</span> <a href="#fonte-6" class="cite" aria-label="Fonte 6">[6]</a></p>
+            <p class="text-fog mt-3"><span data-i18n="curso.body">Transformei a evolução do phishing, dos anos 1980 aos 2020, num minicurso prático e gratuito, contado como história: seis paradas, dos BBS ao deepfake de voz, com atividades práticas e simulações.</span> <a href="#fonte-6" class="cite" aria-label="Fonte 6">[6]</a></p>
             <p class="text-sm text-paper mt-2"><span data-i18n="curso.portal">Hoje ele está em destaque no Portal Sophia, que reúne 47 cursos e 6.848 usuários (out/2026).</span> <a href="#fonte-8" class="cite" aria-label="Fonte 8">[8]</a></p>
             <a data-product-link href="https://sophia.ct.utfpr.edu.br/course/view.php?id=118" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-lg border border-terminal bg-terminal/10 px-4 py-2.5 font-semibold text-terminal hover:bg-terminal/20 transition-colors"><span data-i18n="curso.cta">Fazer o minicurso</span> <span aria-hidden="true">↗</span></a>
             <p class="font-mono text-[11px] text-fog mt-2" data-i18n="curso.login">exige login no Sophia-CT</p>
@@ -281,7 +283,7 @@
             <div>
             <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-terminal" data-i18n="desafio.kicker">04 · desafio · Tecnológica 2026</p>
             <h3 class="font-display font-semibold text-xl mt-2" data-i18n="desafio.title">Coloquei o público para jogar</h3>
-            <p class="font-mono text-sm text-terminal mt-1"><span data-i18n="desafio.titleBefore">Cuidado que o</span> <s data-i18n="desafio.titleStrike">tubarão</s> <span data-i18n="desafio.titleAfter">phishing vai te pegar</span></p>
+            <p class="font-mono text-sm text-terminal mt-1"><span data-i18n="desafio.titleBefore">Cuidado que o</span> <s class="shark-cut" data-i18n="desafio.titleStrike">tubarão</s> <span data-i18n="desafio.titleAfter">phishing vai te pegar</span></p>
             <p class="text-fog mt-3" data-i18n="desafio.body">Cinco pares de links, do typosquatting ao link mascarado. Representei o VESPAS no estande, e o público jogava pelo QR code no celular.</p>
             <p class="text-sm text-fog mt-2"><span data-i18n="challenge.credit">Criei este desafio para o estande do VESPAS na Tecnológica 2026, feira que recebeu mais de 3 mil visitantes.</span> <a href="#fonte-9" class="cite" aria-label="Fonte 9">[9]</a></p>
             <a data-product-link href="/phishing/desafio/" class="mt-4 inline-flex items-center gap-2 rounded-lg border border-terminal bg-terminal/10 px-4 py-2.5 font-semibold text-terminal hover:bg-terminal/20 transition-colors"><span data-i18n="desafio.cta">Jogar o desafio</span> <span aria-hidden="true">→</span></a>

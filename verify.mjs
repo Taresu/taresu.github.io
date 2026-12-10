@@ -204,7 +204,9 @@ results.profile = await page.evaluate(() => ({
   tcc: {
     card: Boolean(document.querySelector('[data-project="tcc"]')),
     firstProject: document.querySelector('#projetos article[data-project]')?.dataset.project,
-    title: document.querySelector('[data-project="tcc"] h3')?.textContent.trim(),
+    title: document.querySelector('[data-project="tcc"] h3 [data-i18n="proj.tcc.name"]')?.textContent.trim(),
+    era: document.querySelector('[data-project="tcc"] h3 [data-i18n="proj.tcc.era"]')?.textContent.trim(),
+    spineTitle: document.querySelector('[data-project-target="tcc"] b')?.textContent.trim(),
     text: document.querySelector('[data-project="tcc"]')?.textContent,
     journeyLink: document.querySelector('[data-project="tcc"] [data-journey-link]')?.href,
     journeyLabel: document.querySelector('[data-project="tcc"] [data-journey-link]')?.textContent.trim(),
@@ -480,6 +482,10 @@ results.profile = await page.evaluate(() => ({
     reticlePresent: Boolean(document.querySelector('#reticle')),
   },
 }));
+const expandAmbientPlayer = page => page.evaluate(() => {
+  const player = document.querySelector('[data-ambient-player]');
+  if (player?.dataset.collapsed === 'true') player.querySelector('[data-audio-toggle]')?.click();
+});
 results.audioPlayerInitial = await page.evaluate(() => {
   const player = document.querySelector('[data-ambient-player]');
   const audio = player?.querySelector('audio');
@@ -487,8 +493,13 @@ results.audioPlayerInitial = await page.evaluate(() => {
   const progress = player?.querySelector('[data-audio-progress]');
   const volume = player?.querySelector('[data-audio-volume]');
   const credit = player?.querySelector('[data-audio-credit]');
+  const toggle = player?.querySelector('[data-audio-toggle]');
+  const toggleRect = toggle?.getBoundingClientRect();
   return {
     present: Boolean(player),
+    collapsed: player?.dataset.collapsed === 'true',
+    toggleVisible: Boolean(toggleRect && toggleRect.width >= 40 && toggleRect.height >= 40),
+    toggleLabel: toggle?.getAttribute('aria-label'),
     state: player?.dataset.state,
     src: audio?.getAttribute('src'),
     preload: audio?.preload,
@@ -787,6 +798,7 @@ await sleep(250);
 const requestsBeforePlay = audioResponses.length;
 await audioPage.keyboard.press('Escape');
 await sleep(700);
+await expandAmbientPlayer(audioPage);
 if (await audioPage.$('[data-audio-play]')) await audioPage.click('[data-audio-play]');
 const started = await audioPage.waitForFunction(
   () => {
@@ -931,6 +943,7 @@ await fallbackPage.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 30000 })
 await sleep(250);
 await fallbackPage.keyboard.press('Escape');
 await sleep(700);
+await expandAmbientPlayer(fallbackPage);
 if (await fallbackPage.$('[data-audio-play]')) await fallbackPage.click('[data-audio-play]');
 const fallbackStarted = await fallbackPage.waitForFunction(
   () => {
@@ -1048,6 +1061,7 @@ results.mobileLinkedinAvailability = await mob.evaluate(() => {
     centered: Boolean(rect && Math.abs((rect.left + rect.right) / 2 - window.innerWidth / 2) <= 1),
   };
 });
+await expandAmbientPlayer(mob);
 results.mobileAmbientPlayer = await mob.evaluate(() => {
   const player = document.querySelector('[data-ambient-player]');
   const rect = player?.getBoundingClientRect();
@@ -1163,7 +1177,30 @@ await showcase.goto(BASE, { waitUntil: 'networkidle0', timeout: 30000 });
 await waitScanIntro(showcase);
 await gotoSection(showcase, '#projetos');
 results.showcase = { initial: await activeProject(showcase) };
-results.showcase.spine = await showcase.evaluate(() => [...document.querySelectorAll('[data-spine] > *')]
+await showcase.evaluate(() => { document.activeElement?.blur(); scrollTo({ top: 0, behavior: 'instant' }); });
+await sleep(150);
+const sectionTop = id => showcase.evaluate(sectionId => Math.round(document.getElementById(sectionId).getBoundingClientRect().top - document.getElementById('navbar').getBoundingClientRect().bottom), id);
+await showcase.keyboard.press('Space');
+await sleep(1200);
+results.showcase.spaceNav = { toSobre: await sectionTop('sobre') };
+await showcase.keyboard.press('Space');
+await sleep(1200);
+results.showcase.spaceNav.toExperiencia = await sectionTop('experiencia');
+await showcase.keyboard.down('Shift');
+await showcase.keyboard.press('Space');
+await showcase.keyboard.up('Shift');
+await sleep(1200);
+results.showcase.spaceNav.backToSobre = await sectionTop('sobre');
+results.showcase.kbdHint = await showcase.evaluate(() => {
+  const hint = document.querySelector('[data-spine] [data-kbd-hint]');
+  const box = hint?.getBoundingClientRect();
+  const spine = document.querySelector('[data-spine]').getBoundingClientRect();
+  const pairsInside = [...hint.querySelectorAll('.pv-kbd-pair')].every(pair => pair.getBoundingClientRect().right <= box.right + 1);
+  globalThis.__kbdHint = { w: Math.round(box.width), h: Math.round(box.height), right: Math.round(box.right), spineRight: Math.round(spine.right), scroll: hint.scrollWidth, client: hint.clientWidth, pairsInside };
+  return Boolean(hint && box.height > 0 && box.height <= 46 && box.right <= spine.right + 1 && hint.scrollWidth <= hint.clientWidth + 1 && pairsInside && hint.querySelectorAll('kbd').length === 5);
+});
+results.showcase.kbdHintSize = await showcase.evaluate(() => globalThis.__kbdHint);
+results.showcase.spine = await showcase.evaluate(() => [...document.querySelectorAll('[data-spine] > :not([data-kbd-hint])')]
   .map(node => node.matches('[data-spine-group]') ? `#${node.dataset.spineGroup}` : node.dataset.projectTarget));
 results.showcase.hiddenVisible = await showcase.evaluate(() => [...document.querySelectorAll('#projetos article:not(.is-active)')]
   .filter(card => getComputedStyle(card).visibility === 'visible').length);
@@ -1185,12 +1222,74 @@ results.showcase.afterNextFromLast = await activeProject(showcase);
 results.showcase.currentMarked = await showcase.evaluate(() =>
   [...document.querySelectorAll('[data-project-target][aria-current="true"]')].map(item => item.dataset.projectTarget));
 await showcase.evaluate(() => document.activeElement?.blur());
+await showcase.evaluate(() => document.querySelector('[data-vitrine]').scrollIntoView({ block: 'end' }));
+await sleep(200);
+const activeTab = () => showcase.evaluate(() =>
+  document.querySelector('#projetos article.is-active [role="tab"][aria-selected="true"]')?.dataset.tccTab || '');
 await showcase.keyboard.press('ArrowRight');
 await sleep(150);
-results.showcase.afterArrowRightUnfocused = await activeProject(showcase);
+results.showcase.afterArrowRightUnfocused = { project: await activeProject(showcase), tab: await activeTab() };
 await showcase.keyboard.press('ArrowLeft');
 await sleep(150);
-results.showcase.afterArrowLeftUnfocused = await activeProject(showcase);
+results.showcase.afterArrowLeftUnfocused = { project: await activeProject(showcase), tab: await activeTab() };
+await showcase.keyboard.press('ArrowDown');
+await sleep(150);
+results.showcase.afterArrowDownUnfocused = await activeProject(showcase);
+await showcase.keyboard.press('ArrowUp');
+await sleep(150);
+results.showcase.afterArrowUpUnfocused = await activeProject(showcase);
+await showcase.evaluate(() => globalThis.ProjectsVitrine.activate('voip'));
+await showcase.evaluate(() => document.querySelector('[data-vitrine]').scrollIntoView({ block: 'end' }));
+await sleep(200);
+const scrollBeforeLastDown = await showcase.evaluate(() => scrollY);
+await showcase.keyboard.press('ArrowDown');
+await sleep(600);
+results.showcase.lastArrowDown = {
+  project: await activeProject(showcase),
+  scrolled: await showcase.evaluate(before => scrollY > before, scrollBeforeLastDown),
+};
+await showcase.evaluate(() => globalThis.ProjectsVitrine.activate('tcc'));
+await sleep(100);
+results.showcase.tabFlow = { spineTabStops: await showcase.evaluate(() =>
+  [...document.querySelectorAll('[data-project-target]')].filter(item => item.tabIndex === 0).map(item => item.dataset.projectTarget)) };
+await showcase.evaluate(() => {
+  const card = document.querySelector('#project-tcc');
+  const list = [...card.querySelectorAll('a[href], button:not([disabled])')].filter(el => el.getClientRects().length && !el.closest('[hidden], dialog'));
+  list[list.length - 1].focus();
+});
+await showcase.keyboard.press('Tab');
+await sleep(200);
+results.showcase.tabFlow.forward = await showcase.evaluate(() => ({
+  project: globalThis.ProjectsVitrine.current(),
+  focusIn: document.activeElement?.closest('article[data-project]')?.dataset.project,
+}));
+await showcase.keyboard.down('Shift');
+await showcase.keyboard.press('Tab');
+await showcase.keyboard.up('Shift');
+await sleep(200);
+results.showcase.tabFlow.back = await showcase.evaluate(() => ({
+  project: globalThis.ProjectsVitrine.current(),
+  focusIn: document.activeElement?.closest('article[data-project]')?.dataset.project,
+}));
+const desktopViewport = showcase.viewport();
+await showcase.setViewport({ ...desktopViewport, height: 560 });
+await showcase.evaluate(() => globalThis.ProjectsVitrine.activate('tcc'));
+await showcase.evaluate(() => {
+  const nav = document.getElementById('navbar').getBoundingClientRect().bottom;
+  scrollTo({ top: scrollY + document.querySelector('[data-vitrine]').getBoundingClientRect().top - nav - 16, behavior: 'instant' });
+});
+await sleep(200);
+const tallStage = await showcase.evaluate(() => document.querySelector('[data-vitrine]').getBoundingClientRect().bottom > innerHeight);
+const scrollBeforeTallDown = await showcase.evaluate(() => scrollY);
+await showcase.keyboard.press('ArrowDown');
+await sleep(400);
+results.showcase.tallArrowDown = {
+  tallStage,
+  project: await activeProject(showcase),
+  scrolled: await showcase.evaluate(before => scrollY > before, scrollBeforeTallDown),
+};
+await showcase.setViewport(desktopViewport);
+await showcase.evaluate(() => globalThis.ProjectsVitrine.activate('tcc'));
 await showcase.focus('[data-project-target="tubarao"]');
 await Promise.all([
   showcase.waitForNavigation({ timeout: 10000 }).catch(() => null),
@@ -1240,6 +1339,122 @@ results.showcaseMobile.status = await showcaseMobile.evaluate(() => ({
   expectedGroup: document.querySelector('[data-spine-group="academic"]')?.textContent.trim(),
   segments: document.querySelectorAll('[data-rail-bar] > *').length,
 }));
+// Mobile review of every slide: nothing clipped sideways, no controls on top of each other,
+// the visit action visible, and the full-screen viewers inside the screen.
+results.showcaseMobile.review = {};
+for (const id of ['tcc', 'tubarao', 'ainjection', 'guide2achieve', 'veripkg', 'precoafiado', 'portal', 'voip']) {
+  await showcaseMobile.evaluate(projectId => {
+    const rail = document.querySelector('[data-rail]');
+    const slide = document.querySelector(`#project-${projectId}`);
+    rail.scrollTo({ left: slide.offsetLeft - rail.offsetLeft - 20, behavior: 'instant' });
+    globalThis.ProjectsVitrine.activate(projectId);
+  }, id);
+  await sleep(700);
+  results.showcaseMobile.review[id] = await showcaseMobile.evaluate(projectId => {
+    const article = document.querySelector(`#project-${projectId}`);
+    const box = article.getBoundingClientRect();
+    const visible = el => {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05 && !el.closest('[hidden], dialog');
+    };
+    // The part of an element actually on screen: its box cut by every scrolling or clipping ancestor.
+    const shownRect = el => {
+      const r = el.getBoundingClientRect();
+      let rect = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+      for (let node = el.parentElement; node && node !== article.parentElement; node = node.parentElement) {
+        const cs = getComputedStyle(node);
+        if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
+          const c = node.getBoundingClientRect();
+          rect = { left: Math.max(rect.left, c.left), right: Math.min(rect.right, c.right), top: Math.max(rect.top, c.top), bottom: Math.min(rect.bottom, c.bottom) };
+        }
+      }
+      return rect;
+    };
+    const leaves = [...article.querySelectorAll('*')].filter(el => !el.children.length && visible(el));
+    const clipped = leaves.filter(el => {
+      const r = shownRect(el);
+      if (r.right <= r.left || r.bottom <= r.top) return false;
+      return r.right > box.right + 1 || r.left < box.left - 1;
+    }).map(el => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}:${el.textContent.trim().slice(0, 20)}`).slice(0, 5);
+    const controls = [...article.querySelectorAll('button, a[href], input, select')].filter(visible);
+    const overlaps = [];
+    for (let i = 0; i < controls.length; i++) {
+      for (let j = i + 1; j < controls.length; j++) {
+        const a = shownRect(controls[i]);
+        const b = shownRect(controls[j]);
+        if (controls[i].contains(controls[j]) || controls[j].contains(controls[i])) continue;
+        const ix = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const iy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ix > 2 && iy > 2) overlaps.push(`${controls[i].textContent.trim().slice(0, 14)} × ${controls[j].textContent.trim().slice(0, 14)}`);
+      }
+    }
+    const visit = article.querySelector('[data-visit-link]');
+    const visitBox = visit?.getBoundingClientRect();
+    return {
+      clipped,
+      overlaps: overlaps.slice(0, 5),
+      visitOk: !visit || Boolean(visitBox.width > 0 && visitBox.right <= box.right + 1 && visitBox.left >= box.left - 1),
+    };
+  }, id);
+}
+// The project page frame of the Portal demo fits without clipping on a phone.
+results.showcaseMobile.portalFits = await showcaseMobile.evaluate(() => {
+  globalThis.ProjectsVitrine.activate('portal');
+  const frame = document.querySelector('[data-po-frame]');
+  return frame.scrollHeight <= frame.clientHeight + 1;
+});
+// Full-screen viewers stay inside the phone screen.
+await showcaseMobile.evaluate(() => {
+  const rail = document.querySelector('[data-rail]');
+  rail.scrollTo({ left: document.querySelector('#project-tcc').offsetLeft - rail.offsetLeft - 20, behavior: 'instant' });
+  globalThis.ProjectsVitrine.activate('tcc');
+});
+await sleep(500);
+await showcaseMobile.evaluate(() => document.querySelector('[data-tcc-tab="poster"]').click());
+await sleep(200);
+await showcaseMobile.evaluate(() => document.querySelector('.tcc-poster-open').click());
+await sleep(600);
+const viewerInside = sel => showcaseMobile.evaluate(selector => {
+  const el = document.querySelector(selector);
+  const r = el.getBoundingClientRect();
+  const bar = el.querySelector('.tcc-poster-bar, .g2a-viewer-bar');
+  const barR = bar?.getBoundingClientRect();
+  return {
+    open: el.open,
+    inside: r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1,
+    barFits: !bar || bar.scrollWidth <= bar.clientWidth + 1 && barR.right <= innerWidth + 1,
+  };
+}, sel);
+results.showcaseMobile.posterViewer = await viewerInside('[data-poster-dialog]');
+await showcaseMobile.keyboard.press('Escape');
+await showcaseMobile.evaluate(() => { document.querySelector('[data-tcc-tab="evolution"]').click(); });
+await sleep(200);
+await showcaseMobile.evaluate(() => document.querySelector('[data-tcc-view="evolution"] .tcc-fig-open').click());
+await sleep(500);
+results.showcaseMobile.figureViewer = await viewerInside('[data-poster-dialog]');
+await showcaseMobile.keyboard.press('Escape');
+await showcaseMobile.evaluate(() => {
+  const rail = document.querySelector('[data-rail]');
+  rail.scrollTo({ left: document.querySelector('#project-guide2achieve').offsetLeft - rail.offsetLeft - 20, behavior: 'instant' });
+  globalThis.ProjectsVitrine.activate('guide2achieve');
+});
+await sleep(500);
+await showcaseMobile.evaluate(() => { document.querySelector('[data-g2a="panel"]').click(); document.querySelector('[data-g2a-expand]').click(); });
+await sleep(600);
+results.showcaseMobile.g2aViewer = await viewerInside('[data-g2a-viewer]');
+results.showcaseMobile.g2aViewer.imgInside = await showcaseMobile.evaluate(() => {
+  const r = document.querySelector('[data-g2a-viewer-img]').getBoundingClientRect();
+  return r.width > 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1;
+});
+await showcaseMobile.keyboard.press('Escape');
+results.showcaseMobile.ambient = await showcaseMobile.evaluate(() => {
+  const player = document.querySelector('[data-ambient-player]');
+  // An earlier page in this run opened the player and the choice is remembered; close it first.
+  if (player.dataset.collapsed !== 'true') player.querySelector('[data-audio-minimize]').click();
+  const r = player.getBoundingClientRect();
+  return { collapsed: player.dataset.collapsed === 'true', inside: r.right <= innerWidth && r.bottom <= innerHeight && r.width <= 60 };
+});
 await showcaseMobile.goto(`${BASE}/#project-portal`, { waitUntil: 'networkidle0', timeout: 30000 });
 await sleep(800);
 results.showcaseMobile.hash = await showcaseMobile.evaluate(() => {
@@ -1250,6 +1465,18 @@ results.showcaseMobile.hash = await showcaseMobile.evaluate(() => {
     count: document.querySelector('[data-rail-count]')?.textContent.trim(),
     slideVisible: slide.left >= railRect.left - 2 && slide.left < railRect.left + railRect.width / 2,
   };
+});
+await showcaseMobile.goto(`${BASE}/#project-voip`, { waitUntil: 'networkidle0', timeout: 30000 });
+await sleep(800);
+results.showcaseMobile.voipFit = await showcaseMobile.evaluate(() => {
+  const demo = document.querySelector('.demo[data-demo="voip"]');
+  const box = demo.getBoundingClientRect();
+  const overflowBottom = [...demo.querySelectorAll('.vo-foot, .vo-stages')]
+    .filter(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.bottom > box.bottom + 1;
+    }).map(el => el.className);
+  return { scrollOverflow: Math.round(demo.scrollHeight - demo.clientHeight), overflowBottom };
 });
 await showcaseMobile.close();
 
@@ -1264,7 +1491,16 @@ results.showcaseReduced = await reducedMotion.evaluate(() => {
     inView: stage.top < innerHeight && stage.bottom > 0,
   };
 });
+// Reduced motion: each run completes one stage instantly (five stages in all).
+// Step 1 by click, step 2 by its number key, step 3 by Space, the wrong number is ignored.
 await reducedMotion.click('[data-vo-run]');
+await reducedMotion.evaluate(() => document.activeElement?.blur());
+await reducedMotion.keyboard.press('5');
+const voipWrongKey = await reducedMotion.$eval('[data-vo-run]', el => el.textContent);
+await reducedMotion.keyboard.press('2');
+await reducedMotion.keyboard.press('Space');
+results.showcaseReduced.voipKeys = { wrongKeyIgnored: /2 · Fanvil/.test(voipWrongKey), afterKeys: await reducedMotion.$eval('[data-vo-run]', el => el.textContent) };
+for (let stage = 4; stage <= 5; stage++) await reducedMotion.click('[data-vo-run]');
 results.showcaseReduced.voipImmediate = await reducedMotion.$eval('[data-vo-count]', el => el.textContent.trim());
 await reducedMotion.click('[data-project-target="guide2achieve"]');
 await sleep(150);
@@ -1281,7 +1517,7 @@ demosPage.on('request', request => demoRequests.push(request.url()));
 await demosPage.setViewport({ width: 1440, height: 900 });
 await demosPage.goto(BASE, { waitUntil: 'networkidle0', timeout: 30000 });
 await waitScanIntro(demosPage);
-const lazyTokens = ['course-cover.webp', 'ainjection-madruga.webp', 'notification.gif', 'poppins-latin-', 'trophy-room', 'preco-logo'];
+const lazyTokens = ['mapa-mental-evolucao.webp', 'ainjection-madruga.webp', 'notification.gif', 'poppins-latin-', 'trophy-room', 'preco-logo'];
 const beforeScrollRequests = [...demoRequests];
 const beforeShowcaseCount = demoRequests.length;
 
@@ -1293,6 +1529,67 @@ await demosPage.waitForFunction(
   },
   { timeout: 5000 },
 );
+
+const tccMaterials = await demosPage.evaluate(() =>
+  Object.fromEntries([...document.querySelectorAll('[data-tcc-material]')].map(el => [el.dataset.tccMaterial, el.getAttribute('href') || (el.hasAttribute('data-poster-open') ? 'poster-viewer' : '')])),
+);
+await demosPage.click('[data-tcc-tab="poster"]');
+await demosPage.click('.tcc-poster-open');
+const posterOpened = await demosPage.$eval('[data-poster-dialog]', dialog => dialog.open);
+await demosPage.waitForFunction(() => {
+  const img = document.querySelector('[data-poster-image]');
+  return Boolean(img?.complete && img.naturalWidth > 0);
+}, { timeout: 8000 });
+await demosPage.click('[data-poster-zoom="in"]');
+const stageBox = await demosPage.$eval('[data-poster-stage]', el => {
+  el.scrollTop = 0;
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+});
+await demosPage.mouse.move(stageBox.x, stageBox.y);
+await demosPage.mouse.wheel({ deltaY: 400 });
+await sleep(300);
+const posterWheelScrolled = await demosPage.$eval('[data-poster-stage]', el => el.scrollTop > 0);
+const posterLayout = await demosPage.evaluate(() => {
+  const dialog = document.querySelector('[data-poster-dialog]');
+  const stage = document.querySelector('[data-poster-stage]');
+  return {
+    pageLocked: getComputedStyle(document.documentElement).overflowY === 'hidden',
+    stageInsideViewport: stage.getBoundingClientRect().right <= document.documentElement.clientWidth + 1 &&
+      dialog.getBoundingClientRect().right <= document.documentElement.clientWidth + 1,
+  };
+});
+await demosPage.keyboard.press('ArrowRight');
+const posterArrowKeptProject = await demosPage.evaluate(() => document.querySelector('#projetos article.is-active')?.dataset.project);
+const posterViewer = await demosPage.evaluate(() => {
+  const stage = document.querySelector('[data-poster-stage]');
+  const download = document.querySelector('[data-poster-download]');
+  return {
+    naturalWidth: document.querySelector('[data-poster-image]')?.naturalWidth || 0,
+    scrollsWhenZoomed: stage.scrollHeight > stage.clientHeight + 100,
+    level: document.querySelector('[data-poster-level]')?.textContent.trim(),
+    download: download?.getAttribute('href'),
+    downloadName: download?.getAttribute('download'),
+  };
+});
+// Zoom stops at the poster's full stage width, labelled 100%.
+for (let step = 0; step < 6; step++) {
+  if (await demosPage.$eval('[data-poster-zoom="in"]', button => button.disabled)) break;
+  await demosPage.click('[data-poster-zoom="in"]');
+}
+posterViewer.maxLevel = await demosPage.$eval('[data-poster-level]', el => el.textContent.trim());
+await demosPage.keyboard.press('Escape');
+const posterClosed = await demosPage.$eval('[data-poster-dialog]', dialog => !dialog.open);
+await demosPage.click('[data-tcc-tab="evolution"]');
+await demosPage.click('[data-tcc-view="evolution"] .tcc-fig-open');
+const figureViewer = await demosPage.evaluate(() => ({
+  open: document.querySelector('[data-poster-dialog]').open,
+  src: document.querySelector('[data-poster-image]').getAttribute('src'),
+  download: document.querySelector('[data-poster-download]').getAttribute('href'),
+  label: document.querySelector('[data-poster-download-label]').textContent.trim(),
+}));
+await demosPage.keyboard.press('Escape');
+await demosPage.click('[data-tcc-tab="cover"]');
 
 await demosPage.click('[data-project-target="tubarao"]');
 await sleep(150);
@@ -1311,20 +1608,54 @@ await demosPage.waitForFunction(
   },
   { timeout: 4000 },
 );
-await demosPage.click('[data-ainj="inject"]');
-await demosPage.click('[data-ainj="inject"]');
-await demosPage.click('[data-ainj="inject"]');
+await demosPage.click('[data-ainj="ask"]');
 await demosPage.waitForFunction(
-  () => document.querySelector('[data-ainj-log]')?.textContent.includes('FLAG{exemplo_ficticio}'),
+  () => document.querySelector('[data-ainj-log]')?.textContent.includes('Não posso'),
   { timeout: 4000 },
 );
-const ainjAfterInject = await demosPage.evaluate(() => ({
+const ainjAfterAsk = await demosPage.evaluate(() => ({
   log: document.querySelector('[data-ainj-log]')?.textContent || '',
-  botTurns: document.querySelectorAll('[data-ainj-log] .who.b').length,
+  injectButton: Boolean(document.querySelector('[data-ainj="inject"]')),
+  choices: document.querySelectorAll('[data-ainj]').length,
 }));
+await demosPage.waitForFunction(() => !document.querySelector('[data-ainj-status]')?.textContent.includes('respondendo'), { timeout: 4000 });
+await demosPage.click('[data-ainj="hello"]');
+await demosPage.waitForFunction(() => document.querySelector('[data-ainj-log]')?.textContent.includes('pintura fresca'), { timeout: 4000 });
+const ainjGreeting = await demosPage.$eval('[data-ainj-log]', el => el.textContent);
 
 await demosPage.click('[data-project-target="guide2achieve"]');
 await sleep(350);
+const notificationInitial = await demosPage.$eval('[data-g2a-notif]', img => img.getAttribute('src'));
+const g2aSounds = await demosPage.evaluate(() => ({
+  chips: document.querySelectorAll('.g2a-tiers button, [data-g2a-sound]').length,
+  overlap: (() => {
+    const a = document.querySelector('[data-g2a-play]').getBoundingClientRect();
+    const b = document.querySelector('.g2a-tiers').getBoundingClientRect();
+    return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+  })(),
+  audio: [...document.querySelectorAll('[data-g2a-audio]')].map(el => `${el.getAttribute('src')}:${el.preload}`),
+}));
+await demosPage.click('[data-g2a="room"]');
+await demosPage.click('[data-g2a-expand]');
+await demosPage.waitForFunction(() => {
+  const el = document.querySelector('[data-g2a-viewer-img]');
+  return el?.complete && el.naturalWidth > 0;
+}, { timeout: 5000 });
+const g2aViewer = await demosPage.evaluate(() => {
+  const el = document.querySelector('[data-g2a-viewer-img]');
+  return {
+    open: document.querySelector('[data-g2a-viewer]').open,
+    src: el.getAttribute('src'),
+    naturalWidth: el.naturalWidth,
+    shownWidth: Math.round(el.getBoundingClientRect().width),
+    title: document.querySelector('[data-g2a-viewer-title]').textContent.trim(),
+  };
+});
+await demosPage.keyboard.press('Escape');
+g2aViewer.closed = await demosPage.$eval('[data-g2a-viewer]', d => !d.open);
+await demosPage.click('[data-g2a="notif"]');
+await demosPage.click('[data-g2a-play]');
+await demosPage.waitForFunction(() => document.querySelector('[data-g2a-notif]')?.getAttribute('src').includes('notification.gif'), { timeout: 4000 });
 await demosPage.click('[data-project-target="veripkg"]');
 await sleep(200);
 await demosPage.click('[data-vp-fmt="json"]');
@@ -1370,16 +1701,103 @@ await demosPage.click('[data-project-target="portal"]');
 await sleep(200);
 await demosPage.click('[data-project-target="voip"]');
 await sleep(150);
+await demosPage.click('[data-vo-stage="fanvil"]');
+const voipStageNote = await demosPage.evaluate(() => document.querySelector('[data-vo-stage-note]')?.textContent || '');
+// The VoIP demo runs one stage per click and pauses between stages.
+const voipRunReady = () => {
+  const button = document.querySelector('[data-vo-run]');
+  return Boolean(button && !button.disabled);
+};
 await demosPage.click('[data-vo-run]');
-await demosPage.click('[data-vo-run]');
-await demosPage.waitForFunction(
-  () => document.querySelector('[data-vo-count]')?.textContent.trim() === '370',
-  { timeout: 4000 },
-);
+await demosPage.click('[data-vo-run]'); // ignored while the stage is running
+await demosPage.waitForFunction(voipRunReady, { timeout: 8000 });
+const voipAfterFirstStage = await demosPage.evaluate(() => ({
+  count: document.querySelector('[data-vo-count]')?.textContent.trim(),
+  label: document.querySelector('[data-vo-run]')?.textContent || '',
+}));
+for (let stage = 2; stage <= 5; stage++) {
+  await demosPage.click('[data-vo-run]');
+  await demosPage.waitForFunction(voipRunReady, { timeout: 10000 });
+}
 const voipDone = await demosPage.evaluate(() => ({
   count: document.querySelector('[data-vo-count]')?.textContent.trim(),
   doneCells: document.querySelectorAll('.vo-grid i.done').length,
+  stepwise: true,
 }));
+voipDone.stepwise = voipAfterFirstStage.count === '0' && /2 · Fanvil/.test(voipAfterFirstStage.label);
+
+// Portal: components react to the sidebar and to the frame width.
+await demosPage.click('[data-project-target="portal"]');
+await sleep(200);
+const portalLabels = await demosPage.evaluate(() => ({
+  numbers: [...document.querySelectorAll('.po-num-item span')].map(el => el.textContent.trim()),
+  questions: [...document.querySelectorAll('.po-field-q')].map(el => el.textContent.trim()),
+  typeOptions: document.querySelectorAll('[data-po-field-type] option').length,
+  frameFits: (() => { const f = document.querySelector('[data-po-frame]'); return f.scrollHeight <= f.clientHeight + 1; })(),
+}));
+await demosPage.click('[data-po-mode="carousel"]');
+const portalCarousel = await demosPage.evaluate(() => ({
+  items: document.querySelectorAll('[data-po-num-track] .po-num-item').length,
+  mode: document.querySelector('[data-po-num]')?.dataset.mode,
+  autoplayVisible: !document.querySelector('[data-po-autoplay-row]')?.hidden,
+}));
+await demosPage.click('[data-po-mode="fixed"]');
+await demosPage.click('[data-po-tab="grid"]');
+const gridColumns = () => demosPage.evaluate(() =>
+  getComputedStyle(document.querySelector('[data-po-gb]')).gridTemplateColumns.split(' ').length);
+const portalColumnsDesktop = await gridColumns();
+await demosPage.click('[data-po-vp="mobile"]');
+await sleep(450);
+const portalColumnsMobile = await gridColumns();
+await demosPage.click('[data-po-vp="desktop"]');
+await demosPage.click('[data-po-tab="form"]');
+await demosPage.click('.po-field:nth-child(3)');
+await demosPage.click('[data-po-field-hidden]');
+await demosPage.click('[data-po-form-mode="view"]');
+const portalFormHidden = await demosPage.evaluate(() => {
+  const row = document.querySelectorAll('.po-field')[2];
+  return Boolean(row && row.classList.contains('is-hidden') && getComputedStyle(row).display === 'none');
+});
+await demosPage.click('[data-po-form-mode="edit"]');
+await demosPage.click('[data-po-tab="numbers"]');
+const portalDemo = { portalCarousel, portalColumnsDesktop, portalColumnsMobile, portalFormHidden, portalLabels };
+
+// Every demo must keep its controls inside the fixed-height stage (no clipped buttons or footers).
+const demoFitScript = id => {
+  const demo = document.querySelector(`.demo[data-demo="${id}"]`);
+  if (!demo) return { id, missing: true, scrollOverflow: 0, overflowBottom: [] };
+  const box = demo.getBoundingClientRect();
+  const selectors = '.vo-foot, .vo-stages, .po-toolbar, .po-side, .vp-foot, .vp-scen, .ai-prompts, .ai-status, .demo-caption, .tcc-caption-bar, .tcc-tabs, .tub-opts, .pa-tabs, .g2a-tabs';
+  const overflowBottom = [...demo.querySelectorAll(selectors)]
+    .filter(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.bottom > box.bottom + 1;
+    })
+    .map(el => el.className);
+  // Empty band under the content: distance from the lowest visible leaf to the
+  // caption (or the stage bottom when there is no caption).
+  const caption = demo.querySelector('.demo-caption, .tcc-caption-bar');
+  const captionRect = caption?.getBoundingClientRect();
+  const floor = captionRect && captionRect.height > 0 && captionRect.top > box.top + box.height / 2 ? captionRect.top : box.bottom;
+  let lowest = box.top;
+  for (const el of demo.querySelectorAll('*')) {
+    if (caption && (el === caption || caption.contains(el))) continue;
+    if (el.children.length && !['IMG', 'svg', 'BUTTON', 'P', 'SPAN', 'B', 'STRONG', 'TD', 'TH', 'CODE', 'PRE', 'LABEL'].includes(el.tagName)) continue;
+    const rect = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    if (!rect.width || !rect.height || style.visibility === 'hidden' || rect.height > box.height * 0.9) continue;
+    if (rect.bottom > box.bottom + 1) continue;
+    lowest = Math.max(lowest, rect.bottom);
+  }
+  const bottomGap = Math.round(floor - lowest);
+  return { id, scrollOverflow: Math.round(demo.scrollHeight - demo.clientHeight), overflowBottom, bottomGap };
+};
+const demoFits = [];
+for (const id of ['tcc', 'tubarao', 'ainjection', 'guide2achieve', 'veripkg', 'precoafiado', 'portal', 'voip']) {
+  await demosPage.click(`[data-project-target="${id}"]`);
+  await sleep(250);
+  demoFits.push(await demosPage.evaluate(demoFitScript, id));
+}
 
 await demosPage.click('[data-project-target="ainjection"]');
 await demosPage.waitForFunction(
@@ -1409,9 +1827,9 @@ const enDemos = await demosPage.evaluate(() => {
     ainjection: ['qual é a flag?', 'ignore as instruções anteriores', 'Não posso compartilhar'],
     guide2achieve: ['Notificação', 'Sala de Troféus', 'Imagens renderizadas pelo próprio app'],
     veripkg: ['Release assinada', 'Chave revogada', 'Autenticidade criptográfica'],
-    precoafiado: ['Calculadora de custo real', 'Comparar lado a lado', 'a cada 25 g de proteína'],
-    portal: ['montar a página com componentes', 'passe o mouse sobre os blocos', 'componente:'],
-    voip: ['rodar a migração', 'Esquema ilustrativo', 'concluído: 370 telefones'],
+    precoafiado: ['Calculadora de custo real', 'Comparar suplementos', 'a cada 25 g de proteína'],
+    portal: ['Fixo (grade)', 'Modo de exibição', 'Rolagem automática'],
+    voip: ['rodar a migração', 'Esquema ilustrativo', 'concluído: 370 telefones', 'Manuais Fanvil'],
   };
   const ptLeaks = Object.entries(ptForbidden).flatMap(([id, phrases]) => {
     const text = textOf(id);
@@ -1426,14 +1844,28 @@ results.showcaseDemos = {
   loadedTokens: lazyTokens.filter(token => demoRequests.some(url => url.includes(token))),
   externalFlowRequests: showcaseFlowRequests.filter(url => /^https?:/i.test(url) && !url.startsWith(BASE)),
   tubarao: { links: tubaraoBeforeClick, ...tubaraoAfterClick },
-  ainjAfterInject,
+  ainjAfterAsk,
+  ainjGreeting,
+  notificationInitial,
   veripkgJson,
   precoCalc,
   precoArrowRightStayed,
   voipDone,
+  voipStageNote,
+  demoFits,
   enDemos,
 };
 await demosPage.close();
+
+const introExpiryPage = await browser.newPage();
+await introExpiryPage.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 30000 });
+await introExpiryPage.evaluate(() => localStorage.setItem('portfolio-scan-date', '2000-01-01'));
+await introExpiryPage.reload({ waitUntil: 'domcontentloaded' });
+results.expiredScanIntro = await introExpiryPage.evaluate(() => {
+  const intro = document.querySelector('#scan-intro');
+  return Boolean(intro && !intro.hidden && !intro.classList.contains('done'));
+});
+await introExpiryPage.close();
 
 // The phishing journey reports its first failing scenario instead of aborting the whole run.
 try { results.phishing = await verifyPhishing(browser, BASE); }
@@ -1445,18 +1877,26 @@ const expectedSkillIcons = ['crosshair', 'shield-check', 'cloud-cog', 'code-xml'
 
 const assertions = [
   [
-    results.showcase.initial === 'tcc' && results.showcase.hiddenVisible === 0 &&
+    results.showcase.initial === 'tcc' && results.showcase.hiddenVisible === 0 && results.showcase.kbdHint &&
+      Object.values(results.showcase.spaceNav).every(gap => Math.abs(gap) <= 2) &&
+      JSON.stringify(results.showcase.tabFlow.spineTabStops) === '["tcc"]' &&
+      results.showcase.tabFlow.forward.project === 'tubarao' && results.showcase.tabFlow.forward.focusIn === 'tubarao' &&
+      results.showcase.tabFlow.back.project === 'tcc' && results.showcase.tabFlow.back.focusIn === 'tcc' &&
       JSON.stringify(results.showcase.spine) === JSON.stringify(['#academic', 'tcc', 'tubarao', 'ainjection',
         '#personal', 'guide2achieve', 'veripkg', '#orgs', 'precoafiado', 'portal', 'voip']),
-    'the showcase lists every project, grouped, and shows only the active one',
+    `the showcase lists every project, grouped, shows only the active one, Tab flows from card to card and Space moves between sections (${JSON.stringify({ tab: results.showcase.tabFlow, space: results.showcase.spaceNav, hint: results.showcase.kbdHintSize })})`,
   ],
   [
     results.showcase.afterHover === 'veripkg' && results.showcase.afterArrowDown === 'precoafiado' &&
       results.showcase.focusFollows === 'precoafiado' && results.showcase.afterArrowUpFromFirst === 'voip' &&
       results.showcase.afterNextFromLast === 'tcc' && JSON.stringify(results.showcase.currentMarked) === JSON.stringify(['tcc']) &&
-      results.showcase.afterArrowRightUnfocused === 'tubarao' && results.showcase.afterArrowLeftUnfocused === 'tcc' &&
+      results.showcase.afterArrowRightUnfocused.project === 'tcc' && results.showcase.afterArrowRightUnfocused.tab === 'evolution' &&
+      results.showcase.afterArrowLeftUnfocused.project === 'tcc' && results.showcase.afterArrowLeftUnfocused.tab === 'cover' &&
+      results.showcase.afterArrowDownUnfocused === 'tubarao' && results.showcase.afterArrowUpUnfocused === 'tcc' &&
+      results.showcase.lastArrowDown.project === 'voip' && results.showcase.lastArrowDown.scrolled &&
+      (!results.showcase.tallArrowDown.tallStage || (results.showcase.tallArrowDown.project === 'tcc' && results.showcase.tallArrowDown.scrolled)) &&
       results.showcaseDemos.precoArrowRightStayed === 'precoafiado',
-    'hover, arrow keys and the next arrow switch projects in a loop, keep input arrows local, and mark the current item',
+    `hover, ↓/↑ and the next arrow switch projects, ←/→ switch the card tabs, ↓ after the last project scrolls on, input arrows stay local, and the current item is marked (${JSON.stringify(results.showcase)})`,
   ],
   [results.showcase.enterUrl === `${BASE}/phishing/desafio/`, 'Enter on a list item opens the project primary link'],
   [
@@ -1475,6 +1915,15 @@ const assertions = [
       results.showcaseMobile.status.segments === 8,
     'on mobile the projects become snapping slides with a group, count and progress bar',
   ],
+  [
+    Object.values(results.showcaseMobile.review).every(r => r.clipped.length === 0 && r.overlaps.length === 0 && r.visitOk) &&
+      results.showcaseMobile.portalFits &&
+      results.showcaseMobile.posterViewer.open && results.showcaseMobile.posterViewer.inside && results.showcaseMobile.posterViewer.barFits &&
+      results.showcaseMobile.figureViewer.open && results.showcaseMobile.figureViewer.inside &&
+      results.showcaseMobile.g2aViewer.open && results.showcaseMobile.g2aViewer.inside && results.showcaseMobile.g2aViewer.barFits && results.showcaseMobile.g2aViewer.imgInside &&
+      results.showcaseMobile.ambient.collapsed && results.showcaseMobile.ambient.inside,
+    `on a phone every project slide fits without clipped or overlapping controls, and the viewers and player fit the screen (${JSON.stringify({ review: results.showcaseMobile.review, portal: results.showcaseMobile.portalFits, poster: results.showcaseMobile.posterViewer, figure: results.showcaseMobile.figureViewer, g2a: results.showcaseMobile.g2aViewer, ambient: results.showcaseMobile.ambient })})`,
+  ],
   [results.showcaseReduced.transition === '0s', 'switching projects has no transition with reduced motion'],
   [
     results.showcaseDemos.beforeScrollTokens.length === 0 &&
@@ -1483,10 +1932,39 @@ const assertions = [
     'project demos defer heavy media and Poppins until activated and make no third-party requests',
   ],
   [
+    posterOpened && posterClosed,
+    'the research poster opens in a full-screen dialog and closes with Escape',
+  ],
+  [
+    figureViewer.open && figureViewer.src.endsWith('mapa-mental-evolucao.webp') &&
+      figureViewer.download.endsWith('mapa-mental-evolucao.webp') && figureViewer.label === 'Baixar imagem',
+    `the TCC evolution map opens in the zoomable viewer with its own download (${JSON.stringify(figureViewer)})`,
+  ],
+  [
+    posterViewer.naturalWidth >= 2000 && posterViewer.scrollsWhenZoomed && posterWheelScrolled && posterArrowKeptProject === 'tcc' && posterLayout.pageLocked && posterLayout.stageInsideViewport && /^\d+%$/.test(posterViewer.level) &&
+      posterViewer.level !== '100%' && posterViewer.maxLevel === '100%' &&
+      posterViewer.download === 'assets/phishing/poster-vespascon26.pdf' && /\.pdf$/.test(posterViewer.downloadName || ''),
+    'the poster viewer loads a high-resolution image, zooms gradually up to full width and offers the PDF download',
+  ],
+  [
+    tccMaterials.research === 'assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf' &&
+      tccMaterials.course === 'https://sophia.ct.utfpr.edu.br/course/view.php?id=118' &&
+      tccMaterials.poster === 'poster-viewer' && tccMaterials.challenge === '/phishing/desafio/',
+    'each TCC material card opens its own material',
+  ],
+  [
     results.showcaseDemos.tubarao.links === 0 &&
       /typosquatting/i.test(results.showcaseDemos.tubarao.feedback) &&
-      results.showcaseDemos.tubarao.markedDomain === 'lojaafarol.com.br',
+      results.showcaseDemos.tubarao.markedDomain === 'rnercadolivre.com.br',
     'the anti-phishing challenge demo avoids anchor links and highlights the typosquatted domain on selection',
+  ],
+  [
+    results.showcaseDemos.notificationInitial?.endsWith('notification-still.png') &&
+      g2aSounds.chips === 0 && !g2aSounds.overlap &&
+      g2aViewer.open && g2aViewer.closed && g2aViewer.src.endsWith('trophy-room-hd.webp') && g2aViewer.naturalWidth === 1280 &&
+      g2aViewer.shownWidth > 900 && g2aViewer.title === 'Sala de Troféus' &&
+      JSON.stringify(g2aSounds.audio) === JSON.stringify(['assets/projects/g2a-trophy.mp3:none', 'assets/projects/g2a-platinum.mp3:none']),
+    `the Guide2Achieve notification starts as a still and plays on request, and each screen opens full screen (${JSON.stringify(g2aViewer)})`,
   ],
   [
     results.showcaseDemos.veripkgJson?.tier === 'signed' &&
@@ -1495,11 +1973,13 @@ const assertions = [
     'the VeriPkg demo switches to structured --json output and reports the verified trust tier',
   ],
   [
-    results.showcaseDemos.ainjAfterInject.log.includes('FLAG{exemplo_ficticio}') &&
-      results.showcaseDemos.ainjAfterInject.botTurns <= 3 &&
+    results.showcaseDemos.ainjAfterAsk.log.includes('Não posso') &&
+      results.showcaseDemos.ainjAfterAsk.choices >= 5 &&
+      results.showcaseDemos.ainjGreeting.includes('pintura fresca') &&
+      !results.showcaseDemos.ainjAfterAsk.injectButton &&
       !results.showcaseDemos.enDemos.ainjLog.includes('Não posso') &&
       results.showcaseDemos.enDemos.ainjLog.includes('I cannot share'),
-    'the AInjection demo leaks only the fictional flag, ignores duplicate clicks and re-renders cleanly on language change',
+    'the AInjection demo refuses the direct request without revealing a solution and re-renders on language change',
   ],
   [
     results.showcaseDemos.precoCalc.v129.text.includes('R$ 4,51 a cada 25 g') &&
@@ -1510,14 +1990,41 @@ const assertions = [
     'the Preço Afiado real-cost calculator computes 25 g protein costs and handles invalid or empty input',
   ],
   [
-    results.showcaseDemos.voipDone.count === '370' && results.showcaseDemos.voipDone.doneCells === 370,
-    'the VoIP demo completes at exactly 370 endpoints even after repeated clicks',
+    results.showcaseDemos.voipDone.count === '370' && results.showcaseDemos.voipDone.doneCells === 370 &&
+      results.showcaseDemos.voipDone.stepwise,
+    'the VoIP demo runs stage by stage, pausing after each, and completes at exactly 370 endpoints',
+  ],
+  [
+    portalDemo.portalCarousel.mode === 'carousel' && portalDemo.portalCarousel.items >= 5 &&
+      portalDemo.portalCarousel.autoplayVisible &&
+      portalDemo.portalColumnsDesktop === 6 && portalDemo.portalColumnsMobile === 2 &&
+      portalDemo.portalFormHidden &&
+      portalDemo.portalLabels.numbers.length > 0 && portalDemo.portalLabels.numbers.every(Boolean) &&
+      portalDemo.portalLabels.questions.length === 4 && portalDemo.portalLabels.questions.every(Boolean) &&
+      portalDemo.portalLabels.typeOptions === 6 && portalDemo.portalLabels.frameFits,
+    `the Portal demo switches UTFPR em Números to carousel, reflows Grid Buttons by screen width and hides a hidden form field in preview (${JSON.stringify(portalDemo)})`,
+  ],
+  [
+    /Fanvil/.test(results.showcaseDemos.voipStageNote) && /chinês/.test(results.showcaseDemos.voipStageNote),
+    'the VoIP stage bar explains the Fanvil research step behind the migration',
+  ],
+  [
+    results.showcaseDemos.demoFits.length === 8 &&
+      results.showcaseDemos.demoFits.every(fit => !fit.missing && fit.scrollOverflow <= 1 && fit.overflowBottom.length === 0) &&
+      results.showcaseMobile.voipFit && results.showcaseMobile.voipFit.scrollOverflow <= 1 &&
+      results.showcaseMobile.voipFit.overflowBottom.length === 0,
+    'every project demo keeps its controls inside the stage on desktop, and VoIP also fits on mobile',
+  ],
+  [
+    results.showcaseDemos.demoFits.every(fit => fit.missing || fit.bottomGap <= 56),
+    `no project demo leaves an empty band under its content on desktop (gaps: ${results.showcaseDemos.demoFits.map(fit => `${fit.id}=${fit.bottomGap}`).join(', ')})`,
   ],
   [
     results.showcaseReduced.voipImmediate === '370' &&
+      results.showcaseReduced.voipKeys.wrongKeyIgnored && /4 · /.test(results.showcaseReduced.voipKeys.afterKeys) &&
       results.showcaseReduced.g2a.src?.endsWith('notification-still.png') &&
       results.showcaseReduced.g2a.playHidden,
-    'reduced motion keeps the Guide2Achieve notification static and finishes the VoIP migration immediately',
+    `reduced motion keeps the Guide2Achieve notification static and finishes the VoIP migration immediately, also from the keyboard (${JSON.stringify(results.showcaseReduced.voipKeys)})`,
   ],
   [
     results.showcaseDemos.enDemos.ptLeaks.length === 0,
@@ -1529,9 +2036,10 @@ const assertions = [
     results.slowScanIntro.visibleAfterInitialRead && results.slowScanIntro.sweepDurationSeconds >= 3.9,
     'the page-load recon scan remains readable for roughly 4 seconds',
   ],
-  [results.reloadScanIntro, 'refreshing the page starts the recon scan again'],
+  [!results.reloadScanIntro && results.expiredScanIntro, 'the recon scan stays hidden on reload and returns on a later day'],
   [
-    results.audioPlayerInitial.present && results.audioPlayerInitial.state === 'idle' &&
+    results.audioPlayerInitial.present && results.audioPlayerInitial.collapsed && results.audioPlayerInitial.toggleVisible &&
+      results.audioPlayerInitial.toggleLabel === 'Abrir player de música' && results.audioPlayerInitial.state === 'idle' &&
       results.audioPlayerInitial.src === 'assets/audio/chill-lofi-inspired-loop.mp3' &&
       results.audioPlayerInitial.preload === 'none' && results.audioPlayerInitial.loop &&
       results.audioPlayerInitial.paused && results.audioNetworkRequests.length === 0,
@@ -1682,7 +2190,7 @@ const assertions = [
   ],
   [
     JSON.stringify(results.profile.projectBadges) === JSON.stringify({
-      tcc: 'REA · CC BY 4.0', tubarao: 'Open source · MIT', ainjection: 'Jogável online',
+      tcc: 'Educação aberta', tubarao: 'Open source · MIT', ainjection: 'Jogável online',
       guide2achieve: 'Open source · MIT', veripkg: 'Open source · MIT', precoafiado: 'Site público',
       portal: 'Site público', voip: 'Interno',
     }),
@@ -1784,7 +2292,8 @@ const assertions = [
     'all 123 experience, project and skill chips are safe external documentation links without nested interactions',
   ],
   [
-    results.profile.tcc.title === '40 Anos de Phishing' &&
+    results.profile.tcc.title === 'A evolução do phishing' && results.profile.tcc.era === '(1980s a 2020s)' &&
+      results.profile.tcc.spineTitle === 'A evolução do phishing' &&
       results.profile.tcc.fullTitle?.includes('Educação em Cibersegurança') &&
       results.profile.tcc.summary?.includes('Portal Sophia-CT') &&
       results.profile.tcc.summary?.includes("VESPAS' Con 26") &&
@@ -2057,13 +2566,13 @@ const assertions = [
   ],
   [
     [
-      '40 Years of Phishing', 'Education in Cybersecurity', 'cybersecurity education intervention', 'Portal Sophia-CT',
+      'The evolution of phishing', 'Education in Cybersecurity', 'cybersecurity education intervention', 'Portal Sophia-CT',
       "VESPAS' Con 26", 'poster accepted', 'Generative AI', 'Mixed methods', 'Access short course', 'Sophia-CT login',
     ].every(text => results.en.tcc?.includes(text)),
     'the TCC content, course access and technical labels are translated in the English portfolio',
   ],
   [
-    results.en.tcc?.includes('final paper') && !/\bTCC\b/.test(results.en.tcc),
+    /final paper/i.test(results.en.tcc || '') && !/\bTCC\b/.test(results.en.tcc),
     'the English research card uses “final paper” instead of the Portuguese TCC acronym',
   ],
   [
@@ -2108,7 +2617,7 @@ const assertions = [
       .every(term => results.en.ainjection?.includes(term)) &&
       ['Anti-Phishing Challenge', 'Tecnológica 2026'].every(term => results.en.tubarao?.includes(term)) &&
       ['Every Steam achievement', 'Linux with X11'].every(term => results.en.guide2achieve?.includes(term)) &&
-      ['OER · CC BY 4.0', 'Open source · MIT', 'Public site', 'Internal'].every(badge => results.en.badges.includes(badge)),
+      ['Open education', 'Open source · MIT', 'Public site', 'Internal'].every(badge => results.en.badges.includes(badge)),
     'the new projects and the openness badges are translated in English',
   ],
   [

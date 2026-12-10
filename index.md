@@ -54,7 +54,7 @@ Supported IT operations at the FIS Competence Center, handling operational routi
 
 ### Academic & outreach
 
-#### [40 Years of Phishing](https://thales-salata.dev/phishing/) (Final paper · MOOC · UTFPR, 2026 · OER · CC BY 4.0)
+#### [The evolution of phishing](https://thales-salata.dev/phishing/) (Final paper · MOOC · UTFPR, 2026 · OER · CC BY 4.0)
 *Tags: Phishing, MOOC, MITRE ATT&CK, Generative AI, Mixed methods*
 
 A cybersecurity education intervention on Portal Sophia-CT. A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted at VESPAS' Con 26 (10 Nov 2026). Final committee grade: 9.5.
@@ -63,6 +63,8 @@ A cybersecurity education intervention on Portal Sophia-CT. A short course with 
 
 #### [Anti-Phishing Challenge](https://thales-salata.dev/phishing/desafio/) (Game · VESPAS · Open source · MIT)
 *Tags: Phishing, Typosquatting, JavaScript*
+
+*(Watch out, the ~~shark~~ phishing will get you)*
 
 An interactive game with five rounds where you tell the legitimate link from the fake one — covering typosquatting, suspicious subdomains, misleading parameters and masked links, with an instant explanation of each technique. Built for the VESPAS booth at Tecnológica 2026, the UTFPR course fair.
 
@@ -100,17 +102,17 @@ Independent, sourced guides and analyses of whey protein and creatine. Uses data
 
 **Site:** https://precoafiado.com.br/
 
-#### [UTFPR Portal](https://www.utfpr.edu.br/) (Volto · Plone 6 · Public site)
+#### [UTFPR Portal components](https://www.utfpr.edu.br/) (Volto · Plone 6 · Public site)
 *Tags: Volto, Plone 6, React, GitLab*
 
-Restructuring of the university's institutional portal: Volto / Plone 6 components on the Gov.br Design System, deprecated-code migration and GitLab CI/CD. In practice, I acted almost as the portal's maintainer.
+Components and ongoing maintenance I built for the university's institutional portal, as a student developer on the ASport team that runs it: Dynamic, responsive Volto / Plone 6 blocks on the Gov.br Design System (UTFPR em Números, Grid Buttons and the Form editor), deprecated-code migration and GitLab CI/CD pipelines. I served as a day-to-day portal maintainer, evolving shared modules without disrupting operations.
 
 **Portal:** https://www.utfpr.edu.br/ · **Showcase:** https://thales-salata.dev/#project-portal
 
 #### [VoIP migration](https://thales-salata.dev/#project-voip) (Curitiba City Council · Internal)
-*Tags: Python, Selenium, Web Scraping, GitHub*
+*Tags: Python, Selenium, Web Scraping, Fanvil, GitHub*
 
-Automating the migration of the Council's VoIP phones: a Python web-scraping bot using Selenium, and requests with session cookies, migrated ~370 VoIP phones from static IP to DHCP.
+Mapping and automated migration of the Council's Fanvil VoIP phones from static IP to DHCP: device inventory (IPs, owners) with ping checks, Fanvil manuals and Chinese web-UI source read to work around default locks, a Python web-scraping bot (Selenium login plus session cookies in requests), and phased batch tests before scaling to ~370 VoIP phones in production.
 
 **Showcase:** https://thales-salata.dev/#project-voip
 

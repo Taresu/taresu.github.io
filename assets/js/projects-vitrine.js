@@ -39,7 +39,11 @@
     const changed = next !== current;
     current = next;
     projects.forEach((project, i) => project.classList.toggle('is-active', i === current));
-    items.forEach((item, i) => item.setAttribute('aria-current', String(i === current)));
+    items.forEach((item, i) => {
+      item.setAttribute('aria-current', String(i === current));
+      // Roving tab stop: Tab leaves the list for the active card instead of visiting every project.
+      item.tabIndex = i === current ? 0 : -1;
+    });
     if (focus) items[current].focus({ preventScroll: true });
     if (scroll && railQuery.matches) reveal(current, behavior || (reduceQuery.matches ? 'auto' : 'smooth'));
     updateStatus();
@@ -61,10 +65,11 @@
     item.addEventListener('click', () => activate(index));
     item.addEventListener('focus', () => activate(index));
     item.addEventListener('keydown', event => {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
-        const step = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1;
-        activate(index + step, { focus: true });
+        activate(index + (event.key === 'ArrowDown' ? 1 : -1), { focus: true });
+      } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        if (stepTab(event.key === 'ArrowRight' ? 1 : -1)) event.preventDefault();
       } else if (event.key === 'Enter') {
         const primary = projects[index].querySelector('[data-project-link]');
         if (primary) {
@@ -101,21 +106,99 @@
   window.addEventListener('hashchange', () => followHash());
   window.addEventListener('portfolio:languagechange', updateStatus);
 
+  // ←/→ switch the active project's own tabs (cover, figures, scenarios…), wrapping around.
+  function stepTab(step) {
+    const tabs = [...projects[current].querySelectorAll('[role="tab"]')].filter(tab => tab.offsetParent !== null && !tab.disabled);
+    if (tabs.length < 2) return false;
+    const selected = Math.max(0, tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true'));
+    const next = tabs[(selected + step + tabs.length) % tabs.length];
+    const hadFocus = tabs.includes(document.activeElement);
+    next.click();
+    if (hadFocus) next.focus();
+    return true;
+  }
+
+  // Tab walks through the active card's controls and then continues into the next
+  // project (Shift+Tab into the previous one); past the ends it leaves the section.
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const focusables = article => [...article.querySelectorAll(FOCUSABLE)].filter(el =>
+    el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden], dialog:not([open])'));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey || railQuery.matches) return;
+    if (document.querySelector('#projetos dialog[open]')) return;
+    const article = projects[current];
+    const active = document.activeElement;
+    if (!article || !(active instanceof Element) || !article.contains(active)) return;
+    const list = focusables(article);
+    if (!list.length) return;
+    const back = event.shiftKey;
+    if (active !== (back ? list[0] : list[list.length - 1])) return;
+    const next = current + (back ? -1 : 1);
+    if (next < 0 || next >= projects.length) return;
+    event.preventDefault();
+    activate(next);
+    const target = projects[next];
+    const focusInto = () => {
+      const targets = focusables(target);
+      const el = back ? targets[targets.length - 1] : targets[0];
+      (el || target).focus({ preventScroll: true });
+      const box = target.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (box.top < 0 || box.top > vh * 0.5) target.scrollIntoView({ block: 'start', behavior: reduceQuery.matches ? 'auto' : 'smooth' });
+    };
+    // The card becomes visible as soon as the class changes; wait one frame for styles.
+    requestAnimationFrame(focusInto);
+  });
+
+  // On desktop, ↓/↑ read the showcase like pages: the page scrolls until the end (or
+  // the start) of the card is visible, then the key moves to the next (or previous)
+  // project. Past the last or first project the page scrolls on as usual.
   window.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
+    const vertical = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+    if (!horizontal && !vertical) return;
     const target = event.target;
     if (target instanceof Element && (target.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]') || target.isContentEditable)) return;
+    if (document.querySelector('#projetos dialog[open]')) return;
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenu && !mobileMenu.hidden) return;
-    const rect = section.getBoundingClientRect();
     const vh = window.innerHeight || document.documentElement.clientHeight;
-    const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
-    const mostlyVisible = visibleHeight >= Math.min(rect.height * 0.35, vh * 0.35);
     const hasFocus = document.activeElement instanceof Element && section.contains(document.activeElement);
-    if (!mostlyVisible && !hasFocus) return;
+
+    if (railQuery.matches) {
+      // Mobile slides keep ←/→ for the previous and next project.
+      if (!horizontal) return;
+      const rect = section.getBoundingClientRect();
+      const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      if (visibleHeight < Math.min(rect.height * 0.35, vh * 0.35) && !hasFocus) return;
+      event.preventDefault();
+      activate(current + (event.key === 'ArrowRight' ? 1 : -1), { scroll: true });
+      return;
+    }
+
+    const navbar = document.getElementById('navbar');
+    const top = navbar ? navbar.getBoundingClientRect().bottom : 0;
+    const stage = vitrine.getBoundingClientRect();
+    if (horizontal) {
+      const visible = Math.min(stage.bottom, vh) - Math.max(stage.top, top);
+      if (visible < Math.min(stage.height, vh - top) * 0.5 && !hasFocus) return;
+      if (stepTab(event.key === 'ArrowRight' ? 1 : -1)) event.preventDefault();
+      return;
+    }
+    if (stage.bottom <= top || stage.top >= vh) return;
+    const down = event.key === 'ArrowDown';
+    // Let the page scroll until the whole card has been seen in that direction.
+    if (down ? stage.bottom > vh + 2 : stage.top < top - 2) return;
+    const next = current + (down ? 1 : -1);
+    if (next < 0 || next >= projects.length) return;
     event.preventDefault();
-    activate(current + (event.key === 'ArrowRight' ? 1 : -1), { scroll: true });
+    activate(next);
+    // The next project starts at its top, so its title and summary are read first.
+    const after = vitrine.getBoundingClientRect();
+    if (after.top < top || after.top > vh) {
+      window.scrollTo({ top: window.scrollY + after.top - top - 16, behavior: reduceQuery.matches ? 'auto' : 'smooth' });
+    }
   });
 
   section.dataset.vitrineReady = '';

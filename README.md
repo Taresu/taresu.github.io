@@ -19,13 +19,15 @@ On the side, I co-founded Possamai Software Studio, where I built [Preço Afiado
 
 ### Academic & outreach
 
-#### 40 Years of Phishing (`OER · CC BY 4.0`)
+#### The evolution of phishing (`OER · CC BY 4.0`)
 
 A cybersecurity education intervention on Portal Sophia-CT. A short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK — 9.5 committee grade and a poster accepted at VESPAS' Con 26.
 
 [Travel through phishing time](https://thales-salata.dev/phishing/) · [Read research (PDF)](https://thales-salata.dev/assets/TCC_Thales_Sgarbi_Salata_corrigido_revisado-1.pdf)
 
 #### Anti-Phishing Challenge (`Open source · MIT`)
+
+*(Watch out, the ~~shark~~ phishing will get you)*
 
 An interactive game with five rounds where you tell the legitimate link from the fake one — covering typosquatting, suspicious subdomains, misleading parameters and masked links, with an instant explanation of each technique. Built for the VESPAS booth at Tecnológica 2026.
 
@@ -59,15 +61,15 @@ Independent, sourced guides and analyses of whey protein and creatine, built at 
 
 [Visit Preço Afiado](https://precoafiado.com.br/)
 
-#### UTFPR Portal (`Public site`)
+#### UTFPR Portal components (`Public site`)
 
-Restructuring of the university's institutional portal. Built Volto / Plone 6 components on the Gov.br Design System, migrated deprecated code and maintained GitLab CI/CD.
+Components and ongoing maintenance I built for the university's institutional portal, as a student developer on the ASport team that runs it. Dynamic, responsive Volto / Plone 6 blocks on the Gov.br Design System (UTFPR em Números, Grid Buttons and the Form editor), deprecated-code migration and GitLab CI/CD pipelines; I served as a day-to-day portal maintainer.
 
 [Visit the portal](https://www.utfpr.edu.br/)
 
 #### VoIP migration (`Internal`)
 
-Automating the migration of the Curitiba City Council's VoIP phones. A Python web-scraping bot using Selenium, and requests with session cookies, migrated ~370 VoIP phones from static IP to DHCP.
+Mapping and automated migration of the Curitiba City Council's Fanvil VoIP phones from static IP to DHCP. I inventoried the devices (IPs, owners) with ping checks, read Fanvil manuals and the Chinese web-UI source to work around default locks, built a Python web-scraping bot (Selenium login plus session cookies in requests) and rolled it out in phased batches before scaling to ~370 VoIP phones in production.
 
 [View showcase entry](https://thales-salata.dev/#project-voip)
 
