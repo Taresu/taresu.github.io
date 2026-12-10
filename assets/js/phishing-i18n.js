@@ -175,7 +175,9 @@
     },
   };
 
-  function resolveLang(saved, navigatorLang) {
+  // requested comes from ?lang= in the link and wins over the saved choice for this visit.
+  function resolveLang(saved, navigatorLang, requested) {
+    if (requested === 'pt' || requested === 'en') return requested;
     if (saved === 'pt' || saved === 'en') return saved;
     return String(navigatorLang || '').toLowerCase().startsWith('en') ? 'en' : 'pt';
   }

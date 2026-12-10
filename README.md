@@ -137,6 +137,16 @@ wrangler.toml    Cloudflare deployment configuration
 package.json     Development commands and tooling
 ```
 
+## Contributors
+
+Designed, directed and reviewed by **Thales Sgarbi Salata** ([@Taresu](https://github.com/Taresu)), who coordinated AI coding agents in parallel, each with its own share of the work:
+
+- **[Claude Code](https://claude.com/claude-code)** (Anthropic)
+- **[Codex](https://openai.com/codex/)** (OpenAI)
+- **[Google Antigravity](https://antigravity.google/)** (Google)
+
+Every change was reviewed and validated with the test suites before shipping.
+
 ## License
 
 Code in this repository is released under the [MIT License](LICENSE). Educational content of the phishing journey (`phishing/`) and the questions of the shark challenge are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

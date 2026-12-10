@@ -83,6 +83,9 @@ test('resolveLang honours the saved preference', () => {
   assert.equal(resolveLang(null, 'en-US'), 'en');
   assert.equal(resolveLang(null, 'pt-BR'), 'pt');
   assert.equal(resolveLang('xx', 'pt-BR'), 'pt');
+  assert.equal(resolveLang('pt', 'pt-BR', 'en'), 'en');
+  assert.equal(resolveLang('en', 'en-US', 'pt'), 'pt');
+  assert.equal(resolveLang('pt', 'pt-BR', 'xx'), 'pt');
 });
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} ≈ ${expected}`);

@@ -780,6 +780,19 @@ await localePage.evaluate(() => localStorage.setItem('lang', 'pt'));
 await localePage.reload({ waitUntil: 'domcontentloaded' });
 await sleep(250);
 results.localeSelection.savedPreference = await localePage.evaluate(() => document.documentElement.lang);
+// A ?lang= link wins for the visit without overwriting the saved choice; the toggle then drops it from the URL.
+await localePage.goto(`${BASE}/?lang=en`, { waitUntil: 'domcontentloaded' });
+await sleep(250);
+results.localeSelection.linkParam = await localePage.evaluate(() => ({
+  lang: document.documentElement.lang,
+  saved: localStorage.getItem('lang'),
+}));
+await localePage.click('#lang-pt');
+await sleep(150);
+results.localeSelection.linkParam.afterToggle = await localePage.evaluate(() => ({ lang: document.documentElement.lang, search: location.search }));
+await localePage.goto(`${BASE}/phishing/?lang=en`, { waitUntil: 'domcontentloaded' });
+await sleep(250);
+results.localeSelection.phishingParam = await localePage.evaluate(() => document.documentElement.lang);
 await localePage.evaluate(() => localStorage.removeItem('lang'));
 await localePage.close();
 
@@ -2123,6 +2136,12 @@ const assertions = [
   [
     results.localeSelection.firstVisit === 'en' && results.localeSelection.savedPreference === 'pt-BR',
     'browser language selects the first-visit locale while a saved manual choice takes precedence',
+  ],
+  [
+    results.localeSelection.linkParam.lang === 'en' && results.localeSelection.linkParam.saved === 'pt' &&
+      results.localeSelection.linkParam.afterToggle.lang === 'pt-BR' && results.localeSelection.linkParam.afterToggle.search === '' &&
+      results.localeSelection.phishingParam === 'en',
+    'a ?lang= link picks the language for the visit without overwriting the saved choice, and the toggle clears it',
   ],
   [
     ['cybersecurity', 'full stack', 'automation', 'projects'].every(keyword =>

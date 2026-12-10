@@ -3645,6 +3645,11 @@
       }
       if (persist) {
         try { localStorage.setItem('lang', lang); } catch (e) {}
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.delete('lang');
+          history.replaceState(history.state, '', url);
+        }
       }
       window.dispatchEvent(new Event('portfolio:languagechange'));
     }
@@ -3668,8 +3673,10 @@
         }
       })
       .catch(() => {});
-    let initialLang;
-    try {
+    // A link can ask for a language with ?lang=en|pt; it applies to this visit and is not saved.
+    let initialLang = new URLSearchParams(location.search).get('lang');
+    if (initialLang !== 'pt' && initialLang !== 'en') initialLang = undefined;
+    if (!initialLang) try {
       const saved = localStorage.getItem('lang');
       if (saved === 'pt' || saved === 'en') initialLang = saved;
     } catch (e) {}

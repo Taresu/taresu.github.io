@@ -156,7 +156,7 @@
     const { resolveLang, apply } = globalThis.PhishingI18n;
     let saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) { /* storage blocked: fall back to the browser language */ }
-    const lang = resolveLang(saved, navigator.language);
+    const lang = resolveLang(saved, navigator.language, new URLSearchParams(location.search).get('lang'));
     apply(document, lang);
     const lightbox = document.querySelector('[data-lightbox]');
     if (lightbox && typeof lightbox.showModal === 'function') {
@@ -184,6 +184,11 @@
       button.addEventListener('click', () => {
         const next = button.dataset.langSwitch;
         try { localStorage.setItem('lang', next); } catch (e) { /* the choice still applies to this page */ }
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.delete('lang');
+          history.replaceState(history.state, '', url);
+        }
         apply(document, next);
         journey?.setLang(next);
         document.querySelectorAll('[data-lang-switch]').forEach(other => {
