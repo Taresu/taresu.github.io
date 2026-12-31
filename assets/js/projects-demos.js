@@ -690,32 +690,53 @@
     const scoreEl = $('[data-vx-score]', demo);
     const reqPtsEl = $('[data-vx-req-pts]', demo);
     const reqBarEl = $('[data-vx-req-bar]', demo);
+    const areaPtsEl = $('[data-vx-area-pts]', demo);
+    const areaBarEl = $('[data-vx-area-bar]', demo);
+    const locPtsEl = $('[data-vx-loc-pts]', demo);
+    const locBarEl = $('[data-vx-loc-bar]', demo);
+    const lvlPtsEl = $('[data-vx-lvl-pts]', demo);
+    const lvlBarEl = $('[data-vx-lvl-bar]', demo);
     const gapsEl = $('[data-vx-gaps]', demo);
     const resetEl = $('[data-vx-reset]', demo);
 
-    const OTHER_POINTS = 55; // 20 (Area) + 20 (Location) + 15 (Level)
     const TRACKS = {
       devsecops: {
         jobKey: 'proj.demo.vagaxcore.jobDevsecops',
         badgeKey: 'proj.demo.vagaxcore.badgeDevsecops',
+        area: 20,
+        loc: 20,
+        lvl: 15,
+        cap: null,
         warn: false,
         skills: ['CI/CD', 'IAM', 'SAST', 'Python', 'Kubernetes', 'OWASP'],
       },
       backend: {
         jobKey: 'proj.demo.vagaxcore.jobBackend',
         badgeKey: 'proj.demo.vagaxcore.badgeBackend',
+        area: 20,
+        loc: 15,
+        lvl: 4,
+        cap: 60,
         warn: true,
         skills: ['Java', 'Git', 'SQL', 'AWS', 'CI/CD', 'Docker'],
       },
       data: {
         jobKey: 'proj.demo.vagaxcore.jobData',
         badgeKey: 'proj.demo.vagaxcore.badgeData',
+        area: 20,
+        loc: 20,
+        lvl: 15,
+        cap: null,
         warn: false,
         skills: ['SQL', 'Power BI', 'Python', 'Excel', 'DAX', 'ETL'],
       },
       design: {
         jobKey: 'proj.demo.vagaxcore.jobDesign',
         badgeKey: 'proj.demo.vagaxcore.badgeDesign',
+        area: 20,
+        loc: 20,
+        lvl: 4,
+        cap: 60,
         warn: true,
         skills: ['Figma', 'Usabilidade', 'Sketch', 'Adobe XD', 'HTML', 'CSS'],
       },
@@ -778,13 +799,22 @@
       const missing = track.skills.filter(skill => !known.has(skill));
       const matches = total - missing.length;
       const reqPts = matches ? requirementPoints(matches, total) : 0;
-      const score = matches ? OTHER_POINTS + reqPts : 0;
-      const tier = matches === 0 ? 'none' : matches <= 2 ? 'low' : matches === 3 ? 'mid' : matches === 4 ? 'good' : 'high';
+      const rawScore = reqPts + track.area + track.loc + track.lvl;
+      const score = matches ? (track.cap ? Math.min(track.cap, rawScore) : rawScore) : 0;
+      const tier = matches === 0 ? 'none' : score < 55 ? 'low' : score < 75 ? 'mid' : score < 90 ? 'good' : 'high';
 
       panel.dataset.fitTier = tier;
       scoreEl.textContent = matches ? String(score) : '?';
       reqPtsEl.textContent = matches ? `${reqPts}/45` : '?/45';
       reqBarEl.style.width = matches ? `${Math.round((reqPts / 45) * 100)}%` : '0%';
+      areaPtsEl.textContent = `${track.area}/20`;
+      areaBarEl.style.width = `${Math.round((track.area / 20) * 100)}%`;
+      locPtsEl.textContent = `${track.loc}/20`;
+      locBarEl.style.width = `${Math.round((track.loc / 20) * 100)}%`;
+      locPtsEl.closest('.vx-dim')?.classList.toggle('is-reduced', track.loc < 20);
+      lvlPtsEl.textContent = `${track.lvl}/15`;
+      lvlBarEl.style.width = `${Math.round((track.lvl / 15) * 100)}%`;
+      lvlPtsEl.closest('.vx-dim')?.classList.toggle('is-reduced', track.lvl < 15);
       resetEl.textContent = matches ? t('proj.demo.vagaxcore.clear') : t('proj.demo.vagaxcore.example');
       gapsEl.textContent = !matches
         ? t('proj.demo.vagaxcore.gapsEmpty')

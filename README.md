@@ -43,7 +43,7 @@ Prompt injection CTF built for VESPAS CTF 2026 in the theme of Vila do Chaves. L
 
 #### VagaXcore (`Open source · MIT`)
 
-Free, no-login, local-first job aggregator for Brazil that gathers public postings, strips hidden text and prompt-injection attempts, scores resume Fit (`0–100`) with deterministic rules (no AI), flags scope creep and out-of-level listings, and includes a local Kanban board (`v1.0.0`).
+Free, no-login, local-first job aggregator for Brazil that gathers public postings, strips hidden text and prompt-injection attempts, scores resume Fit (`0–100`) with transparent, deterministic criteria, flags scope creep and out-of-level listings, and includes a local Kanban board (`v1.0.0`).
 
 [Open site & download](https://vagaxcore.thales-salata.dev/) · [Code on GitHub](https://github.com/Taresu/vagaxcore)
 

@@ -1699,13 +1699,15 @@ const vagaxcoreDemo = await demosPage.evaluate(() => {
   const afterToggleScore = scoreEl?.textContent.trim();
   document.querySelector('[data-vx-track="backend"]')?.click();
   const backendBadge = badgeEl?.textContent.trim();
+  const backendLvl = document.querySelector('[data-vx-lvl-pts]')?.textContent.trim();
+  const backendLoc = document.querySelector('[data-vx-loc-pts]')?.textContent.trim();
   const resetBtn = document.querySelector('[data-vx-reset]');
   resetBtn?.click();
   const afterClearScore = scoreEl?.textContent.trim();
   resetBtn?.click();
   const afterExampleScore = scoreEl?.textContent.trim();
   document.querySelector('[data-vx-track="devsecops"]')?.click();
-  return { initialScore, afterToggleScore, backendBadge, afterClearScore, afterExampleScore };
+  return { initialScore, afterToggleScore, backendBadge, backendLvl, backendLoc, afterClearScore, afterExampleScore };
 });
 await demosPage.click('[data-project-target="precoafiado"]');
 await demosPage.evaluate(() => document.fonts.ready);
@@ -1867,7 +1869,7 @@ const enDemos = await demosPage.evaluate(() => {
     ainjection: ['qual é a flag?', 'ignore as instruções anteriores', 'Não posso compartilhar'],
     guide2achieve: ['Notificação', 'Sala de Troféus', 'Imagens renderizadas pelo próprio app'],
     veripkg: ['Release assinada', 'Chave revogada', 'Autenticidade criptográfica'],
-    vagaxcore: ['Nota detalhada', 'Limpar seleção', 'Marque o que está no seu currículo', 'Regras fixas, sem IA'],
+    vagaxcore: ['Nota detalhada', 'Limpar seleção', 'Marque o que está no seu currículo', 'Cálculo transparente', 'Alinhada · sem alertas', 'nível acima', 'teto 60'],
     precoafiado: ['Calculadora de custo real', 'Comparar suplementos', 'a cada 25 g de proteína'],
     portal: ['Fixo (grade)', 'Modo de exibição', 'Rolagem automática'],
     voip: ['rodar a migração', 'Esquema ilustrativo', 'concluído: 370 telefones', 'Manuais Fanvil'],
@@ -2017,9 +2019,11 @@ const assertions = [
   [
     results.showcaseDemos.vagaxcore?.initialScore === '85' &&
       results.showcaseDemos.vagaxcore?.afterToggleScore === '77' &&
-      results.showcaseDemos.vagaxcore?.backendBadge?.includes('Júnior') &&
+      results.showcaseDemos.vagaxcore?.backendBadge?.includes('Sênior') &&
+      results.showcaseDemos.vagaxcore?.backendLvl === '4/15' &&
+      results.showcaseDemos.vagaxcore?.backendLoc === '15/20' &&
       results.showcaseDemos.vagaxcore?.afterClearScore === '?' &&
-      results.showcaseDemos.vagaxcore?.afterExampleScore === '85',
+      results.showcaseDemos.vagaxcore?.afterExampleScore === '60',
     `the VagaXcore Fit simulator updates scores, switches tracks with alerts, and resets cleanly (${JSON.stringify(results.showcaseDemos.vagaxcore)})`,
   ],
   [
@@ -2284,7 +2288,7 @@ const assertions = [
   [
     results.profile.vagaxcore.title === 'VagaXcore' &&
       results.profile.vagaxcore.summary?.includes('Fit 0–100') &&
-      results.profile.vagaxcore.summary?.includes('sem IA') &&
+      results.profile.vagaxcore.summary?.includes('critérios abertos') &&
       results.profile.vagaxcore.siteLink === 'https://vagaxcore.thales-salata.dev/' &&
       results.profile.vagaxcore.siteLabel?.startsWith('Abrir site e baixar') &&
       ['Python', 'Flask', 'Docker', 'GitHub'].every(tag => results.profile.vagaxcore.tags.includes(tag)),
@@ -2652,7 +2656,7 @@ const assertions = [
     'the VeriPkg project is translated in the English portfolio',
   ],
   [
-    ['VagaXcore', 'local-first job aggregator', 'no AI'].every(text => results.en.vagaxcore?.includes(text)),
+    ['VagaXcore', 'local-first job aggregator', 'transparent criteria'].every(text => results.en.vagaxcore?.includes(text)),
     'the VagaXcore project is translated in the English portfolio',
   ],
   [

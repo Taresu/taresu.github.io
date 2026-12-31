@@ -82,7 +82,7 @@ Prompt injection CTF built for VESPAS CTF 2026 (UTFPR) in the theme of Vila do C
 #### [VagaXcore](https://vagaxcore.thales-salata.dev/) (Python · Local-First · Open source · MIT)
 *Tags: Python, Flask, Docker, GitHub*
 
-Free, no-login, local-first job aggregator for Brazil that gathers public postings (Gupy, Sólides, Quickin, public LinkedIn and more), strips hidden text and prompt-injection attempts, computes a transparent rule-based Fit score (`0–100`, no AI), flags scope creep and out-of-level listings, and tracks applications in a local Kanban board (`v1.0.0`).
+Free, no-login, local-first job aggregator for Brazil that gathers public postings (Gupy, Sólides, Quickin, public LinkedIn and more), strips hidden text and prompt-injection attempts, computes a transparent, deterministic Fit score (`0–100`, transparent criteria), flags scope creep and out-of-level listings, and tracks applications in a local Kanban board (`v1.0.0`).
 
 **Landing page & download:** https://vagaxcore.thales-salata.dev/ · **Repository:** https://github.com/Taresu/vagaxcore
 

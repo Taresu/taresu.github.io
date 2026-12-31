@@ -1306,50 +1306,53 @@
   .vp-note { margin: 9px 0 0; font: 400 12px/1.45 'Inter', system-ui, sans-serif; color: #9da7b3; }
   .vp-foot { padding: 6px 12px; border-top: 1px solid #30363d; background: #161b22; font: 500 10.5px 'JetBrains Mono', monospace; color: #8b949e; }
 
-  /* VagaXcore: deterministic Fit 0–100 simulator */
-  .demo-vagaxcore { background: #0b1117; padding: 18px 28px; }
-  .vx-panel { height: 100%; display: flex; flex-direction: column; border: 1px solid #22323f; border-radius: 10px; background: #0e151b; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; color: #e2e8f0; }
-  .vx-top { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: #131d25; border-bottom: 1px solid #22323f; font: 600 12px 'JetBrains Mono', monospace; color: #94a3b8; }
+  /* VagaXcore: deterministic Fit 0–100 simulator (authentic light paper palette) */
+  .demo-vagaxcore { background: #f8f7f5; padding: 18px 28px; }
+  .vx-panel { height: 100%; display: flex; flex-direction: column; border: 1px solid #dcd9d4; border-radius: 10px; background: #ffffff; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; color: #1a1917; box-shadow: 0 1px 3px rgba(26,25,23,.06); }
+  .vx-top { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: #f8f7f5; border-bottom: 1px solid #dcd9d4; font: 600 12px 'JetBrains Mono', monospace; color: #1a1917; }
   .vx-mark { width: 18px; height: 18px; flex: none; }
-  .vx-reset { margin-left: auto; padding: 2px 8px; border: 1px solid #22323f; border-radius: 5px; background: #0e151b; color: #cbd5e1; font: 500 11px 'Inter', sans-serif; cursor: pointer; }
-  .vx-reset:hover { border-color: #14b8a6; color: #2dd4bf; }
-  .vx-reset:focus-visible, .vx-tabs button:focus-visible, .vx-skill:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
-  .vx-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid #22323f; }
-  .vx-tabs button { padding: 4px 10px; border: 1px solid #22323f; border-radius: 6px; background: #131d25; color: #cbd5e1; font: 500 12px 'Inter', sans-serif; cursor: pointer; }
-  .vx-tabs button[aria-selected="true"] { border-color: #14b8a6; background: rgba(20,184,166,.18); color: #f1f5f9; font-weight: 600; }
+  .vx-reset { margin-left: auto; padding: 2px 8px; border: 1px solid #c9c4bc; border-radius: 5px; background: #ffffff; color: #56524c; font: 500 11px 'Inter', sans-serif; cursor: pointer; }
+  .vx-reset:hover { border-color: #0f766e; color: #0f766e; background: #f0fdfa; }
+  .vx-reset:focus-visible, .vx-tabs button:focus-visible, .vx-skill:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+  .vx-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid #dcd9d4; background: #ffffff; }
+  .vx-tabs button { padding: 4px 10px; border: 1px solid #dcd9d4; border-radius: 6px; background: #f8f7f5; color: #56524c; font: 500 12px 'Inter', sans-serif; cursor: pointer; }
+  .vx-tabs button:hover { border-color: #857f76; color: #1a1917; }
+  .vx-tabs button[aria-selected="true"] { border-color: #0f766e; background: #0f766e; color: #ffffff; font-weight: 600; }
   .vx-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 14px; padding: 14px; align-items: stretch; overflow: hidden; }
   .vx-left { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
   .vx-job-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .vx-job-title { margin: 0; font: 600 13px/1.3 'Space Grotesk', sans-serif; color: #f1f5f9; }
+  .vx-job-title { margin: 0; font: 600 13px/1.3 'Space Grotesk', sans-serif; color: #1a1917; }
   .vx-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 99px; font: 600 10px/1.3 'JetBrains Mono', monospace; }
-  .vx-badge.is-neutral { background: rgba(20,184,166,.14); border: 1px solid rgba(45,212,191,.35); color: #5eead4; }
-  .vx-badge.is-warn { background: rgba(245,158,11,.15); border: 1px solid rgba(251,191,36,.42); color: #fcd34d; }
-  .vx-hint { margin: 0; font-size: 11.5px; color: #94a3b8; }
+  .vx-badge.is-neutral { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
+  .vx-badge.is-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .vx-hint { margin: 0; font-size: 11.5px; color: #56524c; }
   .vx-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .vx-skill { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid #263544; border-radius: 7px; background: #131d25; color: #94a3b8; font: 500 11.5px/1.2 'JetBrains Mono', monospace; text-align: left; cursor: pointer; transition: border-color .15s, background-color .15s, color .15s; }
-  .vx-skill[aria-pressed="true"] { border-color: #14b8a6; background: rgba(20,184,166,.16); color: #f1f5f9; }
-  .vx-skill-mark { flex: none; width: 14px; font-weight: 700; text-align: center; color: #64748b; }
-  .vx-skill[aria-pressed="true"] .vx-skill-mark { color: #2dd4bf; }
-  .vx-right { display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 12px 14px; border: 1px solid #22323f; border-radius: 8px; background: #131d25; min-width: 0; }
+  .vx-skill { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px dashed #b8b2a8; border-radius: 7px; background: #f8f7f5; color: #56524c; font: 500 11.5px/1.2 'JetBrains Mono', monospace; text-align: left; cursor: pointer; transition: border-color .15s, background-color .15s, color .15s; }
+  .vx-skill:hover { border-color: #0f766e; color: #1a1917; }
+  .vx-skill[aria-pressed="true"] { border: 1px solid #0f766e; background: #f0fdfa; color: #1a1917; font-weight: 600; }
+  .vx-skill-mark { flex: none; width: 14px; font-weight: 700; text-align: center; color: #857f76; }
+  .vx-skill[aria-pressed="true"] .vx-skill-mark { color: #0f766e; }
+  .vx-right { display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 12px 14px; border: 1px solid #dcd9d4; border-radius: 8px; background: #f8f7f5; min-width: 0; }
   .vx-score-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .vx-score-label { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
-  .vx-score-val { font: 700 28px/1 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; color: #2dd4bf; }
-  .vx-score-val small { font: 500 12px 'JetBrains Mono', monospace; color: #94a3b8; margin-left: 2px; }
-  .vx-panel[data-fit-tier="mid"] .vx-score-val { color: #fbbf24; }
-  .vx-panel[data-fit-tier="low"] .vx-score-val { color: #fb7185; }
-  .vx-panel[data-fit-tier="none"] .vx-score-val { color: #94a3b8; }
+  .vx-score-label { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #56524c; }
+  .vx-score-val { font: 700 28px/1 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; color: #0f766e; }
+  .vx-score-val small { font: 500 12px 'JetBrains Mono', monospace; color: #56524c; margin-left: 2px; }
+  .vx-panel[data-fit-tier="mid"] .vx-score-val { color: #b45309; }
+  .vx-panel[data-fit-tier="low"] .vx-score-val { color: #be123c; }
+  .vx-panel[data-fit-tier="none"] .vx-score-val { color: #56524c; }
   .vx-dims { display: grid; gap: 7px; }
   .vx-dim { display: grid; gap: 3px; }
-  .vx-dim-head { display: flex; justify-content: space-between; font: 500 11px 'JetBrains Mono', monospace; color: #cbd5e1; }
-  .vx-dim-head b { font-weight: 600; color: #f1f5f9; font-variant-numeric: tabular-nums; }
-  .vx-bar { height: 5px; border-radius: 99px; background: #1e2d3a; overflow: hidden; }
-  .vx-bar i { display: block; height: 100%; border-radius: 99px; background: #14b8a6; transition: width .2s ease; }
+  .vx-dim-head { display: flex; justify-content: space-between; font: 500 11px 'JetBrains Mono', monospace; color: #56524c; }
+  .vx-dim-head b { font-weight: 600; color: #1a1917; font-variant-numeric: tabular-nums; }
+  .vx-bar { height: 5px; border-radius: 99px; background: #e6e2da; overflow: hidden; }
+  .vx-bar i { display: block; height: 100%; border-radius: 99px; background: #0f766e; transition: width .2s ease; }
   .vx-bar i.is-full { width: 100%; }
-  .vx-dim-req .vx-bar i { background: #2dd4bf; }
-  .vx-panel[data-fit-tier="mid"] .vx-dim-req .vx-bar i { background: #fbbf24; }
-  .vx-panel[data-fit-tier="low"] .vx-dim-req .vx-bar i { background: #fb7185; }
-  .vx-gaps { margin: auto 0 0; font: 400 11px/1.35 'Inter', sans-serif; color: #94a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .vx-foot { padding: 6px 12px; border-top: 1px solid #22323f; background: #131d25; font: 500 10.5px 'JetBrains Mono', monospace; color: #8b949e; }
+  .vx-dim-req .vx-bar i { background: #0f766e; }
+  .vx-panel[data-fit-tier="mid"] .vx-dim-req .vx-bar i { background: #d97706; }
+  .vx-panel[data-fit-tier="low"] .vx-dim-req .vx-bar i { background: #e11d48; }
+  .vx-dim.is-reduced .vx-bar i { background: #d97706; }
+  .vx-gaps { margin: auto 0 0; font: 400 11px/1.35 'Inter', sans-serif; color: #56524c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vx-foot { padding: 6px 12px; border-top: 1px solid #dcd9d4; background: #f8f7f5; font: 500 10.5px 'JetBrains Mono', monospace; color: #56524c; }
 
   /* Preço Afiado: full-bleed navy header, lime highlight, katana cut, 2-col calculator (Poppins loads only after [data-demo-started]) */
   .demo-precoafiado { background: #f7f8f2; color: #16154c; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; }
@@ -2508,22 +2511,22 @@
                         <div class="vx-bar" aria-hidden="true"><i data-vx-req-bar></i></div>
                       </div>
                       <div class="vx-dim">
-                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimArea">Área</span><b>20/20</b></div>
-                        <div class="vx-bar" aria-hidden="true"><i class="is-full"></i></div>
+                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimArea">Área</span><b data-vx-area-pts>20/20</b></div>
+                        <div class="vx-bar" aria-hidden="true"><i data-vx-area-bar class="is-full"></i></div>
                       </div>
                       <div class="vx-dim">
-                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimLoc">Localização</span><b>20/20</b></div>
-                        <div class="vx-bar" aria-hidden="true"><i class="is-full"></i></div>
+                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimLoc">Localização</span><b data-vx-loc-pts>20/20</b></div>
+                        <div class="vx-bar" aria-hidden="true"><i data-vx-loc-bar class="is-full"></i></div>
                       </div>
                       <div class="vx-dim">
-                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimLvl">Nível</span><b>15/15</b></div>
-                        <div class="vx-bar" aria-hidden="true"><i class="is-full"></i></div>
+                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimLvl">Nível</span><b data-vx-lvl-pts>15/15</b></div>
+                        <div class="vx-bar" aria-hidden="true"><i data-vx-lvl-bar class="is-full"></i></div>
                       </div>
                     </div>
                     <p class="vx-gaps" data-vx-gaps aria-live="polite"></p>
                   </div>
                 </div>
-                <div class="vx-foot" data-i18n="proj.demo.vagaxcore.foot">Regras fixas, sem IA · 100% local · Windows, macOS e Linux</div>
+                <div class="vx-foot" data-i18n="proj.demo.vagaxcore.foot">Cálculo transparente (0–100) · 100% local · Windows, macOS e Linux</div>
               </div>
             </div>
             <div class="info">
@@ -2532,7 +2535,7 @@
               <p class="role" data-i18n="proj.vagaxcore.role">Projeto pessoal · v1.0.0 · Windows, macOS e Linux</p>
               <dl class="tldr">
                 <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.vagaxcore.what">Agregador local de vagas para o Brasil, gratuito e sem login, que calcula a aderência (Fit 0–100) com o seu currículo.</dd></div>
-                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.vagaxcore.how">Coleta vagas públicas (Gupy, Sólides, Quickin, LinkedIn público e outras), limpa texto oculto e prompt injection, calcula o Fit com regras fixas (sem IA) e traz Kanban local.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.vagaxcore.how">Coleta vagas públicas (Gupy, Sólides, Quickin, LinkedIn público e outras), limpa texto oculto e prompt injection, calcula o Fit por critérios abertos e traz Kanban local.</dd></div>
                 <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.vagaxcore.result">v1.0.0 local-first com alertas de acúmulo de função/nível e simulador interativo na página.</dd></div>
               </dl>
               <div class="actions">
@@ -3327,7 +3330,7 @@
         'proj.veripkg.site': 'Abrir página e simulador', 'proj.veripkg.github': 'Código no GitHub',
         'proj.vagaxcore.name': 'VagaXcore', 'proj.vagaxcore.sub': 'Python · Local-First', 'proj.vagaxcore.role': 'Projeto pessoal · v1.0.0 · Windows, macOS e Linux',
         'proj.vagaxcore.what': 'Agregador local de vagas para o Brasil, gratuito e sem login, que calcula a aderência (Fit 0–100) com o seu currículo.',
-        'proj.vagaxcore.how': 'Coleta vagas públicas (Gupy, Sólides, Quickin, LinkedIn público e outras), limpa texto oculto e prompt injection, calcula o Fit com regras fixas (sem IA) e traz Kanban local.',
+        'proj.vagaxcore.how': 'Coleta vagas públicas (Gupy, Sólides, Quickin, LinkedIn público e outras), limpa texto oculto e prompt injection, calcula o Fit por critérios abertos e traz Kanban local.',
         'proj.vagaxcore.result': 'v1.0.0 local-first com alertas de acúmulo de função/nível e simulador interativo na página.',
         'proj.vagaxcore.site': 'Abrir site e baixar', 'proj.vagaxcore.github': 'Código no GitHub',
         'proj.demo.vagaxcore.title': 'VagaXcore — Nota detalhada', 'proj.demo.vagaxcore.clear': 'Limpar seleção', 'proj.demo.vagaxcore.example': 'Ver exemplo',
@@ -3335,11 +3338,11 @@
         'proj.demo.vagaxcore.hint': 'Marque o que está no seu currículo:', 'proj.demo.vagaxcore.fitLabel': 'Fit da vaga',
         'proj.demo.vagaxcore.dimReq': 'Requisitos', 'proj.demo.vagaxcore.dimArea': 'Área', 'proj.demo.vagaxcore.dimLoc': 'Localização', 'proj.demo.vagaxcore.dimLvl': 'Nível',
         'proj.demo.vagaxcore.gapsPrefix': 'Falta: ', 'proj.demo.vagaxcore.gapsNone': 'Nenhum requisito faltando.', 'proj.demo.vagaxcore.gapsEmpty': 'Nenhuma habilidade marcada nesta trilha.',
-        'proj.demo.vagaxcore.foot': 'Regras fixas, sem IA · 100% local · Windows, macOS e Linux',
-        'proj.demo.vagaxcore.jobDevsecops': 'Analista DevSecOps · Remoto', 'proj.demo.vagaxcore.badgeDevsecops': 'Regras fixas, sem IA',
-        'proj.demo.vagaxcore.jobBackend': 'Dev Backend Júnior · Híbrido', 'proj.demo.vagaxcore.badgeBackend': '⚠ Júnior (exige +exp.)',
+        'proj.demo.vagaxcore.foot': 'Cálculo transparente (0–100) · 100% local · Windows, macOS e Linux',
+        'proj.demo.vagaxcore.jobDevsecops': 'Analista DevSecOps · Remoto', 'proj.demo.vagaxcore.badgeDevsecops': '✓ Alinhada · sem alertas',
+        'proj.demo.vagaxcore.jobBackend': 'Dev Backend Sênior · Híbrido', 'proj.demo.vagaxcore.badgeBackend': '⚠ Sênior (nível acima · teto 60)',
         'proj.demo.vagaxcore.jobData': 'Analista de Dados / BI · Remoto', 'proj.demo.vagaxcore.badgeData': 'Possui teste técnico',
-        'proj.demo.vagaxcore.jobDesign': 'Designer UX/UI · Remoto', 'proj.demo.vagaxcore.badgeDesign': '⚠ Acúmulo: social media',
+        'proj.demo.vagaxcore.jobDesign': 'Designer UX/UI Sênior · Remoto', 'proj.demo.vagaxcore.badgeDesign': '⚠ Sênior · acúmulo: social media',
         'proj.demo.vagaxcore.skillUsability': 'Usabilidade',
         'proj.precoafiado.name': 'Preço Afiado', 'proj.precoafiado.sub': 'Possamai Software Studio', 'proj.precoafiado.role': 'Concepção, curadoria de dados, backend, frontend e deploy · Possamai Software Studio',
         'proj.precoafiado.what': 'Guias e comparador independente de whey protein e creatina — nenhuma marca paga para aparecer.',
@@ -3598,7 +3601,7 @@
         'proj.veripkg.site': 'Open page & simulator', 'proj.veripkg.github': 'Code on GitHub',
         'proj.vagaxcore.name': 'VagaXcore', 'proj.vagaxcore.sub': 'Python · Local-First', 'proj.vagaxcore.role': 'Personal project · v1.0.0 · Windows, macOS & Linux',
         'proj.vagaxcore.what': 'Free, no-login, local-first job aggregator for Brazil that scores how well each posting fits your resume (0–100).',
-        'proj.vagaxcore.how': 'Collects public postings (Gupy, Sólides, Quickin, public LinkedIn and more), strips hidden text and prompt injection, computes Fit with deterministic rules (no AI), and includes a local Kanban board.',
+        'proj.vagaxcore.how': 'Collects public postings (Gupy, Sólides, Quickin, public LinkedIn and more), strips hidden text and prompt injection, scores Fit with transparent criteria, and includes a local Kanban board.',
         'proj.vagaxcore.result': 'v1.0.0 local-first release with scope-creep/level alerts and an interactive simulator on its landing page.',
         'proj.vagaxcore.site': 'Open site & download', 'proj.vagaxcore.github': 'Code on GitHub',
         'proj.demo.vagaxcore.title': 'VagaXcore — Detailed score', 'proj.demo.vagaxcore.clear': 'Clear selection', 'proj.demo.vagaxcore.example': 'Show example',
@@ -3606,11 +3609,11 @@
         'proj.demo.vagaxcore.hint': 'Check what is on your resume:', 'proj.demo.vagaxcore.fitLabel': 'Job Fit',
         'proj.demo.vagaxcore.dimReq': 'Requirements', 'proj.demo.vagaxcore.dimArea': 'Area', 'proj.demo.vagaxcore.dimLoc': 'Location', 'proj.demo.vagaxcore.dimLvl': 'Level',
         'proj.demo.vagaxcore.gapsPrefix': 'Missing: ', 'proj.demo.vagaxcore.gapsNone': 'No missing requirements.', 'proj.demo.vagaxcore.gapsEmpty': 'No skills selected on this track.',
-        'proj.demo.vagaxcore.foot': 'Fixed rules, no AI · 100% local · Windows, macOS & Linux',
-        'proj.demo.vagaxcore.jobDevsecops': 'DevSecOps Engineer · Remote', 'proj.demo.vagaxcore.badgeDevsecops': 'Fixed rules, no AI',
-        'proj.demo.vagaxcore.jobBackend': 'Junior Backend Dev · Hybrid', 'proj.demo.vagaxcore.badgeBackend': '⚠ Junior (asks +exp.)',
+        'proj.demo.vagaxcore.foot': 'Transparent scoring (0–100) · 100% local · Windows, macOS & Linux',
+        'proj.demo.vagaxcore.jobDevsecops': 'DevSecOps Engineer · Remote', 'proj.demo.vagaxcore.badgeDevsecops': '✓ Aligned · no alerts',
+        'proj.demo.vagaxcore.jobBackend': 'Senior Backend Dev · Hybrid', 'proj.demo.vagaxcore.badgeBackend': '⚠ Senior (above level · cap 60)',
         'proj.demo.vagaxcore.jobData': 'Data / BI Analyst · Remote', 'proj.demo.vagaxcore.badgeData': 'Technical test',
-        'proj.demo.vagaxcore.jobDesign': 'UX/UI Designer · Remote', 'proj.demo.vagaxcore.badgeDesign': '⚠ Scope creep: social media',
+        'proj.demo.vagaxcore.jobDesign': 'Senior UX/UI Designer · Remote', 'proj.demo.vagaxcore.badgeDesign': '⚠ Senior · scope creep: social media',
         'proj.demo.vagaxcore.skillUsability': 'Usability',
         'proj.precoafiado.name': 'Preço Afiado', 'proj.precoafiado.sub': 'Possamai Software Studio', 'proj.precoafiado.role': 'Concept, data curation, backend, frontend and deploy · Possamai Software Studio',
         'proj.precoafiado.what': 'Independent, sourced guides and comparison for whey protein and creatine — no brand pays to appear.',
@@ -5270,7 +5273,7 @@
                 { name: 'The evolution of phishing — Education in Cybersecurity (final paper)', group: 'Academic & outreach', license: 'CC BY 4.0', year: 2026, url: 'https://thales-salata.dev/phishing/', grade: 9.5, description: 'A cybersecurity education intervention on Portal Sophia-CT: a short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted for VESPAS\' Con 26.' },
                 { name: 'Anti-Phishing Challenge', group: 'Academic & outreach', license: 'MIT', url: 'https://thales-salata.dev/phishing/desafio/', stack: ['Phishing', 'Typosquatting', 'JavaScript'], description: 'A five-level progressive game where you spot fake look-alike links, built for the VESPAS booth at Tecnológica 2026.' },
                 { name: 'AInjection', group: 'Academic & outreach', url: 'https://thales-salata.dev/ainjection/', stack: ['CTF', 'Prompt Injection', 'OWASP Top 10', 'OWASP GenAI Top 10', 'Trust Boundaries', 'MITRE ATT&CK', 'TypeScript'], description: 'A CTF challenge on prompt injection in LLM applications, themed around Vila do Chaves with three levels featuring MadrugaBot.' },
-                { name: 'VagaXcore', group: 'Personal', license: 'MIT', url: 'https://vagaxcore.thales-salata.dev/', stack: ['Python', 'Flask', 'Docker'], description: 'Local-first, free, open-source job aggregator for Brazil with no login or auto-apply: strips hidden text from public postings, computes a transparent rule-based 0–100 Fit score (no AI), flags scope creep and out-of-level listings, and includes a local Kanban board (v1.0.0).' },
+                { name: 'VagaXcore', group: 'Personal', license: 'MIT', url: 'https://vagaxcore.thales-salata.dev/', stack: ['Python', 'Flask', 'Docker'], description: 'Local-first, free, open-source job aggregator for Brazil with no login or auto-apply: strips hidden text from public postings, computes a transparent 0–100 Fit score (transparent criteria), flags scope creep and out-of-level listings, and includes a local Kanban board (v1.0.0).' },
                 { name: 'VeriPkg', group: 'Personal', license: 'MIT', url: 'https://veripkg.thales-salata.dev/', stack: ['Go', 'OpenPGP', 'SHA-256'], description: 'Single static Go binary that verifies out-of-band downloads (curl | bash, bootstrap .deb/.rpm, tarballs) and reports the exact trust tier proven.' },
                 { name: 'Guide2Achieve', group: 'Personal', license: 'MIT', url: 'https://github.com/Taresu/Guide2Achieve', stack: ['Python', 'Linux', 'X11'], description: 'Every Steam achievement becomes an on-screen trophy — with a Platinum moment at 100%, in-game panel and Trophy Room. Linux with X11; v0.2.0 pre-release.' },
                 { name: 'Preço Afiado', group: 'For organizations', url: 'https://precoafiado.com.br/', stack: ['Python', 'SQLite', 'Astro', 'Cloudflare Workers', 'Pagefind'], description: 'Independent, sourced guides and comparison for whey protein and creatine — no brand pays to appear — with 239 products analyzed (Possamai Software Studio).' },
