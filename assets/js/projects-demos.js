@@ -1,4 +1,4 @@
-// On-demand interactive demos for the eight showcase projects.
+// On-demand interactive demos for the nine showcase projects.
 // Media and Poppins load only when their demo starts.
 (function () {
   'use strict';
@@ -679,6 +679,152 @@
     };
   })();
 
+  // ── VagaXcore: deterministic Fit 0–100 simulator (same formula as vagaxcore/site/score.js) ──
+  const vagaxcore = (() => {
+    const demo = $('.demo[data-demo="vagaxcore"]');
+    const panel = $('[data-vx-panel]', demo);
+    const tabs = $$('[data-vx-track]', demo);
+    const jobEl = $('[data-vx-job]', demo);
+    const badgeEl = $('[data-vx-badge]', demo);
+    const skillsEl = $('[data-vx-skills]', demo);
+    const scoreEl = $('[data-vx-score]', demo);
+    const reqPtsEl = $('[data-vx-req-pts]', demo);
+    const reqBarEl = $('[data-vx-req-bar]', demo);
+    const gapsEl = $('[data-vx-gaps]', demo);
+    const resetEl = $('[data-vx-reset]', demo);
+
+    const OTHER_POINTS = 55; // 20 (Area) + 20 (Location) + 15 (Level)
+    const TRACKS = {
+      devsecops: {
+        jobKey: 'proj.demo.vagaxcore.jobDevsecops',
+        badgeKey: 'proj.demo.vagaxcore.badgeDevsecops',
+        warn: false,
+        skills: ['CI/CD', 'IAM', 'SAST', 'Python', 'Kubernetes', 'OWASP'],
+      },
+      backend: {
+        jobKey: 'proj.demo.vagaxcore.jobBackend',
+        badgeKey: 'proj.demo.vagaxcore.badgeBackend',
+        warn: true,
+        skills: ['Java', 'Git', 'SQL', 'AWS', 'CI/CD', 'Docker'],
+      },
+      data: {
+        jobKey: 'proj.demo.vagaxcore.jobData',
+        badgeKey: 'proj.demo.vagaxcore.badgeData',
+        warn: false,
+        skills: ['SQL', 'Power BI', 'Python', 'Excel', 'DAX', 'ETL'],
+      },
+      design: {
+        jobKey: 'proj.demo.vagaxcore.jobDesign',
+        badgeKey: 'proj.demo.vagaxcore.badgeDesign',
+        warn: true,
+        skills: ['Figma', 'Usabilidade', 'Sketch', 'Adobe XD', 'HTML', 'CSS'],
+      },
+    };
+    const SKILL_KEYS = { Usabilidade: 'proj.demo.vagaxcore.skillUsability' };
+
+    const known = new Set();
+    let currentTrack = 'devsecops';
+    let userCleared = false;
+
+    function requirementPoints(knownCount, total) {
+      const prior = (2 * Math.max(0, 6 - total)) / 6;
+      const points = (45 * (knownCount + prior / 2)) / (total + prior);
+      const rounded = Math.round(points);
+      return rounded - points === 0.5 && rounded % 2 ? rounded - 1 : rounded;
+    }
+
+    function skillLabel(skill) {
+      return SKILL_KEYS[skill] ? t(SKILL_KEYS[skill]) : skill;
+    }
+
+    function seedTrack(id) {
+      TRACKS[id].skills.slice(0, 4).forEach(skill => known.add(skill));
+    }
+
+    function render() {
+      const track = TRACKS[currentTrack];
+      tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.vxTrack === currentTrack)));
+      jobEl.textContent = t(track.jobKey);
+      badgeEl.textContent = t(track.badgeKey);
+      badgeEl.className = `vx-badge ${track.warn ? 'is-warn' : 'is-neutral'}`;
+
+      const buttons = track.skills.map(skill => {
+        const active = known.has(skill);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vx-skill';
+        btn.dataset.vxSkill = skill;
+        btn.setAttribute('aria-pressed', String(active));
+        const mark = document.createElement('span');
+        mark.className = 'vx-skill-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = active ? '✓' : '–';
+        const label = document.createElement('span');
+        label.textContent = skillLabel(skill);
+        btn.append(mark, label);
+        btn.addEventListener('click', () => {
+          if (known.has(skill)) known.delete(skill);
+          else {
+            known.add(skill);
+            userCleared = false;
+          }
+          render();
+        });
+        return btn;
+      });
+      skillsEl.replaceChildren(...buttons);
+
+      const total = track.skills.length;
+      const missing = track.skills.filter(skill => !known.has(skill));
+      const matches = total - missing.length;
+      const reqPts = matches ? requirementPoints(matches, total) : 0;
+      const score = matches ? OTHER_POINTS + reqPts : 0;
+      const tier = matches === 0 ? 'none' : matches <= 2 ? 'low' : matches === 3 ? 'mid' : matches === 4 ? 'good' : 'high';
+
+      panel.dataset.fitTier = tier;
+      scoreEl.textContent = matches ? String(score) : '?';
+      reqPtsEl.textContent = matches ? `${reqPts}/45` : '?/45';
+      reqBarEl.style.width = matches ? `${Math.round((reqPts / 45) * 100)}%` : '0%';
+      resetEl.textContent = matches ? t('proj.demo.vagaxcore.clear') : t('proj.demo.vagaxcore.example');
+      gapsEl.textContent = !matches
+        ? t('proj.demo.vagaxcore.gapsEmpty')
+        : missing.length
+          ? `${t('proj.demo.vagaxcore.gapsPrefix')}${missing.map(skillLabel).join(', ')}`
+          : t('proj.demo.vagaxcore.gapsNone');
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const next = tab.dataset.vxTrack;
+        if (!TRACKS[next]) return;
+        currentTrack = next;
+        const hasMatch = TRACKS[next].skills.some(skill => known.has(skill));
+        if (!hasMatch && !userCleared) seedTrack(next);
+        render();
+      });
+    });
+
+    resetEl.addEventListener('click', () => {
+      const skills = TRACKS[currentTrack].skills;
+      if (skills.some(skill => known.has(skill))) {
+        skills.forEach(skill => known.delete(skill));
+        userCleared = true;
+      } else {
+        userCleared = false;
+        seedTrack(currentTrack);
+      }
+      render();
+    });
+
+    return {
+      start() {
+        if (!known.size) seedTrack(currentTrack);
+        render();
+      },
+      render,
+    };
+  })();
+
   // ── Preço Afiado: real-cost calculator + side-by-side comparison (fictional products) ──
   const precoafiado = (() => {
     const demo = $('.demo[data-demo="precoafiado"]');
@@ -1271,7 +1417,7 @@
     };
   })();
 
-  const demos = { tcc, tubarao, ainjection, guide2achieve, veripkg, precoafiado, portal, voip };
+  const demos = { tcc, tubarao, ainjection, guide2achieve, veripkg, vagaxcore, precoafiado, portal, voip };
   const started = new Set();
   let sectionSeen = false;
 

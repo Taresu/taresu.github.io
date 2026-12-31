@@ -96,11 +96,11 @@
           },
           {
             "@type": "SoftwareSourceCode",
-            "name": "Guide2Achieve",
-            "url": "https://github.com/Taresu/Guide2Achieve",
-            "codeRepository": "https://github.com/Taresu/Guide2Achieve",
+            "name": "VagaXcore",
+            "url": "https://vagaxcore.thales-salata.dev/",
+            "codeRepository": "https://github.com/Taresu/vagaxcore",
             "license": "https://opensource.org/licenses/MIT",
-            "description": "Cada conquista da Steam vira um troféu por cima do jogo — com momento Platina ao fazer 100%.",
+            "description": "Agregador local de vagas para o Brasil, gratuito e sem login, que calcula a aderência (Fit 0–100) com o seu currículo.",
             "programmingLanguage": "Python"
           },
           {
@@ -111,6 +111,15 @@
             "license": "https://opensource.org/licenses/MIT",
             "description": "Verifica downloads fora do gerenciador de pacotes (curl | bash, .deb/.rpm, tarballs) antes de executar.",
             "programmingLanguage": "Go"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Guide2Achieve",
+            "url": "https://github.com/Taresu/Guide2Achieve",
+            "codeRepository": "https://github.com/Taresu/Guide2Achieve",
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "Cada conquista da Steam vira um troféu por cima do jogo — com momento Platina ao fazer 100%.",
+            "programmingLanguage": "Python"
           },
           {
             "@type": "WebSite",
@@ -1055,6 +1064,7 @@
   .thumb-ainjection { background-image: url('assets/projects/thumb-ainjection.webp'); }
   .thumb-guide2achieve { background-image: url('assets/projects/thumb-guide2achieve.webp'); }
   .thumb-veripkg { background-image: url('assets/projects/thumb-veripkg.webp'); }
+  .thumb-vagaxcore { background-image: url('assets/projects/thumb-vagaxcore.webp'); }
   .thumb-precoafiado { background-image: url('assets/projects/thumb-precoafiado.webp'); }
   .thumb-portal { background-image: url('assets/projects/thumb-portal.webp'); }
   .thumb-voip { background-image: url('assets/projects/thumb-voip.webp'); }
@@ -1077,7 +1087,7 @@
   @media (max-width: 900px) {
     #projetos[data-vitrine-ready] .pv-rail-status { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding-bottom: 12px; font: 500 11px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; color: #8B98AC; }
     .pv-rail-group { color: #C4B5FD; }
-    .pv-rail-bar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+    .pv-rail-bar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
     .pv-rail-bar i { height: 3px; border-radius: 2px; background: #1E2A3A; transition: background .3s; }
     .pv-rail-bar i.is-on { background: #00FF87; }
     #projetos[data-vitrine-ready] .pv-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 8px; scroll-padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -1093,7 +1103,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     #projetos .pv-proj, #projetos .pv-proj.is-active, .pv-thumb, .pv-spine-item, .pv-rail-bar i,
-    .po-frame, .po-num-item, .pv-visit, .vo-grid i, .g2a-play, .tcc-poster-badge, .tcc-overview .tcc-mat { transition: none !important; animation: none !important; }
+    .po-frame, .po-num-item, .pv-visit, .vo-grid i, .g2a-play, .tcc-poster-badge, .tcc-overview .tcc-mat,
+    .vx-skill, .vx-bar i { transition: none !important; animation: none !important; }
   }
 
   /* ═══════════ Projects showcase: interactive demos ═══════════ */
@@ -1294,6 +1305,51 @@
   .t-bold { font-weight: 700; } .t-dim { color: #8b949e; } .t-cyan { color: #39c5cf; }
   .vp-note { margin: 9px 0 0; font: 400 12px/1.45 'Inter', system-ui, sans-serif; color: #9da7b3; }
   .vp-foot { padding: 6px 12px; border-top: 1px solid #30363d; background: #161b22; font: 500 10.5px 'JetBrains Mono', monospace; color: #8b949e; }
+
+  /* VagaXcore: deterministic Fit 0–100 simulator */
+  .demo-vagaxcore { background: #0b1117; padding: 18px 28px; }
+  .vx-panel { height: 100%; display: flex; flex-direction: column; border: 1px solid #22323f; border-radius: 10px; background: #0e151b; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; color: #e2e8f0; }
+  .vx-top { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: #131d25; border-bottom: 1px solid #22323f; font: 600 12px 'JetBrains Mono', monospace; color: #94a3b8; }
+  .vx-mark { width: 18px; height: 18px; flex: none; }
+  .vx-reset { margin-left: auto; padding: 2px 8px; border: 1px solid #22323f; border-radius: 5px; background: #0e151b; color: #cbd5e1; font: 500 11px 'Inter', sans-serif; cursor: pointer; }
+  .vx-reset:hover { border-color: #14b8a6; color: #2dd4bf; }
+  .vx-reset:focus-visible, .vx-tabs button:focus-visible, .vx-skill:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+  .vx-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid #22323f; }
+  .vx-tabs button { padding: 4px 10px; border: 1px solid #22323f; border-radius: 6px; background: #131d25; color: #cbd5e1; font: 500 12px 'Inter', sans-serif; cursor: pointer; }
+  .vx-tabs button[aria-selected="true"] { border-color: #14b8a6; background: rgba(20,184,166,.18); color: #f1f5f9; font-weight: 600; }
+  .vx-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 14px; padding: 14px; align-items: stretch; overflow: hidden; }
+  .vx-left { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; }
+  .vx-job-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .vx-job-title { margin: 0; font: 600 13px/1.3 'Space Grotesk', sans-serif; color: #f1f5f9; }
+  .vx-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 99px; font: 600 10px/1.3 'JetBrains Mono', monospace; }
+  .vx-badge.is-neutral { background: rgba(20,184,166,.14); border: 1px solid rgba(45,212,191,.35); color: #5eead4; }
+  .vx-badge.is-warn { background: rgba(245,158,11,.15); border: 1px solid rgba(251,191,36,.42); color: #fcd34d; }
+  .vx-hint { margin: 0; font-size: 11.5px; color: #94a3b8; }
+  .vx-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .vx-skill { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid #263544; border-radius: 7px; background: #131d25; color: #94a3b8; font: 500 11.5px/1.2 'JetBrains Mono', monospace; text-align: left; cursor: pointer; transition: border-color .15s, background-color .15s, color .15s; }
+  .vx-skill[aria-pressed="true"] { border-color: #14b8a6; background: rgba(20,184,166,.16); color: #f1f5f9; }
+  .vx-skill-mark { flex: none; width: 14px; font-weight: 700; text-align: center; color: #64748b; }
+  .vx-skill[aria-pressed="true"] .vx-skill-mark { color: #2dd4bf; }
+  .vx-right { display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 12px 14px; border: 1px solid #22323f; border-radius: 8px; background: #131d25; min-width: 0; }
+  .vx-score-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .vx-score-label { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
+  .vx-score-val { font: 700 28px/1 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; color: #2dd4bf; }
+  .vx-score-val small { font: 500 12px 'JetBrains Mono', monospace; color: #94a3b8; margin-left: 2px; }
+  .vx-panel[data-fit-tier="mid"] .vx-score-val { color: #fbbf24; }
+  .vx-panel[data-fit-tier="low"] .vx-score-val { color: #fb7185; }
+  .vx-panel[data-fit-tier="none"] .vx-score-val { color: #94a3b8; }
+  .vx-dims { display: grid; gap: 7px; }
+  .vx-dim { display: grid; gap: 3px; }
+  .vx-dim-head { display: flex; justify-content: space-between; font: 500 11px 'JetBrains Mono', monospace; color: #cbd5e1; }
+  .vx-dim-head b { font-weight: 600; color: #f1f5f9; font-variant-numeric: tabular-nums; }
+  .vx-bar { height: 5px; border-radius: 99px; background: #1e2d3a; overflow: hidden; }
+  .vx-bar i { display: block; height: 100%; border-radius: 99px; background: #14b8a6; transition: width .2s ease; }
+  .vx-bar i.is-full { width: 100%; }
+  .vx-dim-req .vx-bar i { background: #2dd4bf; }
+  .vx-panel[data-fit-tier="mid"] .vx-dim-req .vx-bar i { background: #fbbf24; }
+  .vx-panel[data-fit-tier="low"] .vx-dim-req .vx-bar i { background: #fb7185; }
+  .vx-gaps { margin: auto 0 0; font: 400 11px/1.35 'Inter', sans-serif; color: #94a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vx-foot { padding: 6px 12px; border-top: 1px solid #22323f; background: #131d25; font: 500 10.5px 'JetBrains Mono', monospace; color: #8b949e; }
 
   /* Preço Afiado: full-bleed navy header, lime highlight, katana cut, 2-col calculator (Poppins loads only after [data-demo-started]) */
   .demo-precoafiado { background: #f7f8f2; color: #16154c; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; }
@@ -1570,7 +1626,29 @@
     .ai-bar { padding: 5px 8px; }
     .ai-log { padding: 5px 8px; font-size: 11px; }
     .ai-status { min-height: 18px; padding: 2px 8px; font-size: 10px; }
-    .demo-veripkg, .demo-portal, .demo-voip { padding: 12px; }
+    .demo-veripkg, .demo-vagaxcore, .demo-portal, .demo-voip { padding: 12px; }
+    .pv-proj .demo-vagaxcore { height: 396px; }
+    .vx-top { padding: 6px 10px; font-size: 10.5px; gap: 6px; }
+    .vx-top > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .vx-reset { padding: 2px 6px; font-size: 10px; white-space: nowrap; flex: none; }
+    .vx-tabs { padding: 6px 8px; gap: 4px; }
+    .vx-tabs button { padding: 3px 7px; font-size: 10.5px; }
+    .vx-body { grid-template-columns: 1fr; gap: 8px; padding: 8px 10px; align-content: center; }
+    .vx-left { gap: 6px; justify-content: start; }
+    .vx-job-title { font-size: 11.5px; }
+    .vx-badge { font-size: 9.5px; padding: 1px 6px; }
+    .vx-hint { font-size: 10.5px; }
+    .vx-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .vx-skill { padding: 5px 7px; font-size: 10px; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vx-skill-mark { width: 10px; }
+    .vx-right { padding: 8px 10px; gap: 6px; justify-content: start; }
+    .vx-score-val { font-size: 20px; }
+    .vx-dims { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+    .vx-dim-head { font-size: 9.5px; gap: 4px; }
+    .vx-dim-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vx-dim-head b { flex: none; white-space: nowrap; }
+    .vx-gaps { font-size: 10px; }
+    .vx-foot { display: none; }
     .vp-scen button { font-size: 11px; padding: 4px 7px; }
     .vp-body { font-size: 11px; }
     .vp-foot { display: none; }
@@ -1642,6 +1720,17 @@
     <symbol id="icon-shield-check" viewBox="0 0 24 24">
       <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
       <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-sliders-horizontal" viewBox="0 0 24 24">
+      <line x1="21" x2="14" y1="4" y2="4" />
+      <line x1="10" x2="3" y1="4" y2="4" />
+      <line x1="21" x2="12" y1="12" y2="12" />
+      <line x1="8" x2="3" y1="12" y2="12" />
+      <line x1="21" x2="16" y1="20" y2="20" />
+      <line x1="12" x2="3" y1="20" y2="20" />
+      <line x1="14" x2="14" y1="2" y2="6" />
+      <line x1="8" x2="8" y1="10" y2="14" />
+      <line x1="16" x2="16" y1="18" y2="22" />
     </symbol>
     <symbol id="icon-cloud-cog" viewBox="0 0 24 24">
       <path d="m10.852 19.772-.383.924" />
@@ -2166,8 +2255,9 @@
         <button type="button" class="pv-spine-item" data-project-target="tubarao" aria-controls="project-tubarao"><span class="pv-thumb thumb-tubarao" aria-hidden="true"></span><span><b data-i18n="proj.tubarao.name">Desafio Anti-Phishing</b><small data-i18n="proj.tubarao.sub">Jogo · VESPAS</small></span></button>
         <button type="button" class="pv-spine-item" data-project-target="ainjection" aria-controls="project-ainjection"><span class="pv-thumb thumb-ainjection" aria-hidden="true"></span><span><b data-i18n="proj.ainjection.name">AInjection</b><small data-i18n="proj.ainjection.sub">CTF · VESPAS</small></span></button>
         <p class="pv-spine-group" data-spine-group="personal" data-i18n="proj.group.personal">Pessoais · open source</p>
-        <button type="button" class="pv-spine-item" data-project-target="guide2achieve" aria-controls="project-guide2achieve"><span class="pv-thumb thumb-guide2achieve" aria-hidden="true"></span><span><b data-i18n="proj.guide2achieve.name">Guide2Achieve</b><small data-i18n="proj.guide2achieve.sub">Python · Linux</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="vagaxcore" aria-controls="project-vagaxcore"><span class="pv-thumb thumb-vagaxcore" aria-hidden="true"></span><span><b data-i18n="proj.vagaxcore.name">VagaXcore</b><small data-i18n="proj.vagaxcore.sub">Python · Local-First</small></span></button>
         <button type="button" class="pv-spine-item" data-project-target="veripkg" aria-controls="project-veripkg"><span class="pv-thumb thumb-veripkg" aria-hidden="true"></span><span><b data-i18n="proj.veripkg.name">VeriPkg</b><small data-i18n="proj.veripkg.sub">Go · CLI</small></span></button>
+        <button type="button" class="pv-spine-item" data-project-target="guide2achieve" aria-controls="project-guide2achieve"><span class="pv-thumb thumb-guide2achieve" aria-hidden="true"></span><span><b data-i18n="proj.guide2achieve.name">Guide2Achieve</b><small data-i18n="proj.guide2achieve.sub">Python · Linux</small></span></button>
         <p class="pv-spine-group" data-spine-group="orgs" data-i18n="proj.group.orgs">Para organizações</p>
         <button type="button" class="pv-spine-item" data-project-target="precoafiado" aria-controls="project-precoafiado"><span class="pv-thumb thumb-precoafiado" aria-hidden="true"></span><span><b data-i18n="proj.precoafiado.name">Preço Afiado</b><small data-i18n="proj.precoafiado.sub">Possamai Software Studio</small></span></button>
         <button type="button" class="pv-spine-item" data-project-target="portal" aria-controls="project-portal"><span class="pv-thumb thumb-portal" aria-hidden="true"></span><span><b data-i18n="proj.portal.name">Componentes do Portal UTFPR</b><small data-i18n="proj.portal.sub">Volto · Plone 6</small></span></button>
@@ -2377,55 +2467,83 @@
             </div>
           </article>
 
-          <!-- Guide2Achieve -->
-          <article id="project-guide2achieve" class="pv-proj" data-project="guide2achieve" data-group="personal" tabindex="-1">
-            <div class="demo demo-guide2achieve" data-demo="guide2achieve">
-              <div class="g2a-tabs" role="tablist" aria-label="Telas do Guide2Achieve" data-i18n-aria-label="proj.demo.g2a.tabsLabel">
-                <button type="button" role="tab" aria-selected="true" data-g2a="notif" data-i18n="proj.demo.g2a.tabNotif">Notificação</button>
-                <button type="button" role="tab" aria-selected="false" data-g2a="room" data-i18n="proj.demo.g2a.tabRoom">Sala de Troféus</button>
-                <button type="button" role="tab" aria-selected="false" data-g2a="panel" data-i18n="proj.demo.g2a.tabPanel">Painel</button>
-              </div>
-              <button type="button" class="g2a-expand" data-g2a-expand aria-haspopup="dialog"><span aria-hidden="true">⤢</span> <span data-i18n="proj.demo.g2a.fullscreen">Tela cheia</span></button>
-              <dialog class="g2a-viewer" data-g2a-viewer aria-label="Guide2Achieve em tela cheia" data-i18n-aria-label="proj.demo.g2a.viewerLabel">
-                <div class="g2a-viewer-bar">
-                  <strong data-g2a-viewer-title></strong>
-                  <button type="button" class="g2a-viewer-replay" data-g2a-viewer-replay hidden><span aria-hidden="true">↻</span> <span data-i18n="proj.demo.g2a.replay">ver de novo</span></button>
-                  <button type="button" class="g2a-viewer-close" data-g2a-viewer-close data-i18n="proj.demo.tcc.closePoster">Fechar</button>
+          <!-- VagaXcore -->
+          <article id="project-vagaxcore" class="pv-proj" data-project="vagaxcore" data-group="personal" tabindex="-1">
+            <div class="demo demo-vagaxcore" data-demo="vagaxcore">
+              <div class="vx-panel" data-vx-panel data-fit-tier="good">
+                <div class="vx-top">
+                  <svg class="vx-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="1" y="1" width="62" height="62" rx="14" fill="#0e151b" stroke="#22323f" stroke-width="2"/>
+                    <path d="M19 13 C24.8 22.8 27.6 27.4 27.6 32 C27.6 36.6 24.8 41.2 19 51" fill="none" stroke="#e2e8f0" stroke-width="6.4" stroke-linecap="round"/>
+                    <path d="M45 13 C39.2 22.8 36.4 27.4 36.4 32 C36.4 36.6 39.2 41.2 45 51" fill="none" stroke="#14b8a6" stroke-width="6.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="32" r="6.8" fill="#0e151b"/>
+                    <circle cx="32" cy="32" r="4.3" fill="#2dd4bf"/>
+                  </svg>
+                  <span data-i18n="proj.demo.vagaxcore.title">VagaXcore — Nota detalhada</span>
+                  <button type="button" class="vx-reset" data-vx-reset data-i18n="proj.demo.vagaxcore.clear">Limpar seleção</button>
                 </div>
-                <div class="g2a-viewer-stage"><img data-g2a-viewer-img alt=""/></div>
-              </dialog>
-              <div class="g2a-view" data-g2a-view="notif">
-                <img data-g2a-notif src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/notification-still.png" data-still="assets/guide2achieve/notification-still.png" data-gif="assets/guide2achieve/notification.gif" alt="Notificação de troféu de ouro aparecendo por cima de um jogo" data-i18n-alt="proj.demo.g2a.altNotif" width="720" height="405"/>
-                <button type="button" class="g2a-play" data-g2a-play data-i18n="proj.demo.g2a.play">▶ ver a notificação</button>
+                <div class="vx-tabs" role="tablist" aria-label="Trilhas de exemplo" data-i18n-aria-label="proj.demo.vagaxcore.tabsLabel">
+                  <button type="button" role="tab" aria-selected="true" data-vx-track="devsecops">DevSecOps</button>
+                  <button type="button" role="tab" aria-selected="false" data-vx-track="backend">Backend</button>
+                  <button type="button" role="tab" aria-selected="false" data-vx-track="data" data-i18n="proj.demo.vagaxcore.tabData">Dados &amp; BI</button>
+                  <button type="button" role="tab" aria-selected="false" data-vx-track="design">Design UX/UI</button>
+                </div>
+                <div class="vx-body">
+                  <div class="vx-left">
+                    <div class="vx-job-head">
+                      <p class="vx-job-title" data-vx-job></p>
+                      <span class="vx-badge is-neutral" data-vx-badge></span>
+                    </div>
+                    <p class="vx-hint" data-i18n="proj.demo.vagaxcore.hint">Marque o que está no seu currículo:</p>
+                    <div class="vx-skills" data-vx-skills role="group" aria-label="Requisitos da vaga" data-i18n-aria-label="proj.demo.vagaxcore.skillsLabel"></div>
+                  </div>
+                  <div class="vx-right">
+                    <div class="vx-score-row">
+                      <span class="vx-score-label" data-i18n="proj.demo.vagaxcore.fitLabel">Fit da vaga</span>
+                      <span class="vx-score-val" aria-live="polite"><span data-vx-score>85</span><small>/100</small></span>
+                    </div>
+                    <div class="vx-dims">
+                      <div class="vx-dim vx-dim-req">
+                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimReq">Requisitos</span><b data-vx-req-pts>30/45</b></div>
+                        <div class="vx-bar" aria-hidden="true"><i data-vx-req-bar></i></div>
+                      </div>
+                      <div class="vx-dim">
+                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimArea">Área</span><b>20/20</b></div>
+                        <div class="vx-bar" aria-hidden="true"><i class="is-full"></i></div>
+                      </div>
+                      <div class="vx-dim">
+                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimLoc">Localização</span><b>20/20</b></div>
+                        <div class="vx-bar" aria-hidden="true"><i class="is-full"></i></div>
+                      </div>
+                      <div class="vx-dim">
+                        <div class="vx-dim-head"><span data-i18n="proj.demo.vagaxcore.dimLvl">Nível</span><b>15/15</b></div>
+                        <div class="vx-bar" aria-hidden="true"><i class="is-full"></i></div>
+                      </div>
+                    </div>
+                    <p class="vx-gaps" data-vx-gaps aria-live="polite"></p>
+                  </div>
+                </div>
+                <div class="vx-foot" data-i18n="proj.demo.vagaxcore.foot">Regras fixas, sem IA · 100% local · Windows, macOS e Linux</div>
               </div>
-              <div class="g2a-view" data-g2a-view="room" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/trophy-room.webp" alt="Sala de Troféus com uma biblioteca fictícia de jogos" data-i18n-alt="proj.demo.g2a.altRoom" width="1280" height="800"/></div>
-              <div class="g2a-view g2a-panelview" data-g2a-view="panel" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/panel.webp" alt="Painel de controle do Guide2Achieve" data-i18n-alt="proj.demo.g2a.altPanel" width="560" height="1000"/></div>
-              <div class="g2a-tiers" role="group" aria-label="Raridade global vira troféu" data-i18n-aria-label="proj.demo.g2a.tiersLabel">
-                <audio data-g2a-audio="trophy" src="assets/projects/g2a-trophy.mp3" preload="none"></audio><audio data-g2a-audio="platinum" src="assets/projects/g2a-platinum.mp3" preload="none"></audio>
-                <p class="g2a-tiers-head" data-i18n="proj.demo.g2a.tiersHead">% de jogadores com a conquista define o troféu</p>
-                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/bronze.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierBronze">Bronze</b> <span data-i18n="proj.demo.g2a.tierBronzeRule">≥ 30%</span></span></span>
-                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/silver.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierSilver">Prata</b> <span data-i18n="proj.demo.g2a.tierSilverRule">10 a 29,9%</span></span></span>
-                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/gold.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierGold">Ouro</b> <span data-i18n="proj.demo.g2a.tierGoldRule">&lt; 10%</span></span></span>
-                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/platinum.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierPlatinumName">Platina</b> <span data-i18n="proj.demo.g2a.tierPlatinum">(todas as conquistas do jogo)</span></span></span>
-              </div>
-              <p class="demo-caption" data-i18n="proj.demo.g2a.caption">Imagens renderizadas pelo próprio app, com uma biblioteca fictícia.</p>
             </div>
             <div class="info">
-              <div class="pv-head-row"><p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="trophy" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-trophy"></use></svg><span data-i18n="proj.badge.mit">Open source · MIT</span></p><a class="pv-visit" data-visit-link href="https://github.com/Taresu/Guide2Achieve" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.visit.github">Ver no GitHub</span> <span aria-hidden="true">↗</span></a></div>
-              <h3 data-i18n="proj.guide2achieve.name">Guide2Achieve</h3>
-              <p class="role" data-i18n="proj.guide2achieve.role">Projeto pessoal · v0.2.0 pré-release</p>
+              <div class="pv-head-row"><p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="sliders-horizontal" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-sliders-horizontal"></use></svg><span data-i18n="proj.badge.mit">Open source · MIT</span></p><a class="pv-visit" data-visit-link href="https://vagaxcore.thales-salata.dev/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.visit.site">Abrir site</span> <span aria-hidden="true">↗</span></a></div>
+              <h3 data-i18n="proj.vagaxcore.name">VagaXcore</h3>
+              <p class="role" data-i18n="proj.vagaxcore.role">Projeto pessoal · v1.0.0 · Windows, macOS e Linux</p>
               <dl class="tldr">
-                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.guide2achieve.what">Cada conquista da Steam vira um troféu por cima do jogo — com momento Platina ao fazer 100%.</dd></div>
-                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.guide2achieve.how">Lê só arquivos locais da Steam (sem injetar código), define bronze/prata/ouro pela raridade e inclui painel in-game e Sala de Troféus.</dd></div>
-                <div><dt data-i18n="proj.dl.where">onde roda</dt><dd data-i18n="proj.guide2achieve.result">Linux com X11. Ainda não no Wayland nem no Windows.</dd></div>
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.vagaxcore.what">Agregador local de vagas para o Brasil, gratuito e sem login, que calcula a aderência (Fit 0–100) com o seu currículo.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.vagaxcore.how">Coleta vagas públicas (Gupy, Sólides, Quickin, LinkedIn público e outras), limpa texto oculto e prompt injection, calcula o Fit com regras fixas (sem IA) e traz Kanban local.</dd></div>
+                <div><dt data-i18n="proj.dl.result">resultado</dt><dd data-i18n="proj.vagaxcore.result">v1.0.0 local-first com alertas de acúmulo de função/nível e simulador interativo na página.</dd></div>
               </dl>
               <div class="actions">
-                <a class="cta" data-project-link data-g2a-link href="https://github.com/Taresu/Guide2Achieve" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.guide2achieve.cta">Conhecer no GitHub</span> <span aria-hidden="true">↗</span></a>
+                <a class="cta" data-project-link data-vagaxcore-link href="https://vagaxcore.thales-salata.dev/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.vagaxcore.site">Abrir site e baixar</span> <span aria-hidden="true">↗</span></a>
+                <a class="sub-link" data-project-secondary href="https://github.com/Taresu/vagaxcore" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.vagaxcore.github">Código no GitHub</span> <span aria-hidden="true">↗</span></a>
               </div>
               <div class="chips">
                 <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Python</span>
-                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Linux</span>
-                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">X11</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Flask</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Docker</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog" data-chip-href="https://github.com/Taresu/vagaxcore">GitHub</span>
               </div>
             </div>
           </article>
@@ -2476,6 +2594,59 @@
                 <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Supply Chain Security</span>
                 <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">OpenPGP</span>
                 <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">SHA-256</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Guide2Achieve -->
+          <article id="project-guide2achieve" class="pv-proj" data-project="guide2achieve" data-group="personal" tabindex="-1">
+            <div class="demo demo-guide2achieve" data-demo="guide2achieve">
+              <div class="g2a-tabs" role="tablist" aria-label="Telas do Guide2Achieve" data-i18n-aria-label="proj.demo.g2a.tabsLabel">
+                <button type="button" role="tab" aria-selected="true" data-g2a="notif" data-i18n="proj.demo.g2a.tabNotif">Notificação</button>
+                <button type="button" role="tab" aria-selected="false" data-g2a="room" data-i18n="proj.demo.g2a.tabRoom">Sala de Troféus</button>
+                <button type="button" role="tab" aria-selected="false" data-g2a="panel" data-i18n="proj.demo.g2a.tabPanel">Painel</button>
+              </div>
+              <button type="button" class="g2a-expand" data-g2a-expand aria-haspopup="dialog"><span aria-hidden="true">⤢</span> <span data-i18n="proj.demo.g2a.fullscreen">Tela cheia</span></button>
+              <dialog class="g2a-viewer" data-g2a-viewer aria-label="Guide2Achieve em tela cheia" data-i18n-aria-label="proj.demo.g2a.viewerLabel">
+                <div class="g2a-viewer-bar">
+                  <strong data-g2a-viewer-title></strong>
+                  <button type="button" class="g2a-viewer-replay" data-g2a-viewer-replay hidden><span aria-hidden="true">↻</span> <span data-i18n="proj.demo.g2a.replay">ver de novo</span></button>
+                  <button type="button" class="g2a-viewer-close" data-g2a-viewer-close data-i18n="proj.demo.tcc.closePoster">Fechar</button>
+                </div>
+                <div class="g2a-viewer-stage"><img data-g2a-viewer-img alt=""/></div>
+              </dialog>
+              <div class="g2a-view" data-g2a-view="notif">
+                <img data-g2a-notif src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/notification-still.png" data-still="assets/guide2achieve/notification-still.png" data-gif="assets/guide2achieve/notification.gif" alt="Notificação de troféu de ouro aparecendo por cima de um jogo" data-i18n-alt="proj.demo.g2a.altNotif" width="720" height="405"/>
+                <button type="button" class="g2a-play" data-g2a-play data-i18n="proj.demo.g2a.play">▶ ver a notificação</button>
+              </div>
+              <div class="g2a-view" data-g2a-view="room" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/trophy-room.webp" alt="Sala de Troféus com uma biblioteca fictícia de jogos" data-i18n-alt="proj.demo.g2a.altRoom" width="1280" height="800"/></div>
+              <div class="g2a-view g2a-panelview" data-g2a-view="panel" hidden><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/panel.webp" alt="Painel de controle do Guide2Achieve" data-i18n-alt="proj.demo.g2a.altPanel" width="560" height="1000"/></div>
+              <div class="g2a-tiers" role="group" aria-label="Raridade global vira troféu" data-i18n-aria-label="proj.demo.g2a.tiersLabel">
+                <audio data-g2a-audio="trophy" src="assets/projects/g2a-trophy.mp3" preload="none"></audio><audio data-g2a-audio="platinum" src="assets/projects/g2a-platinum.mp3" preload="none"></audio>
+                <p class="g2a-tiers-head" data-i18n="proj.demo.g2a.tiersHead">% de jogadores com a conquista define o troféu</p>
+                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/bronze.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierBronze">Bronze</b> <span data-i18n="proj.demo.g2a.tierBronzeRule">≥ 30%</span></span></span>
+                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/silver.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierSilver">Prata</b> <span data-i18n="proj.demo.g2a.tierSilverRule">10 a 29,9%</span></span></span>
+                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/gold.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierGold">Ouro</b> <span data-i18n="proj.demo.g2a.tierGoldRule">&lt; 10%</span></span></span>
+                <span class="g2a-tier"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/guide2achieve/platinum.png" alt="" width="22" height="22"/><span><b data-i18n="proj.demo.g2a.tierPlatinumName">Platina</b> <span data-i18n="proj.demo.g2a.tierPlatinum">(todas as conquistas do jogo)</span></span></span>
+              </div>
+              <p class="demo-caption" data-i18n="proj.demo.g2a.caption">Imagens renderizadas pelo próprio app, com uma biblioteca fictícia.</p>
+            </div>
+            <div class="info">
+              <div class="pv-head-row"><p class="kind"><svg class="line-icon line-icon--project shrink-0" data-icon="trophy" data-icon-context="project" aria-hidden="true" focusable="false"><use href="#icon-trophy"></use></svg><span data-i18n="proj.badge.mit">Open source · MIT</span></p><a class="pv-visit" data-visit-link href="https://github.com/Taresu/Guide2Achieve" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.visit.github">Ver no GitHub</span> <span aria-hidden="true">↗</span></a></div>
+              <h3 data-i18n="proj.guide2achieve.name">Guide2Achieve</h3>
+              <p class="role" data-i18n="proj.guide2achieve.role">Projeto pessoal · v0.2.0 pré-release</p>
+              <dl class="tldr">
+                <div><dt data-i18n="proj.dl.what">o que é</dt><dd data-i18n="proj.guide2achieve.what">Cada conquista da Steam vira um troféu por cima do jogo — com momento Platina ao fazer 100%.</dd></div>
+                <div><dt data-i18n="proj.dl.how">como</dt><dd data-i18n="proj.guide2achieve.how">Lê só arquivos locais da Steam (sem injetar código), define bronze/prata/ouro pela raridade e inclui painel in-game e Sala de Troféus.</dd></div>
+                <div><dt data-i18n="proj.dl.where">onde roda</dt><dd data-i18n="proj.guide2achieve.result">Linux com X11. Ainda não no Wayland nem no Windows.</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="cta" data-project-link data-g2a-link href="https://github.com/Taresu/Guide2Achieve" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.guide2achieve.cta">Conhecer no GitHub</span> <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="chips">
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Python</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">Linux</span>
+                <span class="chip font-mono text-[11px] px-2.5 py-1 rounded text-fog">X11</span>
               </div>
             </div>
           </article>
@@ -3154,6 +3325,22 @@
         'proj.veripkg.how': 'Binário único em Go sem dependências nem gpg: exige assinatura OpenPGP ou hash fixado, sem rebaixamento silencioso.',
         'proj.veripkg.result': 'Informa o nível de confiança exato provado — com playground WebAssembly na página.',
         'proj.veripkg.site': 'Abrir página e simulador', 'proj.veripkg.github': 'Código no GitHub',
+        'proj.vagaxcore.name': 'VagaXcore', 'proj.vagaxcore.sub': 'Python · Local-First', 'proj.vagaxcore.role': 'Projeto pessoal · v1.0.0 · Windows, macOS e Linux',
+        'proj.vagaxcore.what': 'Agregador local de vagas para o Brasil, gratuito e sem login, que calcula a aderência (Fit 0–100) com o seu currículo.',
+        'proj.vagaxcore.how': 'Coleta vagas públicas (Gupy, Sólides, Quickin, LinkedIn público e outras), limpa texto oculto e prompt injection, calcula o Fit com regras fixas (sem IA) e traz Kanban local.',
+        'proj.vagaxcore.result': 'v1.0.0 local-first com alertas de acúmulo de função/nível e simulador interativo na página.',
+        'proj.vagaxcore.site': 'Abrir site e baixar', 'proj.vagaxcore.github': 'Código no GitHub',
+        'proj.demo.vagaxcore.title': 'VagaXcore — Nota detalhada', 'proj.demo.vagaxcore.clear': 'Limpar seleção', 'proj.demo.vagaxcore.example': 'Ver exemplo',
+        'proj.demo.vagaxcore.tabsLabel': 'Trilhas de exemplo', 'proj.demo.vagaxcore.tabData': 'Dados & BI', 'proj.demo.vagaxcore.skillsLabel': 'Requisitos da vaga',
+        'proj.demo.vagaxcore.hint': 'Marque o que está no seu currículo:', 'proj.demo.vagaxcore.fitLabel': 'Fit da vaga',
+        'proj.demo.vagaxcore.dimReq': 'Requisitos', 'proj.demo.vagaxcore.dimArea': 'Área', 'proj.demo.vagaxcore.dimLoc': 'Localização', 'proj.demo.vagaxcore.dimLvl': 'Nível',
+        'proj.demo.vagaxcore.gapsPrefix': 'Falta: ', 'proj.demo.vagaxcore.gapsNone': 'Nenhum requisito faltando.', 'proj.demo.vagaxcore.gapsEmpty': 'Nenhuma habilidade marcada nesta trilha.',
+        'proj.demo.vagaxcore.foot': 'Regras fixas, sem IA · 100% local · Windows, macOS e Linux',
+        'proj.demo.vagaxcore.jobDevsecops': 'Analista DevSecOps · Remoto', 'proj.demo.vagaxcore.badgeDevsecops': 'Regras fixas, sem IA',
+        'proj.demo.vagaxcore.jobBackend': 'Dev Backend Júnior · Híbrido', 'proj.demo.vagaxcore.badgeBackend': '⚠ Júnior (exige +exp.)',
+        'proj.demo.vagaxcore.jobData': 'Analista de Dados / BI · Remoto', 'proj.demo.vagaxcore.badgeData': 'Possui teste técnico',
+        'proj.demo.vagaxcore.jobDesign': 'Designer UX/UI · Remoto', 'proj.demo.vagaxcore.badgeDesign': '⚠ Acúmulo: social media',
+        'proj.demo.vagaxcore.skillUsability': 'Usabilidade',
         'proj.precoafiado.name': 'Preço Afiado', 'proj.precoafiado.sub': 'Possamai Software Studio', 'proj.precoafiado.role': 'Concepção, curadoria de dados, backend, frontend e deploy · Possamai Software Studio',
         'proj.precoafiado.what': 'Guias e comparador independente de whey protein e creatina — nenhuma marca paga para aparecer.',
         'proj.precoafiado.how': 'Dados só do rótulo ou de fonte oficial, status de laudos, comparação lado a lado e calculadora de custo real.',
@@ -3409,6 +3596,22 @@
         'proj.veripkg.how': 'Single static Go binary with zero dependencies and no gpg: requires an OpenPGP signature or pinned hash, with no silent downgrades.',
         'proj.veripkg.result': 'Reports the exact trust tier proven — with a live WebAssembly playground on its landing page.',
         'proj.veripkg.site': 'Open page & simulator', 'proj.veripkg.github': 'Code on GitHub',
+        'proj.vagaxcore.name': 'VagaXcore', 'proj.vagaxcore.sub': 'Python · Local-First', 'proj.vagaxcore.role': 'Personal project · v1.0.0 · Windows, macOS & Linux',
+        'proj.vagaxcore.what': 'Free, no-login, local-first job aggregator for Brazil that scores how well each posting fits your resume (0–100).',
+        'proj.vagaxcore.how': 'Collects public postings (Gupy, Sólides, Quickin, public LinkedIn and more), strips hidden text and prompt injection, computes Fit with deterministic rules (no AI), and includes a local Kanban board.',
+        'proj.vagaxcore.result': 'v1.0.0 local-first release with scope-creep/level alerts and an interactive simulator on its landing page.',
+        'proj.vagaxcore.site': 'Open site & download', 'proj.vagaxcore.github': 'Code on GitHub',
+        'proj.demo.vagaxcore.title': 'VagaXcore — Detailed score', 'proj.demo.vagaxcore.clear': 'Clear selection', 'proj.demo.vagaxcore.example': 'Show example',
+        'proj.demo.vagaxcore.tabsLabel': 'Sample tracks', 'proj.demo.vagaxcore.tabData': 'Data & BI', 'proj.demo.vagaxcore.skillsLabel': 'Job requirements',
+        'proj.demo.vagaxcore.hint': 'Check what is on your resume:', 'proj.demo.vagaxcore.fitLabel': 'Job Fit',
+        'proj.demo.vagaxcore.dimReq': 'Requirements', 'proj.demo.vagaxcore.dimArea': 'Area', 'proj.demo.vagaxcore.dimLoc': 'Location', 'proj.demo.vagaxcore.dimLvl': 'Level',
+        'proj.demo.vagaxcore.gapsPrefix': 'Missing: ', 'proj.demo.vagaxcore.gapsNone': 'No missing requirements.', 'proj.demo.vagaxcore.gapsEmpty': 'No skills selected on this track.',
+        'proj.demo.vagaxcore.foot': 'Fixed rules, no AI · 100% local · Windows, macOS & Linux',
+        'proj.demo.vagaxcore.jobDevsecops': 'DevSecOps Engineer · Remote', 'proj.demo.vagaxcore.badgeDevsecops': 'Fixed rules, no AI',
+        'proj.demo.vagaxcore.jobBackend': 'Junior Backend Dev · Hybrid', 'proj.demo.vagaxcore.badgeBackend': '⚠ Junior (asks +exp.)',
+        'proj.demo.vagaxcore.jobData': 'Data / BI Analyst · Remote', 'proj.demo.vagaxcore.badgeData': 'Technical test',
+        'proj.demo.vagaxcore.jobDesign': 'UX/UI Designer · Remote', 'proj.demo.vagaxcore.badgeDesign': '⚠ Scope creep: social media',
+        'proj.demo.vagaxcore.skillUsability': 'Usability',
         'proj.precoafiado.name': 'Preço Afiado', 'proj.precoafiado.sub': 'Possamai Software Studio', 'proj.precoafiado.role': 'Concept, data curation, backend, frontend and deploy · Possamai Software Studio',
         'proj.precoafiado.what': 'Independent, sourced guides and comparison for whey protein and creatine — no brand pays to appear.',
         'proj.precoafiado.how': 'Data only from the label or official sources, lab-report status, side-by-side comparison and a real-cost calculator.',
@@ -5067,8 +5270,9 @@
                 { name: 'The evolution of phishing — Education in Cybersecurity (final paper)', group: 'Academic & outreach', license: 'CC BY 4.0', year: 2026, url: 'https://thales-salata.dev/phishing/', grade: 9.5, description: 'A cybersecurity education intervention on Portal Sophia-CT: a short course with historical storytelling, hands-on activities and phishing simulations mapped to MITRE ATT&CK. The research poster was accepted for VESPAS\' Con 26.' },
                 { name: 'Anti-Phishing Challenge', group: 'Academic & outreach', license: 'MIT', url: 'https://thales-salata.dev/phishing/desafio/', stack: ['Phishing', 'Typosquatting', 'JavaScript'], description: 'A five-level progressive game where you spot fake look-alike links, built for the VESPAS booth at Tecnológica 2026.' },
                 { name: 'AInjection', group: 'Academic & outreach', url: 'https://thales-salata.dev/ainjection/', stack: ['CTF', 'Prompt Injection', 'OWASP Top 10', 'OWASP GenAI Top 10', 'Trust Boundaries', 'MITRE ATT&CK', 'TypeScript'], description: 'A CTF challenge on prompt injection in LLM applications, themed around Vila do Chaves with three levels featuring MadrugaBot.' },
-                { name: 'Guide2Achieve', group: 'Personal', license: 'MIT', url: 'https://github.com/Taresu/Guide2Achieve', stack: ['Python', 'Linux', 'X11'], description: 'Every Steam achievement becomes an on-screen trophy — with a Platinum moment at 100%, in-game panel and Trophy Room. Linux with X11; v0.2.0 pre-release.' },
+                { name: 'VagaXcore', group: 'Personal', license: 'MIT', url: 'https://vagaxcore.thales-salata.dev/', stack: ['Python', 'Flask', 'Docker'], description: 'Local-first, free, open-source job aggregator for Brazil with no login or auto-apply: strips hidden text from public postings, computes a transparent rule-based 0–100 Fit score (no AI), flags scope creep and out-of-level listings, and includes a local Kanban board (v1.0.0).' },
                 { name: 'VeriPkg', group: 'Personal', license: 'MIT', url: 'https://veripkg.thales-salata.dev/', stack: ['Go', 'OpenPGP', 'SHA-256'], description: 'Single static Go binary that verifies out-of-band downloads (curl | bash, bootstrap .deb/.rpm, tarballs) and reports the exact trust tier proven.' },
+                { name: 'Guide2Achieve', group: 'Personal', license: 'MIT', url: 'https://github.com/Taresu/Guide2Achieve', stack: ['Python', 'Linux', 'X11'], description: 'Every Steam achievement becomes an on-screen trophy — with a Platinum moment at 100%, in-game panel and Trophy Room. Linux with X11; v0.2.0 pre-release.' },
                 { name: 'Preço Afiado', group: 'For organizations', url: 'https://precoafiado.com.br/', stack: ['Python', 'SQLite', 'Astro', 'Cloudflare Workers', 'Pagefind'], description: 'Independent, sourced guides and comparison for whey protein and creatine — no brand pays to appear — with 239 products analyzed (Possamai Software Studio).' },
                 { name: 'UTFPR Portal components', group: 'For organizations', url: 'https://www.utfpr.edu.br/', stack: ['Volto', 'Plone 6', 'GitLab CI/CD'], description: "Day-to-day maintainer and restructuring contributor for the university's institutional portal within the ASport team: dynamic, responsive Volto blocks on the Gov.br Design System (UTFPR em Números, Grid Buttons, Form editor)." },
                 { name: 'VoIP migration', group: 'For organizations', visibility: 'internal', stack: ['Python', 'Selenium', 'requests', 'Fanvil'], description: 'Mapped ~370 Fanvil VoIP phones (IPs, owners, ping checks), studied Fanvil manuals and Chinese web-UI source to work around default locks, built a Python web-scraping bot (Selenium + session cookies in requests) and rolled out from pilot batches to production, moving them from static IP to DHCP at Curitiba City Council.' },

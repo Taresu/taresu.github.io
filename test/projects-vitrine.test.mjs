@@ -9,7 +9,7 @@ const fromRoot = (...parts) => path.join(projectRoot, ...parts);
 const read = file => readFileSync(fromRoot(file), 'utf8');
 const kib = file => statSync(fromRoot(file)).size / 1024;
 
-export const PROJECT_IDS = ['tcc', 'tubarao', 'ainjection', 'guide2achieve', 'veripkg', 'precoafiado', 'portal', 'voip'];
+export const PROJECT_IDS = ['tcc', 'tubarao', 'ainjection', 'vagaxcore', 'veripkg', 'guide2achieve', 'precoafiado', 'portal', 'voip'];
 
 test('project media stays small and self-hosted', () => {
   const guide2achieve = ['notification-still.png', 'notification.gif', 'trophy-room.webp', 'panel.webp',
@@ -61,7 +61,7 @@ function projKeys(block) {
   return keys;
 }
 
-test('projects section lists eight projects in the approved order', () => {
+test('projects section lists nine projects in the approved order', () => {
   const section = html().match(/<section id="projetos"[\s\S]*?<\/section>/)[0];
   const articles = [...section.matchAll(/<article\b[^>]*>/g)].map(match => match[0]);
   assert.deepEqual(articles.map(tag => tag.match(/data-project="([^"]+)"/)?.[1]), PROJECT_IDS);
@@ -89,14 +89,14 @@ test('structured data lists every project', () => {
   const data = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const pt = projKeys(i18nBlock(source, 'pt'));
   const works = data.mainEntity.subjectOf;
-  assert.ok(Array.isArray(works) && works.length === PROJECT_IDS.length, 'Person.subjectOf must list eight projects');
+  assert.ok(Array.isArray(works) && works.length === PROJECT_IDS.length, 'Person.subjectOf must list nine projects');
   for (const [index, id] of PROJECT_IDS.entries()) {
     const work = works[index];
     assert.equal(work.description, pt.get(`proj.${id}.what`), `${id} description must match the card`);
     assert.ok(work.name && work.url?.startsWith('https://'), `${id} needs a name and an https url`);
   }
   const byUrl = id => works[PROJECT_IDS.indexOf(id)];
-  for (const id of ['tubarao', 'guide2achieve', 'veripkg']) {
+  for (const id of ['tubarao', 'guide2achieve', 'veripkg', 'vagaxcore']) {
     assert.equal(byUrl(id)['@type'], 'SoftwareSourceCode');
     assert.ok(byUrl(id).codeRepository?.startsWith('https://github.com/'));
     assert.equal(byUrl(id).license, 'https://opensource.org/licenses/MIT');
@@ -114,6 +114,7 @@ test('public docs list every project and the licence split', () => {
     /AInjection/,
     /Guide2Achieve/,
     /VeriPkg/,
+    /VagaXcore/,
     /Preço Afiado/,
     /UTFPR Portal/,
     /VoIP/,

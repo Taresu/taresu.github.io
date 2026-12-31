@@ -5,7 +5,7 @@ const CONTENT_SECURITY_POLICY = [
   "frame-ancestors 'none'",
   "frame-src 'none'",
   "form-action 'self'",
-  "script-src 'self' 'sha256-1zA6bQIDDDOv5yHSg7QAkKErSwbJi2RVE/dDKAiZQFQ=' 'sha256-c9RtJetfUYGd5DOtY87FbTFazASElNla8giQ72NGTXU=' 'sha256-Row8Wd2f1zC5PZ2hkoJWMHllokIRLl2BSazmfTe3xsE='",
+  "script-src 'self' 'sha256-9NBCrfAP4+YvAOfbjmYI+bW+Xr7JetT/AQf51iDise4=' 'sha256-c9RtJetfUYGd5DOtY87FbTFazASElNla8giQ72NGTXU=' 'sha256-nGKe2s5NqRLryUJmRZpjLTZkw53wt74OTGEOJvEtxnk='",
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
@@ -55,6 +55,7 @@ const SUBPATH_SERVICES = Object.freeze({
 
 const SUBPATH_REDIRECTS = Object.freeze({
   '/veripkg': 'https://veripkg.thales-salata.dev/',
+  '/vagaxcore': 'https://vagaxcore.thales-salata.dev/',
 });
 
 function matchSubpathRedirect(pathname) {

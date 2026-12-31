@@ -79,12 +79,12 @@ Prompt injection CTF built for VESPAS CTF 2026 (UTFPR) in the theme of Vila do C
 
 ### Personal
 
-#### [Guide2Achieve](https://github.com/Taresu/Guide2Achieve) (Python · Linux · Open source · MIT)
-*Tags: Python, Linux, X11*
+#### [VagaXcore](https://vagaxcore.thales-salata.dev/) (Python · Local-First · Open source · MIT)
+*Tags: Python, Flask, Docker, GitHub*
 
-Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+Free, no-login, local-first job aggregator for Brazil that gathers public postings (Gupy, Sólides, Quickin, public LinkedIn and more), strips hidden text and prompt-injection attempts, computes a transparent rule-based Fit score (`0–100`, no AI), flags scope creep and out-of-level listings, and tracks applications in a local Kanban board (`v1.0.0`).
 
-**Repository:** https://github.com/Taresu/Guide2Achieve
+**Landing page & download:** https://vagaxcore.thales-salata.dev/ · **Repository:** https://github.com/Taresu/vagaxcore
 
 #### [VeriPkg](https://veripkg.thales-salata.dev/) (Go · CLI · Open source · MIT)
 *Tags: Go, Supply Chain Security, OpenPGP, SHA-256*
@@ -92,6 +92,13 @@ Every Steam achievement becomes a PlayStation-style floating trophy on top of yo
 Verifies installers downloaded outside the package manager (`curl | bash`, `.deb`, binaries). Checks them against trusted sources — OpenPGP signatures or pinned SHA-256 hashes — with no runtime dependencies, enforces minimum trust tiers and reports why each check passed or failed. Includes an interactive WASM playground on its page.
 
 **Landing page & simulator:** https://veripkg.thales-salata.dev/ · **Repository:** https://github.com/Taresu/veripkg
+
+#### [Guide2Achieve](https://github.com/Taresu/Guide2Achieve) (Python · Linux · Open source · MIT)
+*Tags: Python, Linux, X11*
+
+Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+
+**Repository:** https://github.com/Taresu/Guide2Achieve
 
 ### For organizations
 

@@ -41,17 +41,23 @@ Prompt injection CTF built for VESPAS CTF 2026 in the theme of Vila do Chaves. L
 
 ### Personal
 
-#### Guide2Achieve (`Open source · MIT`)
+#### VagaXcore (`Open source · MIT`)
 
-Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+Free, no-login, local-first job aggregator for Brazil that gathers public postings, strips hidden text and prompt-injection attempts, scores resume Fit (`0–100`) with deterministic rules (no AI), flags scope creep and out-of-level listings, and includes a local Kanban board (`v1.0.0`).
 
-[See it on GitHub](https://github.com/Taresu/Guide2Achieve)
+[Open site & download](https://vagaxcore.thales-salata.dev/) · [Code on GitHub](https://github.com/Taresu/vagaxcore)
 
 #### VeriPkg (`Open source · MIT`)
 
 Verifies installers downloaded outside the package manager (`curl | bash`, `.deb`, binaries). Checks them against trusted sources — OpenPGP signatures or pinned SHA-256 hashes — with no runtime dependencies, enforces minimum trust tiers and reports why each check passed or failed. Includes an interactive WASM playground on its page.
 
 [Open page & simulator](https://veripkg.thales-salata.dev/) · [Code on GitHub](https://github.com/Taresu/veripkg)
+
+#### Guide2Achieve (`Open source · MIT`)
+
+Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+
+[See it on GitHub](https://github.com/Taresu/Guide2Achieve)
 
 ### For organizations
 

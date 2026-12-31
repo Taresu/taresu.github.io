@@ -280,3 +280,36 @@ test('wrangler keeps /veripkg redirect routes without a VERIPKG service binding'
   assert.match(config, /run_worker_first = \[[^\]]*"\/veripkg", "\/veripkg\/\*"/);
   assert.doesNotMatch(config, /binding = "VERIPKG"/);
 });
+
+test('Worker redirects /vagaxcore paths permanently to https://vagaxcore.thales-salata.dev/', async () => {
+  const seen = [];
+  const env = {
+    ASSETS: {
+      async fetch(request) {
+        seen.push(new URL(request.url).pathname);
+        return createAssetEnvironment().ASSETS.fetch(request);
+      },
+    },
+  };
+
+  for (const pathname of ['/vagaxcore', '/vagaxcore/', '/vagaxcore/app.js']) {
+    const response = await worker.fetch(new Request(`https://thales-salata.dev${pathname}`), env);
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('location'), 'https://vagaxcore.thales-salata.dev/');
+    assertSecurityPolicy(response);
+  }
+  assert.deepEqual(seen, []);
+});
+
+test('Worker does not redirect /vagaxcore look-alike paths', async () => {
+  const lookAlike = await worker.fetch(new Request('https://thales-salata.dev/vagaxcore-evil'), createAssetEnvironment());
+  assert.equal(lookAlike.status, 203);
+  assert.equal(await lookAlike.text(), '<!doctype html>');
+  assertSecurityPolicy(lookAlike);
+});
+
+test('wrangler keeps /vagaxcore redirect routes without a VAGAXCORE service binding', () => {
+  const config = readFileSync(path.join(projectRoot, 'wrangler.toml'), 'utf8');
+  assert.match(config, /run_worker_first = \[[^\]]*"\/vagaxcore", "\/vagaxcore\/\*"/);
+  assert.doesNotMatch(config, /binding = "VAGAXCORE"/);
+});

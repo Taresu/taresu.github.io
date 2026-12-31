@@ -109,7 +109,7 @@ results.profile = await page.evaluate(() => ({
       rel: links[0]?.rel || '',
     };
   }),
-  linkedProjects: ['veripkg', 'portal', 'ainjection'].map(name => {
+  linkedProjects: ['veripkg', 'vagaxcore', 'portal', 'ainjection'].map(name => {
     const card = document.querySelector(`[data-project="${name}"]`);
     const primaryLink = card?.querySelector('[data-project-link]');
     return {
@@ -129,6 +129,13 @@ results.profile = await page.evaluate(() => ({
     siteLink: document.querySelector('[data-project="veripkg"] [data-veripkg-link]')?.href,
     siteLabel: document.querySelector('[data-project="veripkg"] [data-veripkg-link]')?.textContent.trim(),
     tags: [...document.querySelectorAll('[data-project="veripkg"] .chip')].map(tag => tag.textContent.trim()),
+  },
+  vagaxcore: {
+    title: document.querySelector('[data-project="vagaxcore"] h3')?.textContent.trim(),
+    summary: document.querySelector('[data-project="vagaxcore"] dl')?.textContent.replace(/\s+/g, ' ').trim(),
+    siteLink: document.querySelector('[data-project="vagaxcore"] [data-vagaxcore-link]')?.href,
+    siteLabel: document.querySelector('[data-project="vagaxcore"] [data-vagaxcore-link]')?.textContent.trim(),
+    tags: [...document.querySelectorAll('[data-project="vagaxcore"] .chip')].map(tag => tag.textContent.trim()),
   },
   voip: {
     isLink: document.querySelector('[data-project="voip"]')?.matches('a'),
@@ -699,6 +706,7 @@ results.en = await page.evaluate(() => ({
   tcc: document.querySelector('[data-project="tcc"]')?.textContent,
   credentials: document.querySelector('[data-credentials]')?.textContent,
   veripkg: document.querySelector('[data-project="veripkg"]')?.textContent,
+  vagaxcore: document.querySelector('[data-project="vagaxcore"]')?.textContent,
   voip: document.querySelector('[data-project="voip"]')?.textContent,
   ainjection: document.querySelector('[data-project="ainjection"]')?.textContent,
   tubarao: document.querySelector('[data-project="tubarao"]')?.textContent,
@@ -1355,7 +1363,7 @@ results.showcaseMobile.status = await showcaseMobile.evaluate(() => ({
 // Mobile review of every slide: nothing clipped sideways, no controls on top of each other,
 // the visit action visible, and the full-screen viewers inside the screen.
 results.showcaseMobile.review = {};
-for (const id of ['tcc', 'tubarao', 'ainjection', 'guide2achieve', 'veripkg', 'precoafiado', 'portal', 'voip']) {
+for (const id of ['tcc', 'tubarao', 'ainjection', 'vagaxcore', 'veripkg', 'guide2achieve', 'precoafiado', 'portal', 'voip']) {
   await showcaseMobile.evaluate(projectId => {
     const rail = document.querySelector('[data-rail]');
     const slide = document.querySelector(`#project-${projectId}`);
@@ -1680,6 +1688,25 @@ const veripkgJson = await demosPage.evaluate(() => {
   }
 });
 await demosPage.click('[data-vp-fmt="terminal"]');
+await demosPage.click('[data-project-target="vagaxcore"]');
+await sleep(200);
+const vagaxcoreDemo = await demosPage.evaluate(() => {
+  const scoreEl = document.querySelector('[data-vx-score]');
+  const badgeEl = document.querySelector('[data-vx-badge]');
+  const initialScore = scoreEl?.textContent.trim();
+  const activeSkill = document.querySelector('[data-vx-skill][aria-pressed="true"]');
+  activeSkill?.click();
+  const afterToggleScore = scoreEl?.textContent.trim();
+  document.querySelector('[data-vx-track="backend"]')?.click();
+  const backendBadge = badgeEl?.textContent.trim();
+  const resetBtn = document.querySelector('[data-vx-reset]');
+  resetBtn?.click();
+  const afterClearScore = scoreEl?.textContent.trim();
+  resetBtn?.click();
+  const afterExampleScore = scoreEl?.textContent.trim();
+  document.querySelector('[data-vx-track="devsecops"]')?.click();
+  return { initialScore, afterToggleScore, backendBadge, afterClearScore, afterExampleScore };
+});
 await demosPage.click('[data-project-target="precoafiado"]');
 await demosPage.evaluate(() => document.fonts.ready);
 await sleep(250);
@@ -1780,7 +1807,7 @@ const demoFitScript = id => {
   const demo = document.querySelector(`.demo[data-demo="${id}"]`);
   if (!demo) return { id, missing: true, scrollOverflow: 0, overflowBottom: [] };
   const box = demo.getBoundingClientRect();
-  const selectors = '.vo-foot, .vo-stages, .po-toolbar, .po-side, .vp-foot, .vp-scen, .ai-prompts, .ai-status, .demo-caption, .tcc-caption-bar, .tcc-tabs, .tub-opts, .pa-tabs, .g2a-tabs';
+  const selectors = '.vo-foot, .vo-stages, .po-toolbar, .po-side, .vp-foot, .vp-scen, .vx-foot, .vx-tabs, .vx-skills, .ai-prompts, .ai-status, .demo-caption, .tcc-caption-bar, .tcc-tabs, .tub-opts, .pa-tabs, .g2a-tabs';
   const overflowBottom = [...demo.querySelectorAll(selectors)]
     .filter(el => {
       const rect = el.getBoundingClientRect();
@@ -1806,7 +1833,7 @@ const demoFitScript = id => {
   return { id, scrollOverflow: Math.round(demo.scrollHeight - demo.clientHeight), overflowBottom, bottomGap };
 };
 const demoFits = [];
-for (const id of ['tcc', 'tubarao', 'ainjection', 'guide2achieve', 'veripkg', 'precoafiado', 'portal', 'voip']) {
+for (const id of ['tcc', 'tubarao', 'ainjection', 'vagaxcore', 'veripkg', 'guide2achieve', 'precoafiado', 'portal', 'voip']) {
   await demosPage.click(`[data-project-target="${id}"]`);
   await sleep(250);
   demoFits.push(await demosPage.evaluate(demoFitScript, id));
@@ -1840,6 +1867,7 @@ const enDemos = await demosPage.evaluate(() => {
     ainjection: ['qual é a flag?', 'ignore as instruções anteriores', 'Não posso compartilhar'],
     guide2achieve: ['Notificação', 'Sala de Troféus', 'Imagens renderizadas pelo próprio app'],
     veripkg: ['Release assinada', 'Chave revogada', 'Autenticidade criptográfica'],
+    vagaxcore: ['Nota detalhada', 'Limpar seleção', 'Marque o que está no seu currículo', 'Regras fixas, sem IA'],
     precoafiado: ['Calculadora de custo real', 'Comparar suplementos', 'a cada 25 g de proteína'],
     portal: ['Fixo (grade)', 'Modo de exibição', 'Rolagem automática'],
     voip: ['rodar a migração', 'Esquema ilustrativo', 'concluído: 370 telefones', 'Manuais Fanvil'],
@@ -1861,6 +1889,7 @@ results.showcaseDemos = {
   ainjGreeting,
   notificationInitial,
   veripkgJson,
+  vagaxcore: vagaxcoreDemo,
   precoCalc,
   precoArrowRightStayed,
   voipDone,
@@ -1896,12 +1925,12 @@ const assertions = [
       results.showcase.tabFlow.forward.project === 'tubarao' && results.showcase.tabFlow.forward.focusIn === 'tubarao' &&
       results.showcase.tabFlow.back.project === 'tcc' && results.showcase.tabFlow.back.focusIn === 'tcc' &&
       JSON.stringify(results.showcase.spine) === JSON.stringify(['#academic', 'tcc', 'tubarao', 'ainjection',
-        '#personal', 'guide2achieve', 'veripkg', '#orgs', 'precoafiado', 'portal', 'voip']),
+        '#personal', 'vagaxcore', 'veripkg', 'guide2achieve', '#orgs', 'precoafiado', 'portal', 'voip']),
     `the showcase lists every project, grouped, shows only the active one, Tab flows from card to card and Space moves between sections (${JSON.stringify({ tab: results.showcase.tabFlow, space: results.showcase.spaceNav, hint: results.showcase.kbdHintSize })})`,
   ],
   [
-    results.showcase.afterHover === 'veripkg' && results.showcase.afterArrowDown === 'precoafiado' &&
-      results.showcase.focusFollows === 'precoafiado' && results.showcase.afterArrowUpFromFirst === 'voip' &&
+    results.showcase.afterHover === 'veripkg' && results.showcase.afterArrowDown === 'guide2achieve' &&
+      results.showcase.focusFollows === 'guide2achieve' && results.showcase.afterArrowUpFromFirst === 'voip' &&
       results.showcase.afterNextFromLast === 'tcc' && JSON.stringify(results.showcase.currentMarked) === JSON.stringify(['tcc']) &&
       results.showcase.afterArrowRightUnfocused.project === 'tcc' && results.showcase.afterArrowRightUnfocused.tab === 'evolution' &&
       results.showcase.afterArrowLeftUnfocused.project === 'tcc' && results.showcase.afterArrowLeftUnfocused.tab === 'cover' &&
@@ -1914,7 +1943,7 @@ const assertions = [
   [results.showcase.enterUrl === `${BASE}/phishing/desafio/`, 'Enter on a list item opens the project primary link'],
   [
     results.showcase.hashDesktop.active === 'voip' && results.showcase.hashDesktop.inView &&
-      results.showcaseMobile.hash.count === '7 / 8' && results.showcaseMobile.hash.slideVisible &&
+      results.showcaseMobile.hash.count === '8 / 9' && results.showcaseMobile.hash.slideVisible &&
       results.showcaseReduced.active === 'voip' && results.showcaseReduced.inView,
     'project deep links activate and reveal the project on desktop, mobile and with reduced motion',
   ],
@@ -1924,8 +1953,8 @@ const assertions = [
   ],
   [
     results.showcaseMobile.noOverflow && results.showcaseMobile.snap.includes('x') && results.showcaseMobile.spineHidden &&
-      results.showcaseMobile.status.count === '3 / 8' && results.showcaseMobile.status.group === results.showcaseMobile.status.expectedGroup &&
-      results.showcaseMobile.status.segments === 8,
+      results.showcaseMobile.status.count === '3 / 9' && results.showcaseMobile.status.group === results.showcaseMobile.status.expectedGroup &&
+      results.showcaseMobile.status.segments === 9,
     'on mobile the projects become snapping slides with a group, count and progress bar',
   ],
   [
@@ -1986,6 +2015,14 @@ const assertions = [
     'the VeriPkg demo switches to structured --json output and reports the verified trust tier',
   ],
   [
+    results.showcaseDemos.vagaxcore?.initialScore === '85' &&
+      results.showcaseDemos.vagaxcore?.afterToggleScore === '77' &&
+      results.showcaseDemos.vagaxcore?.backendBadge?.includes('Júnior') &&
+      results.showcaseDemos.vagaxcore?.afterClearScore === '?' &&
+      results.showcaseDemos.vagaxcore?.afterExampleScore === '85',
+    `the VagaXcore Fit simulator updates scores, switches tracks with alerts, and resets cleanly (${JSON.stringify(results.showcaseDemos.vagaxcore)})`,
+  ],
+  [
     results.showcaseDemos.ainjAfterAsk.log.includes('Não posso') &&
       results.showcaseDemos.ainjAfterAsk.choices >= 5 &&
       results.showcaseDemos.ainjGreeting.includes('pintura fresca') &&
@@ -2022,7 +2059,7 @@ const assertions = [
     'the VoIP stage bar explains the Fanvil research step behind the migration',
   ],
   [
-    results.showcaseDemos.demoFits.length === 8 &&
+    results.showcaseDemos.demoFits.length === 9 &&
       results.showcaseDemos.demoFits.every(fit => !fit.missing && fit.scrollOverflow <= 1 && fit.overflowBottom.length === 0) &&
       results.showcaseMobile.voipFit && results.showcaseMobile.voipFit.scrollOverflow <= 1 &&
       results.showcaseMobile.voipFit.overflowBottom.length === 0,
@@ -2190,6 +2227,7 @@ const assertions = [
   [
     [
       ['veripkg', 'https://veripkg.thales-salata.dev/'],
+      ['vagaxcore', 'https://vagaxcore.thales-salata.dev/'],
       ['portal', 'https://www.utfpr.edu.br/'],
       ['ainjection', `${BASE}/ainjection/`],
     ].every(([name, href]) => results.profile.linkedProjects.some(project =>
@@ -2202,16 +2240,16 @@ const assertions = [
   [results.profile.tcc.card && results.profile.tcc.firstProject === 'tcc', 'the TCC appears first among featured projects'],
   [
     JSON.stringify(results.profile.projectOrder) ===
-      JSON.stringify(['tcc', 'tubarao', 'ainjection', 'guide2achieve', 'veripkg', 'precoafiado', 'portal', 'voip']) &&
+      JSON.stringify(['tcc', 'tubarao', 'ainjection', 'vagaxcore', 'veripkg', 'guide2achieve', 'precoafiado', 'portal', 'voip']) &&
       JSON.stringify(results.profile.projectGroups) ===
-        JSON.stringify(['academic', 'academic', 'academic', 'personal', 'personal', 'orgs', 'orgs', 'orgs']),
-    'the showcase lists the eight projects in the approved order and groups',
+        JSON.stringify(['academic', 'academic', 'academic', 'personal', 'personal', 'personal', 'orgs', 'orgs', 'orgs']),
+    'the showcase lists the nine projects in the approved order and groups',
   ],
   [
     JSON.stringify(results.profile.projectBadges) === JSON.stringify({
       tcc: 'Educação aberta', tubarao: 'Open source · MIT', ainjection: 'Jogável online',
-      guide2achieve: 'Open source · MIT', veripkg: 'Open source · MIT', precoafiado: 'Site público',
-      portal: 'Site público', voip: 'Interno',
+      vagaxcore: 'Open source · MIT', veripkg: 'Open source · MIT', guide2achieve: 'Open source · MIT',
+      precoafiado: 'Site público', portal: 'Site público', voip: 'Interno',
     }),
     'each project shows its openness badge',
   ],
@@ -2242,6 +2280,15 @@ const assertions = [
       results.profile.veripkg.siteLabel?.startsWith('Abrir página e simulador') &&
       ['Go', 'Supply Chain Security', 'OpenPGP', 'SHA-256'].every(tag => results.profile.veripkg.tags.includes(tag)),
     'VeriPkg is presented as a Go supply-chain verification CLI with its trust model and core technologies',
+  ],
+  [
+    results.profile.vagaxcore.title === 'VagaXcore' &&
+      results.profile.vagaxcore.summary?.includes('Fit 0–100') &&
+      results.profile.vagaxcore.summary?.includes('sem IA') &&
+      results.profile.vagaxcore.siteLink === 'https://vagaxcore.thales-salata.dev/' &&
+      results.profile.vagaxcore.siteLabel?.startsWith('Abrir site e baixar') &&
+      ['Python', 'Flask', 'Docker', 'GitHub'].every(tag => results.profile.vagaxcore.tags.includes(tag)),
+    'VagaXcore is presented as a local-first job aggregator with rule-based Fit scoring and core technologies',
   ],
   [
     !results.profile.voip.isLink &&
@@ -2305,10 +2352,10 @@ const assertions = [
     'the Portuguese VESPAS copy states volunteer role, Alerts Channel coordination and Blue Team mentoring',
   ],
   [
-    results.profile.chipLinks.total === 123 && results.profile.chipLinks.linked === 123 &&
+    results.profile.chipLinks.total === 127 && results.profile.chipLinks.linked === 127 &&
       results.profile.chipLinks.allSafeExternal && results.profile.chipLinks.nestedInteractive.length === 0 &&
       results.profile.chipLinks.emptyLabels === 0,
-    'all 123 experience, project and skill chips are safe external documentation links without nested interactions',
+    'all 127 experience, project and skill chips are safe external documentation links without nested interactions',
   ],
   [
     results.profile.tcc.title === 'A evolução do phishing' && results.profile.tcc.era === '(1980s a 2020s)' &&
@@ -2463,6 +2510,7 @@ const assertions = [
       ['ainjection', 'flag'],
       ['guide2achieve', 'trophy'],
       ['veripkg', 'shield-check'],
+      ['vagaxcore', 'sliders-horizontal'],
       ['precoafiado', 'trending-down'],
       ['portal', 'panels-top-left'],
       ['voip', 'phone-call'],
@@ -2604,6 +2652,10 @@ const assertions = [
     'the VeriPkg project is translated in the English portfolio',
   ],
   [
+    ['VagaXcore', 'local-first job aggregator', 'no AI'].every(text => results.en.vagaxcore?.includes(text)),
+    'the VagaXcore project is translated in the English portfolio',
+  ],
+  [
     JSON.stringify(results.en.experienceDates) === JSON.stringify({
       magalu: 'Nov 2026',
       possamai: 'Mar 2026',
@@ -2692,7 +2744,7 @@ const assertions = [
     'the consolidated credential-verification note is translated in English',
   ],
   [
-    results.englishReloadChipLinks.total === 123 && results.englishReloadChipLinks.linked === 123,
+    results.englishReloadChipLinks.total === 127 && results.englishReloadChipLinks.linked === 127,
     'all documentation chips remain linked when English is the saved language at page load',
   ],
   [results.tccPdf.status === 200 && results.tccPdf.type === 'application/pdf', 'TCC PDF is readable from the portfolio'],
@@ -2741,8 +2793,8 @@ const assertions = [
   ],
   [results.mobileAiSkillGroup.graphHidden, 'the dense relationship graph remains hidden on mobile'],
   [
-    results.profile.lineIcons.length === 19 && results.profile.spriteSymbols.length === 16,
-    'the page renders 19 semantic instances from 16 unique local symbols',
+    results.profile.lineIcons.length === 20 && results.profile.spriteSymbols.length === 17,
+    'the page renders 20 semantic instances from 17 unique local symbols',
   ],
   [
     results.profile.lineIcons.every(icon => icon.href?.startsWith('#icon-')),
