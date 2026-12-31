@@ -93,10 +93,10 @@ Verifies installers downloaded outside the package manager (`curl | bash`, `.deb
 
 **Landing page & simulator:** https://veripkg.thales-salata.dev/ · **Repository:** https://github.com/Taresu/veripkg
 
-#### [Guide2Achieve](https://github.com/Taresu/Guide2Achieve) (Python · Linux · Open source · MIT)
-*Tags: Python, Linux, X11*
+#### [Guide2Achieve](https://github.com/Taresu/Guide2Achieve) (Python · Linux & Windows · Open source · MIT)
+*Tags: Python, Linux, X11, Windows*
 
-Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 and Windows (not yet on Wayland; v0.2.0 pre-release).
 
 **Repository:** https://github.com/Taresu/Guide2Achieve
 

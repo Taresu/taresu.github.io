@@ -2272,7 +2272,7 @@ const assertions = [
   ],
   [
     results.profile.guide2achieve.link === 'https://github.com/Taresu/Guide2Achieve' &&
-      ['X11', 'Wayland', 'v0.2.0'].every(term => results.profile.guide2achieve.text?.includes(term)) &&
+      ['X11', 'Windows', 'Wayland', 'v0.2.0'].every(term => results.profile.guide2achieve.text?.includes(term)) &&
       !/Valve|Sony|anti-cheat/i.test(results.profile.guide2achieve.text || ''),
     'Guide2Achieve links to its repository and states where it runs',
   ],
@@ -2691,7 +2691,7 @@ const assertions = [
     ['Playable online', 'Play AInjection', 'LLM applications', 'OWASP GenAI Top 10', 'prompt injection', 'trust boundaries']
       .every(term => results.en.ainjection?.includes(term)) &&
       ['Anti-Phishing Challenge', 'Tecnológica 2026'].every(term => results.en.tubarao?.includes(term)) &&
-      ['Every Steam achievement', 'Linux with X11'].every(term => results.en.guide2achieve?.includes(term)) &&
+      ['Every Steam achievement', 'Linux with X11 and Windows'].every(term => results.en.guide2achieve?.includes(term)) &&
       ['Open education', 'Open source · MIT', 'Public site', 'Internal'].every(badge => results.en.badges.includes(badge)),
     'the new projects and the openness badges are translated in English',
   ],

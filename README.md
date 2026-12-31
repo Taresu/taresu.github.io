@@ -55,7 +55,7 @@ Verifies installers downloaded outside the package manager (`curl | bash`, `.deb
 
 #### Guide2Achieve (`Open source · MIT`)
 
-Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 (not yet on Wayland or Windows; v0.2.0 pre-release).
+Every Steam achievement becomes a PlayStation-style floating trophy on top of your game. Reads Steam state files with no game injection, classifies rarity into Bronze, Silver, Gold or Platinum, and provides a configuration panel and 3D Trophy Room. Runs on Linux with X11 and Windows (not yet on Wayland; v0.2.0 pre-release).
 
 [See it on GitHub](https://github.com/Taresu/Guide2Achieve)
 
